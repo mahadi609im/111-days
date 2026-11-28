@@ -188,9 +188,23 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 .nd.ms.lock .dp{fill:#4c3a78;fill-opacity:.45}.nd.ms.lock .lv{fill:var(--lkf)}.nd.ms .lk .ar{stroke:#a78bda}.nd.ms .lk .bd{fill:#a78bda}.nd.ms.lock .mr1{stroke-opacity:.4}
 .mb.urge{max-width:350px;max-height:calc(100dvh - 20px);padding:20px 18px 14px}.mb.urge h3{font-size:21px}.urge .up{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
 .urge .tl{margin:14px 0 0 2px}.urge .tl .st{padding:0 0 13px 28px;font-size:14.5px;line-height:1.4}.urge .tl .st::before{left:6px;top:18px}.urge .tl .st::after{width:14px;height:14px;top:3px}.urge .tl .st:last-child{padding-bottom:0}
-.ubx{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding:12px 12px 12px 16px;border-radius:18px 5px 18px 5px;background:color-mix(in srgb,var(--em) 18%,var(--card))}
-.ubx #ut{font:700 30px/1.1 ui-monospace,Menlo,monospace;color:var(--em)}.ubx #um{margin:3px 0 0;font-size:12.5px;color:var(--mute)}.mb.urge .ubx .go{width:auto;margin:0;padding:10px 24px;min-height:44px;font-size:15px}.mb.urge .cb{margin-top:12px;min-height:40px;padding:8px 32px;font-size:14px}
-@media (max-height:600px){.mb.urge{padding:14px 16px 10px}.urge .tl{margin-top:10px}.urge .tl .st{padding-bottom:8px;font-size:13.5px}.ubx{margin-top:10px;padding-top:8px;padding-bottom:8px}.mb.urge .cb{margin-top:8px;min-height:36px;padding:6px 28px}}
+.ubx{display:flex;align-items:center;gap:14px;margin-top:15px;padding:12px;border-radius:22px 6px 22px 6px;background:color-mix(in srgb,var(--em) 14%,var(--card))}
+.uwv{position:relative;flex:none;display:grid;place-items:center;width:108px;height:108px;overflow:hidden;border-radius:50%;background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 65%,transparent),0 0 22px rgba(var(--emr),.35);isolation:isolate}
+.uwt{position:absolute;left:0;right:0;bottom:0;z-index:-1;height:100%;transition:height .35s linear}
+.uwt svg{display:block;width:200%;height:100%;fill:rgba(var(--emr),.42)}
+.uwv.run .uwt svg{animation:uwave 2.8s linear infinite}
+@keyframes uwave{to{transform:translateX(-50%)}}
+.uwv b{font:800 25px/1 system-ui;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 1px 6px var(--card)}
+.ucr{flex:1;min-width:0}.ucr #um{margin:0 0 7px;font-size:12.5px;color:var(--mute);text-align:center}
+.ust{display:flex;align-items:center;gap:6px}.ust button{flex:none;width:38px;height:40px;font:700 20px system-ui;color:var(--em);background:var(--card);border:1px solid var(--line);border-radius:13px 4px 13px 4px;cursor:pointer}
+.ust label{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;height:40px;font-size:12px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:4px 13px 4px 13px}
+.ust label:focus-within{border-color:var(--em)}
+.ust input{width:3.2ch;padding:0;text-align:right;font:800 17px system-ui;color:var(--ink);background:none;border:0;outline:0;-moz-appearance:textfield;appearance:textfield}.ust input::-webkit-inner-spin-button{display:none}
+.ust button:disabled{opacity:.4;cursor:default}.ust input:disabled{opacity:.5}
+.mb.urge .ubx .go{width:100%;margin:8px 0 0;padding:10px;min-height:42px;font-size:15px}.mb.urge .cb{margin-top:12px;min-height:40px;padding:8px 32px;font-size:14px}
+@media (max-height:600px){.mb.urge{padding:14px 16px 10px}.urge .tl{margin-top:10px}.urge .tl .st{padding-bottom:8px;font-size:13.5px}.ubx{margin-top:10px;padding:9px}.uwv{width:92px;height:92px}.mb.urge .cb{margin-top:8px;min-height:36px;padding:6px 28px}}
+@media (max-width:359px){.ubx{gap:10px;padding:10px}.uwv{width:88px;height:88px}.uwv b{font-size:21px}.ust{gap:4px}.ust button{width:32px}}
+@media (prefers-reduced-motion:reduce){.uwv.run .uwt svg{animation:none}.uwt{transition:none}}
 .mb.mini{max-width:288px;max-height:calc(100dvh - 24px);padding:14px 14px 12px}.inp{display:flex;flex-direction:column;align-items:stretch}
 .ihd{display:flex;align-items:center;gap:10px;text-align:left}.ihd>span:last-child{min-width:0}.inp .ib{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:15px 4px 15px 4px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 3px 0 color-mix(in srgb,var(--c) 52%,#000)}
 .inp .il{display:block;font-size:9.5px;font-weight:800;letter-spacing:.9px;color:var(--c)}.inp .iv{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.inp p{margin:10px 0 0;font-size:12px;color:var(--mute);line-height:1.4;text-align:left}
@@ -237,14 +251,6 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 .hero .ayah{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;font-style:italic;line-height:1.5;color:var(--mute)}
 .hero .ayah span{font-style:normal;font-size:11px;opacity:.8}
 
-/* focus, reminders, comeback tiles */
-.xtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
-.xtool{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:12px 4px 10px;text-align:center;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px 6px 22px 6px;cursor:pointer;transition:transform .15s}
-.xtool:active{transform:scale(.97)}
-.xtool.on{border-color:#3b82f6;background:linear-gradient(160deg,rgba(59,130,246,.22),var(--card))}
-.xtool b{display:block;font-size:13px;line-height:1.3}
-.xtool small{display:block;font-size:11px;line-height:1.35;color:var(--mute)}
-
 /* comeback steps */
 .xsteps{margin:12px 0 0;padding:0;list-style:none}
 .xsteps li{display:flex;align-items:center;gap:10px;margin-top:6px;padding:9px 11px;font-size:13.5px;background:var(--tile);border-radius:16px 5px 16px 5px}
@@ -271,22 +277,6 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 .xline small{display:block;font-size:12px;font-weight:700;color:var(--or)}
 .xdel{flex:none;width:36px;height:36px;color:var(--mute);background:none;border:0;cursor:pointer}
 input[type=time]{color-scheme:dark light;min-height:44px}
-.xlen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.xlen button{min-height:62px;font:800 22px system-ui;color:var(--mute);background:var(--tile);border:1px dashed var(--line);border-radius:18px 5px 18px 5px;cursor:pointer}
-.xlen small{display:block;font:500 11.5px system-ui}
-.xlen button[aria-pressed=true]{color:var(--em);border:1px solid var(--em);background:color-mix(in srgb,var(--em) 16%,var(--card))}
-
-/* focus mode: full screen, nothing else */
-#xfm{position:fixed;inset:0;z-index:90;display:flex;overflow:auto;padding:24px 20px;background:radial-gradient(70% 55% at 50% 38%,color-mix(in srgb,var(--em) 20%,var(--bg)),var(--bg))}
-.xfm{width:100%;max-width:360px;margin:auto;text-align:center}
-.xfm h3{margin:0;font-size:21px;line-height:1.35;overflow-wrap:anywhere}
-.xclock{position:relative;display:grid;place-items:center;width:min(250px,70vw);aspect-ratio:1;margin:26px auto}
-.xclock svg{position:absolute;inset:0;width:100%;height:100%}
-.xclock circle{fill:none;stroke-width:6}
-.xclock b{position:relative;font:800 52px/1 system-ui;font-variant-numeric:tabular-nums}
-.xfm .sec{width:100%;margin-top:8px}
-.xbig{display:block;font:800 56px/1.1 system-ui;color:var(--em)}
-.xfm .xline{text-align:left;min-height:44px;padding-right:12px}
 
 /* no entry colour + path icons */
 .grid .none{border:0;background:var(--tile);color:var(--mute);box-shadow:0 3px 0 var(--line)}
@@ -313,7 +303,7 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 .xpage h1{margin:0;font-size:26px;line-height:1.2}
 .xpage h2{display:block;margin:24px 0 10px;font-size:16px;break-after:avoid}
 .xsub{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--mute);overflow-wrap:anywhere}
-.xstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.xstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 .xstats div{padding:12px 4px;text-align:center;background:#151a23;border-radius:16px 5px 16px 5px}
 .xstats b{display:block;font-size:22px;line-height:1.2;color:var(--em)}
 .xstats small{display:block;font-size:11px;line-height:1.35;color:var(--mute)}
@@ -396,10 +386,6 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 .pg button.on{background:var(--em);color:var(--onem);border-color:rgba(255,255,255,.28);box-shadow:var(--gloss)}
 .card.rst .rsb{background:var(--red);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:var(--gloss)}
 
-/* ===== focus + reminders under tasks ===== */
-.xtools{grid-template-columns:repeat(2,minmax(0,1fr));margin:2px 0 16px}
-.xtool{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;padding:10px 12px}
-.xtool .xic{width:38px;height:38px}
 @media (prefers-reduced-motion:reduce){.m.on .dot{animation:none}}
 #stk>h2{margin-bottom:10px!important}
 #stk #xny{margin-top:10px;padding:12px 0 0;border-top:1px solid var(--line)}
@@ -416,7 +402,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient></defs></svg>
 <div class="tbar"><span><span id="dl">Day</span> <b id="hd">1</b> of 111</span><span class="tm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span style="font-weight:500">Next day in</span><code id="cd">--:--:--</code></span></div>
 <main>
-<header><div style="display:flex;align-items:center"><b>111 <em>Days</em></b></div><div style="display:flex;align-items:center;gap:8px"><button class="dm on" id="dmo" hidden aria-label="Exit demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="dml">Exit demo</span></button><button class="arr" id="hlp" aria-label="How it works" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--em)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 17h.01"/></svg></button><button class="arr" id="sos" aria-label="Urge help" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--or)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></button></div></header>
+<header><div style="display:flex;align-items:center"><b>111 <em>Days</em></b></div><div style="display:flex;align-items:center;gap:8px"><button class="dm on" id="dmo" hidden aria-label="Exit demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="dml">Exit demo</span></button><button type="button" class="arr" id="xrb" aria-label="Reminders" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--em)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/></svg></button><button class="arr" id="sos" aria-label="Urge help" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--or)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></button></div></header>
 
 
 
@@ -435,10 +421,6 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
  <div id="list"></div><div id="msg" role="status"></div>
 </div>
 
-<div class="xtools">
- <button type="button" class="xtool" id="xfb"><span class="xic" data-icon="target" style="--c:var(--em)"></span><span><b>Focus</b><small id="xfsub"></small></span></button>
- <button type="button" class="xtool" id="xrb"><span class="xic" data-icon="bell" style="--c:var(--or)"></span><span><b>Reminders</b><small id="xrsub"></small></span></button>
- </div>
 
 <div class="card">
  <h2>How was this day? <small>saves automatically</small></h2>
@@ -750,15 +732,30 @@ function showTour(i){var st=TOUR[i],last=i===TOUR.length-1;
  $("tour").hidden=false;$("tn").onclick=function(){last?endTour():showTour(i+1)};if(!last)$("ts").onclick=endTour}
 function endTour(){$("tour").hidden=true;}
 function tab(t){document.querySelectorAll("[data-p]").forEach(function(e){e.hidden=e.dataset.p!==t});document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0})}
-var URGE_SEC=900;
+var URGE_DEFAULT=15,URGE_MAX=180;
+function urgeMinutes(v){v=Math.round(+v);return v>=1?Math.min(URGE_MAX,v):URGE_DEFAULT}
 function mmss(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
 function openUrge(){var st=["Leave the place. Go near people.","Make wudu with cold water.","Pray 2 rakat.","Walk, or do push-ups.","Say Astaghfirullah and La hawla wala quwwata illa billah."];
- modal('<h3><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/></svg>Feeling an urge?</h3><p class="up">It is a wave. It rises, then it passes. Allah is with you.</p><div class="tl">'+st.map(function(t){return'<div class="st">'+t+'</div>'}).join("")+'</div><div class="ubx"><div><div id="ut">'+mmss(URGE_SEC)+'</div><p id="um">Ride the wave.</p></div><button class="go" id="us">Start</button></div><button class="cb" id="cl">Close</button>');
+ modal('<h3><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/></svg>Feeling an urge?</h3><p class="up">It is a wave. It rises, then it passes. Allah is with you.</p><div class="tl">'+st.map(function(t){return'<div class="st">'+t+'</div>'}).join("")+'</div>'
+  +'<div class="ubx"><div class="uwv" id="uwv"><div class="uwt" id="uwt"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q25 0 50 8T100 8T150 8T200 8V100H0Z"/></svg></div><b id="ut" role="timer"></b></div>'
+  +'<div class="ucr"><p id="um"></p><div class="ust"><button type="button" id="udn" aria-label="One minute less">−</button><label><input id="uin" type="number" inputmode="numeric" min="1" max="'+URGE_MAX+'" aria-label="Minutes"><span>min</span></label><button type="button" id="uup" aria-label="One minute more">+</button></div><button type="button" class="go" id="us"></button></div></div><button class="cb" id="cl">Close</button>');
  $("mbx").classList.add("leafy","urge");$("cl").onclick=close;
- $("us").onclick=function(){var end=Date.now()+URGE_SEC*1000;$("um").textContent="Ride the wave.";clearInterval(urgeT);this.textContent="Restart";var tick=function(){var t=Math.max(0,Math.round((end-Date.now())/1000));$("ut").textContent=mmss(t);if(!t){clearInterval(urgeT);$("ut").textContent="Done";$("um").textContent="Alhamdulillah. You won."}};tick();urgeT=setInterval(tick,1000)}}
+ var mins=urgeMinutes(D&&D.urgeMin),running=false;
+ /* level = share of time left: 1 = full, 0.5 = half time, 0 = empty */
+ var show=function(sec,level){$("ut").textContent=mmss(sec);$("uwt").style.height=level*100+"%"};
+ var idle=function(msg){running=false;clearInterval(urgeT);$("uwv").classList.remove("run");$("uin").value=mins;$("uin").disabled=$("udn").disabled=$("uup").disabled=false;$("us").textContent="Start";$("um").textContent=msg||"Set your time";show(mins*60,1)};
+ var setMinutes=function(v){mins=urgeMinutes(v);if(D){D.urgeMin=mins;save()}idle()};
+ $("udn").onclick=function(){setMinutes(Math.max(1,mins-1))};$("uup").onclick=function(){setMinutes(mins+1)};
+ $("uin").onchange=function(){setMinutes(this.value)};
+ $("uin").oninput=function(){if(+this.value>=1){mins=urgeMinutes(this.value);show(mins*60,1)}};
+ $("us").onclick=function(){if(running){idle();return}setMinutes($("uin").value);
+  var total=mins*60,end=Date.now()+total*1000;running=true;$("uwv").classList.add("run");$("uin").disabled=$("udn").disabled=$("uup").disabled=true;this.textContent="Stop";$("um").textContent="Ride the wave.";
+  var tick=function(){var left=Math.max(0,end-Date.now()),t=Math.ceil(left/1000);show(t,left/(total*1000));if(!t){idle("Alhamdulillah. You won.");$("ut").textContent="Done";$("uwt").style.height="0%";if(navigator.vibrate){try{navigator.vibrate([200,100,200])}catch(e){}}}};
+  tick();urgeT=setInterval(tick,250)};
+ idle()}
 function openDr(){$("dr").classList.add("open");$("dov").classList.add("show");drawList()}
 function closeDr(){$("dr").classList.remove("open");$("dov").classList.remove("show")}
-$("tasksb").onclick=openDr;$("hlp").onclick=function(){showTour(0)};
+$("tasksb").onclick=openDr;
 document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 $("path").onclick=function(e){var n=e.target.closest(".nd");if(!n)return;var j=+n.getAttribute("data-j"),st=n.getAttribute("data-s"),k=n.getAttribute("data-k"),t;
  var was=n.classList.contains("sel");[].forEach.call($("path").querySelectorAll(".nd.sel"),function(x){x.classList.remove("sel")});if(was){$("ptip").textContent=PTIP;return}n.classList.add("sel");
@@ -819,7 +816,6 @@ var la=lastEm&&accList().filter(function(x){return x.email===lastEm})[0];
 if(la){ACC=la;KEY=keyFor(la.email);startApp()}else showLogin();
 clock();setInterval(clock,1000);
 </script>
-<div id="xfm" hidden role="dialog" aria-modal="true" aria-label="Focus mode"><div class="xfm" id="xfmb"></div></div>
 <div id="xts" aria-live="polite"></div>
 <div id="xrp" hidden role="dialog" aria-modal="true" aria-label="Journey report">
  <div class="xbar"><button type="button" class="go" id="xrps">Save as PDF</button><button type="button" class="sec" id="xrpc">Close</button></div>
@@ -829,7 +825,7 @@ clock();setInterval(clock,1000);
 /* ===== Added features =====
    This script sits on top of the original app and does not edit its code.
    It wraps two original functions: render() and cleanData().
-   New saved fields in D: why, niy, focus, rem, cb. */
+   New saved fields in D: why, niy, rem, cb, urgeMin (focus: old history, kept). */
 (function () {
   "use strict";
 
@@ -843,8 +839,6 @@ clock();setInterval(clock,1000);
   }
   var ICONS = {
     heart: icon('<path d="M12 20s-8-4.8-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6.2-8 11-8 11z"/>'),
-    target: icon('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>'),
-    bell: icon('<path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/>'),
     sunrise: icon('<path d="M17 18a5 5 0 00-10 0M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/>'),
     back: icon('<path d="M4 12a8 8 0 102.5-5.8L4 8.5M4 3.5v5h5"/>'),
     file: icon('<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>')
@@ -854,7 +848,6 @@ clock();setInterval(clock,1000);
   function nowMinutes() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   function toMinutes(time) { var p = time.split(":"); return +p[0] * 60 + +p[1]; }
   function time12(time) { var m = toMinutes(time), h = Math.floor(m / 60); return (h % 12 || 12) + ":" + time.slice(3) + (h < 12 ? " AM" : " PM"); }
-  function clockText(seconds) { return mmss(Math.max(0, seconds)); }
   function dateText(k, withYear) { return toDate(k).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: withYear ? "numeric" : undefined }); }
   function storeGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function storeSet(k, v) {
@@ -864,10 +857,6 @@ clock();setInterval(clock,1000);
   function pendingTasks() {
     var done = todayRecord().c;
     return miss().filter(function (m) { return !done[m.id]; });
-  }
-  function focusToday() {
-    var list = (D.focus && D.focus[today]) || [];
-    return { count: list.length, minutes: list.reduce(function (sum, s) { return sum + s.min; }, 0) };
   }
   function reminderTimes() { return (D.rem && D.rem.times) || {}; }
   /* longest streak, and the first date each milestone was reached (same rules as the streak) */
@@ -961,153 +950,20 @@ clock();setInterval(clock,1000);
     };
   }
 
-  /* ---------- 3. focus mode ---------- */
-  var focus = null;          /* running or finished session */
-  var focusOwner = null;     /* account whose stored session was loaded */
-  var wakeLock = null, audio = null, normalTitle = document.title;
-
-  function focusKey() { return KEY + ":focus"; }
-  function storeFocus() { if (!demo) storeSet(focusKey(), focus && !focus.result ? focus : null); }
-
-  function openFocusSetup(taskId) {
-    var tasks = pendingTasks(), length = 25, stats = focusToday();
-    var first = taskId || ((tasks.filter(function (m) { return m.m === "r"; })[0] || tasks[0] || {}).id || "");
-    modal('<h3>Focus mode</h3><p class="xnote">One task, one timer, nothing else on the screen.' +
-      (stats.count ? " Today: " + stats.minutes + " min in " + plural(stats.count, "session") + "." : "") +
-      '</p><p class="lb">Task</p><select id="xft"><option value="">Just focus</option>' +
-      tasks.map(function (m) { return '<option value="' + m.id + '">' + esc(m.t) + "</option>"; }).join("") +
-      '</select><p class="lb">Time</p><div class="xlen" id="xfl"><button type="button" data-min="25" aria-pressed="true">25<small>minutes</small></button><button type="button" data-min="50" aria-pressed="false">50<small>minutes</small></button></div><button type="button" class="go" id="xfs">Start focus</button><button type="button" class="sec" style="width:100%;margin-top:8px" id="xfc">Cancel</button>');
-    $("xft").value = first;
-    $("xfl").onclick = function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      length = +b.dataset.min;
-      [].forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b); });
-    };
-    $("xfc").onclick = close;
-    $("xfs").onclick = function () {
-      var id = $("xft").value;
-      close(); startFocus(id, length);
-    };
-  }
-  function startFocus(id, length) {
-    try { var Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audio = audio || new Ctx(); if (audio) audio.resume(); } catch (e) { audio = null; }
-    focus = { id: id, name: id ? title(id) : "Focus time", len: length, end: Date.now() + length * 60000, left: 0, away: 0 };
-    storeFocus(); showFocus();
-  }
-  function secondsLeft() { return Math.ceil((focus.end ? focus.end - Date.now() : focus.left) / 1000); }
-
-  function keepScreenOn() {
-    if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (lock) { wakeLock = lock; }).catch(function () {});
-  }
-  function releaseScreen() { if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; } }
-
-  function setBackgroundInert(on) {
-    [].forEach.call(document.querySelectorAll("main,#bn,.tbar,#dr"), function (el) { el.inert = on; });
-    document.body.style.overflow = on ? "hidden" : "";
-  }
-  function showFocus() {
-    var intention = D.niy && D.niy[today];
-    closeDr(); setBackgroundInert(true); $("xts").innerHTML = "";
-    $("xfm").hidden = false;
-    $("xfmb").innerHTML = "<h3>" + esc(focus.name) + '</h3><p class="xnote">' + (intention ? esc(intention) : "Put the phone down. One thing only.") +
-      '</p><div class="xclock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" style="stroke:var(--tile)"/><circle id="xfr" cx="60" cy="60" r="54" stroke-linecap="round" stroke-dasharray="339.3" transform="rotate(-90 60 60)" style="stroke:var(--em)"/></svg><b id="xftm" role="timer"></b></div>' +
-      '<button type="button" class="go" id="xfp"></button><button type="button" class="sec" id="xfx">End session</button>';
-    $("xfp").onclick = function () {
-      if (focus.end) { focus.left = Math.max(0, focus.end - Date.now()); focus.end = null; releaseScreen(); }
-      else { focus.end = Date.now() + focus.left; keepScreenOn(); }
-      storeFocus(); tickFocus();
-    };
-    $("xfx").onclick = function () {
-      confirmBox("End this focus session now? The time you focused will be saved.", "End session", function () { if (focus && !focus.result) finishFocus(false); });
-    };
-    keepScreenOn(); tickFocus();
-  }
-  function tickFocus() {
-    if (!focus || focus.result || !D) return;
-    var s = secondsLeft();
-    if (focus.end && s <= 0) { finishFocus(true); return; }
-    $("xftm").textContent = clockText(s);
-    $("xfr").style.strokeDashoffset = 339.3 * (1 - Math.max(0, s) / (focus.len * 60));
-    $("xfp").textContent = focus.end ? "Pause" : "Resume";
-    document.title = clockText(s) + " · Focus";
-  }
-  function beep() {
-    if (!audio) return;
-    [0, 0.35, 0.7].forEach(function (delay) {
-      var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + delay;
-      o.frequency.value = 660; g.gain.setValueAtTime(0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.3);
-    });
-  }
-  function finishFocus(completed) {
-    var spent = completed ? focus.len : Math.floor((focus.len * 60 - secondsLeft()) / 60);
-    var endedOn = key(new Date(completed ? focus.end : Date.now()));
-    close();
-    focus.end = null; focus.result = { min: spent };
-    if (spent >= 1) {
-      D.focus = D.focus || {};
-      (D.focus[endedOn] = D.focus[endedOn] || []).push({ id: focus.id, t: focus.name, min: spent });
-      save();
-    }
-    storeFocus(); releaseScreen(); document.title = normalTitle;
-    if (completed) {
-      beep();
-      if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) { /* not supported */ } }
-      if (document.hidden) systemNotify("Focus session complete", focus.name + ": " + spent + " minutes.", "focus");
-    }
-    showFocusResult(completed);
-    drawTools();
-  }
-  function showFocusResult(completed) {
-    var stats = focusToday(), spent = focus.result.min;
-    var canTick = focus.id && pendingTasks().some(function (m) { return m.id === focus.id; }) && spent >= 1;
-    $("xfmb").innerHTML = "<h3>" + (completed ? "Session complete" : "Session ended") + '</h3><b class="xbig">' + spent + '</b><p class="xnote" style="margin:0 0 14px">' +
-      (spent === 1 ? "minute" : "minutes") + " of focus on " + esc(focus.name) + "</p>" +
-      '<div class="xline"><span>Focus today</span><b>' + stats.minutes + " min · " + plural(stats.count, "session") + "</b></div>" +
-      '<div class="xline"><span>Tasks done today</span><b>' + cnt(todayRecord()) + " of " + miss().length + "</b></div>" +
-      '<div class="xline"><span>Times you left this screen</span><b>' + focus.away + "</b></div>" +
-      (canTick ? '<p style="margin:16px 0 0">Did you finish this task?</p><button type="button" class="go" id="xfy" style="margin-top:8px">Yes, tick it</button><button type="button" class="sec" id="xfn">Not yet</button>'
-        : '<button type="button" class="go" id="xfn">Back to today</button>') +
-      '<button type="button" class="sec" id="xfa">Start another session</button>';
-    var id = focus.id;
-    $("xfn").onclick = endFocusScreen;
-    $("xfa").onclick = function () { endFocusScreen(); openFocusSetup(id); };
-    if (canTick) $("xfy").onclick = function () { endFocusScreen(); tickTask(id); };
-  }
-  function hideFocusScreen() {
-    focus = null; releaseScreen(); document.title = normalTitle;
-    $("xfm").hidden = true; setBackgroundInert(false);
-  }
-  function endFocusScreen() { hideFocusScreen(); storeFocus(); }
-  function tickTask(id) {
-    var wasDone = state(today) === "ok", r = JSON.parse(JSON.stringify(todayRecord()));
-    r.c[id] = true; D.days[today] = r; save(); render(true);
-    if (!wasDone && state(today) === "ok") popDone(today);
-  }
-  /* Bring back a session after a reload, once per account. */
-  function restoreFocus() {
-    var owner = demo ? "demo" : KEY;
-    if (focusOwner === owner) return;
-    focusOwner = owner;
-    if (focus) hideFocusScreen();
-    if (demo) return;
-    var saved = storeGet(focusKey());
-    if (saved && typeof saved.len === "number" && typeof saved.name === "string" && (saved.end || saved.left > 0)) { focus = saved; showFocus(); }
-  }
-  document.addEventListener("visibilitychange", function () {
-    if (!focus || focus.result) { if (!document.hidden) checkReminders(); return; }
-    if (document.hidden) { if (focus.end) { focus.away++; storeFocus(); } }
-    else { if (focus.end) keepScreenOn(); tickFocus(); }
-  });
-
   /* ---------- 4. reminders: one time for each task ---------- */
   var LATE_MINUTES = 60;
   var DEFAULT_MORNING = "08:00", DEFAULT_EVENING = "21:00", DEFAULT_LATE = 150;   /* default reminders */   /* a sleeping phone can still show a reminder up to this late */
-  var worker = null;
+  /* sw.js lets the phone show notifications. It needs HTTPS (or localhost). */
+  var swReady = null;
   if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
-    /* sw.js is optional. Android Chrome needs it to show system notifications. */
-    navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; })
-      .then(function (reg) { worker = reg; }).catch(function () {});
+    swReady = navigator.serviceWorker.register("sw.js")
+      .then(function () { return navigator.serviceWorker.ready; })
+      .catch(function () { return null; });
+  }
+  /* waits a little for sw.js, so a reminder at start-up is not lost */
+  function serviceWorker() {
+    if (!swReady) return Promise.resolve(null);
+    return Promise.race([swReady, new Promise(function (done) { setTimeout(function () { done(null); }, 4000); })]);
   }
   function permission() { return "Notification" in window ? Notification.permission : "unsupported"; }
   function askPermission(done) {
@@ -1140,29 +996,35 @@ clock();setInterval(clock,1000);
       return (iconCache[key] = c.toDataURL("image/png"));
     } catch (e) { return undefined; }
   }
-  function systemNotify(heading, body, tag, taskId) {
-    if (permission() !== "granted") return;
+  /* resolves to true when the phone or computer showed the notification */
+  function systemNotify(heading, body, tag) {
+    if (permission() !== "granted") return Promise.resolve(false);
     var options = {
       body: body, tag: "111days-" + tag, renotify: true, timestamp: Date.now(), lang: "en",
-      icon: drawIcon(192, false), badge: drawIcon(96, true), vibrate: [120, 70, 120],
-      data: { url: location.href.split("#")[0], taskId: taskId || "" }
+      icon: drawIcon(192, false), badge: drawIcon(96, true), vibrate: [200, 100, 200],
+      data: { url: location.href.split("#")[0] }
     };
-    if (worker) {
-      if (taskId) options.actions = [{ action: "focus", title: "Focus now" }];
-      worker.showNotification(heading, options).catch(function () {});
-      return;
-    }
-    try { delete options.renotify; new Notification(heading, options); } catch (e) { /* this browser needs sw.js */ }
+    return serviceWorker().then(function (reg) {
+      if (reg) return reg.showNotification(heading, options).then(function () { return true; });
+      delete options.renotify; delete options.vibrate;
+      new Notification(heading, options);   /* computers only; phones need sw.js */
+      return true;
+    }).catch(function () { return false; });
   }
-  function remind(tag, heading, body, taskId, plain) {
+  /* a box inside the page, used only when a notification cannot be shown */
+  function showInPage(tag, heading, body) {
     var box = document.createElement("div");
     box.className = "xtoast"; box.setAttribute("role", "alert"); box.dataset.tag = tag;
-    box.innerHTML = "<b>" + esc(heading) + "</b><p>" + esc(body) + '</p><div class="xacts"><button type="button" class="go">Focus now</button><button type="button" class="sec">Close</button></div>';
+    box.innerHTML = "<b>" + esc(heading) + "</b><p>" + esc(body) + '</p><div class="xacts"><button type="button" class="sec">Close</button></div>';
     [].forEach.call($("xts").children, function (old) { if (old.dataset.tag === tag) old.remove(); });
     $("xts").appendChild(box);
-    box.querySelector(".go").onclick = function () { box.remove(); openFocusSetup(taskId); };
-    box.querySelector(".sec").onclick = function () { box.remove(); };
-    if (document.hidden) systemNotify(heading, body, tag, plain ? "" : taskId);
+    box.querySelector("button").onclick = function () { box.remove(); };
+  }
+  function remind(tag, heading, body) {
+    var owner = D;
+    systemNotify(heading, body, tag).then(function (shown) {
+      if (!shown && D === owner) showInPage(tag, heading, body);
+    });
   }
   /* Sent history has its own key, so a background tab never overwrites the main data. */
   function sentKey() { return (demo ? "demo" : KEY) + ":sent"; }
@@ -1171,7 +1033,7 @@ clock();setInterval(clock,1000);
     return log && log.date === today && log.done ? log : { date: today, done: {} };
   }
   function checkReminders() {
-    if (!D || (focus && !focus.result) || !$("lg").hidden || key(new Date()) !== today) return;
+    if (!D || !$("lg").hidden || key(new Date()) !== today) return;
     var times = reminderTimes(), log = sentToday(), minute = nowMinutes(), changed = false;
     pendingTasks().forEach(function (m) {
       var time = times[m.id];
@@ -1179,16 +1041,15 @@ clock();setInterval(clock,1000);
       var late = minute - toMinutes(time), mark = m.id + "@" + time;
       if (late < 0 || late > LATE_MINUTES || log.done[mark]) return;
       log.done[mark] = changed = true;
-      remind("task-" + m.id, "\u23f0 " + m.t, "Time for this task \u00b7 " + time12(time) + ". Tap to start focus.", m.id);
+      remind("task-" + m.id, "\u23f0 " + m.t, "Time for this task \u00b7 " + time12(time) + ".");
     });
     /* default reminders from the app */
     var pend = pendingTasks(), todo = pend.filter(function (m) { return m.m === "r"; });
-    var first = (todo[0] || pend[0] || {}).id;
     var fire = function (mark, at, heading, body) {
       var late = minute - toMinutes(at);
       if (late < 0 || late > DEFAULT_LATE || log.done[mark]) return;
       log.done[mark] = changed = true;
-      remind("def-" + mark, heading, body, first, true);
+      remind("def-" + mark, heading, body);
     };
     if (pend.length) {
       var names = (todo.length ? todo : pend).map(function (m) { return m.t; });
@@ -1234,7 +1095,12 @@ clock();setInterval(clock,1000);
         if ($("xta") && $("ov").classList.contains("show")) openReminders();
       });
     };
-    if ($("xtn")) $("xtn").onclick = function () { systemNotify("\u23f0 Test reminder", "This is how your reminders will look.", "test"); };
+    if ($("xtn")) $("xtn").onclick = function () {
+      systemNotify("\u23f0 Test reminder", "This is how your reminders will look.", "test").then(function (shown) {
+        if ($("xrm")) $("xrm").textContent = shown ? "Test sent. Check your notification bar."
+          : "Could not show it. Upload sw.js next to this page, then reload.";
+      });
+    };
     $("xrs").onclick = function () {
       var id = $("xr1").value, time = $("xr2").value;
       if (!id || !TIME_RE.test(time)) { $("xrm").textContent = "Choose a task and a time first."; return; }
@@ -1261,11 +1127,8 @@ clock();setInterval(clock,1000);
 
   /* ---------- tool tiles ---------- */
   function drawTools() {
-    var f = focusToday(), times = reminderTimes(), p = comebackProgress();
-    var count = miss().filter(function (m) { return times[m.id]; }).length;
+    var p = comebackProgress();
     var suggest = !p && miss().length > 0 && missedRecently();
-    $("xfsub").textContent = f.count ? f.minutes + " min today" : "25 / 50 min";
-    $("xrsub").textContent = count ? count + " set" : "None";
     $("xcsub").textContent = p ? (p.finished ? "Complete" : p.done + " of 3 done") : suggest ? "Try it now" : "3 days";
     $("xcb").classList.toggle("on", suggest);
   }
@@ -1287,9 +1150,6 @@ clock();setInterval(clock,1000);
     for (n = 1; n <= tn; n++) keys.push(add(D.start, n - 1));
     var completed = keys.filter(function (k) { return state(k) === "ok"; }).length;
     var ticks = keys.reduce(function (sum, k) { return sum + cnt(D.days[k]); }, 0);
-    var minutes = keys.reduce(function (sum, k) {
-      return sum + ((D.focus && D.focus[k]) || []).reduce(function (a, s) { return a + s.min; }, 0);
-    }, 0);
     var best = streakHistory().best;
     var stat = function (value, label) { return "<div><b>" + value + "</b><small>" + label + "</small></div>"; };
     var map = "";
@@ -1297,13 +1157,18 @@ clock();setInterval(clock,1000);
     return "<h1>My 111 days journey</h1><p class=\"xsub\">" + esc((ACC && (ACC.name || ACC.email)) || "Demo") + "<br>Day " + tn + " of " + T + ", " +
       dateText(D.start, true) + " to " + dateText(keys[tn - 1], true) + "</p>" +
       '<div class="xstats">' + stat(completed, "days completed") + stat((list.length ? Math.round(ticks / (list.length * tn) * 100) : 0) + "%", "tasks done") +
-      stat(best, "best streak") + stat(minutes, "focus minutes") + "</div>" +
+      stat(best, "best streak") + "</div>" +
       '<h2>My days</h2><div class="xmap">' + map + '</div><div class="xkey"><span class="ok">Done</span><span class="part">Incomplete</span><span class="sl">Slip</span><span class="none">No entry</span><span class="cur">Today</span></div>' +
       "<h2>Tasks</h2>" + list.map(function (m) {
         var done = keys.filter(function (k) { return D.days[k] && D.days[k].c[m.id]; }).length;
         return '<div class="xtask"><span>' + esc(m.t) + '</span><i><u style="width:' + Math.round(done / tn * 100) + '%"></u></i><span>' + done + " of " + tn + "</span></div>";
       }).join("") +
       '<h2>Milestones</h2><div class="xbadges">' + MSJ.map(function (m) { return '<span class="' + (best >= m ? "got" : "") + '">' + m + " days</span>"; }).join("") + "</div>";
+  }
+  var normalTitle = document.title;
+  function setBackgroundInert(on) {
+    [].forEach.call(document.querySelectorAll("main,#bn,.tbar,#dr"), function (el) { el.inert = on; });
+    document.body.style.overflow = on ? "hidden" : "";
   }
   function openReport() {
     $("xrpp").innerHTML = reportHTML();
@@ -1324,7 +1189,7 @@ clock();setInterval(clock,1000);
   /* ---------- connect to the original app ---------- */
   function drawExtras() {
     if (!D) return;
-    restoreFocus(); drawNiyyah(); drawTools(); drawMilestones();
+    drawNiyyah(); drawTools(); drawMilestones();
   }
   var baseRender = render;
   render = function (fromTick) { baseRender(fromTick); drawExtras(); };
@@ -1347,28 +1212,18 @@ clock();setInterval(clock,1000);
     var times = (input.rem && input.rem.times) || {};
     entries(times).forEach(function (id) { if (ID_RE.test(id) && TIME_RE.test(times[id])) out.rem.times[id] = times[id]; });
     if (input.cb && DATE_RE.test(input.cb.start)) out.cb = { start: input.cb.start };
+    if (Number.isInteger(input.urgeMin) && input.urgeMin >= 1 && input.urgeMin <= URGE_MAX) out.urgeMin = input.urgeMin;
     return out;
   };
 
-  $("xfb").onclick = function () { openFocusSetup(); };
   $("xrb").onclick = function () { openReminders(); };
   $("xcb").onclick = openComeback;
   $("xrpb").onclick = openReport;
-  $("so").addEventListener("click", function () { focusOwner = null; $("xts").innerHTML = ""; });
+  $("so").addEventListener("click", function () { $("xts").innerHTML = ""; });
   [].forEach.call(document.querySelectorAll(".xic[data-icon]"), function (el) { el.innerHTML = ICONS[el.dataset.icon]; });
 
-  setInterval(tickFocus, 500);
   setInterval(checkReminders, 5000);
-  function fromNotification() {
-    var m = /^#focus-(.+)$/.exec(location.hash);
-    if (!m) return;
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-    if (D && !demo && $("lg").hidden) openFocusSetup(m[1]);
-  }
-  window.addEventListener("hashchange", fromNotification);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (e) {
-    if (e.data && e.data.type === "focus" && D && !demo) openFocusSetup(e.data.taskId || undefined);
-  });
-  drawExtras(); checkReminders(); setTimeout(fromNotification, 700);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkReminders(); });
+  drawExtras(); checkReminders();
 })();
 </script></body></html>
