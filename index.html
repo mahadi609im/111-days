@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>111 Days</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1a16'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%2310b981'/%3E%3Ccircle cx='29' cy='33' r='15' fill='%23f1f7f5'/%3E%3Ccircle cx='36' cy='29' r='13' fill='%2310b981'/%3E%3Cpath d='M45 15l1.8 4.2 4.2 1.8-4.2 1.8L45 27l-1.8-4.2-4.2-1.8 4.2-1.8z' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="icon" id="fav" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f131a'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#090b0f;--card:#0f131a;--tile:#151a23;--ink:#eef4f2;--mute:#8a9a96;--line:#15352d;--em:#10b981;--emr:16,185,129;--ok:#10b981;--or:#f59e0b;--orr:245,158,11;--red:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -71,7 +71,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .td.slip{border-color:var(--red);background:linear-gradient(rgba(239,68,68,.16),rgba(239,68,68,.16)),var(--card);box-shadow:0 0 24px rgba(239,68,68,.32)}.td.slip b{color:var(--red)}
 .lf.good.on{box-shadow:0 0 0 3px rgba(16,185,129,.4)}.lf.small.on{box-shadow:0 0 0 3px rgba(var(--orr),.4)}.lf.slip.on{box-shadow:0 0 0 3px rgba(239,68,68,.45)}
 .mr{position:relative;display:flex;justify-content:center;margin-top:8px}.more{background:var(--card);border:1px dashed var(--em);color:var(--em);border-radius:18px 4px 18px 4px;padding:8px 20px;font:600 13px system-ui;cursor:pointer;min-height:40px}
-.card:has(#path),.card:has(#grid){background:radial-gradient(60% 90% at 10% 15%,rgba(var(--emr),.14),transparent),radial-gradient(50% 80% at 90% 25%,rgba(var(--orr),.1),transparent),radial-gradient(60% 90% at 55% 100%,rgba(59,130,246,.14),transparent),var(--card)}
+
 .tbar{position:sticky;top:0;z-index:30;background:var(--or);color:#1a1100;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600}.tbar .tm{display:flex;align-items:center;gap:7px}.tbar code{font:700 14px ui-monospace,Menlo,monospace}
 .vm{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:600 13px system-ui;cursor:pointer;min-height:46px;text-align:left}
 .vm .vi,.vm .va{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}.vm .vt{flex:1}.vm .va{font-size:18px;line-height:1}
@@ -252,6 +252,7 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 /* popups */
 .xnote{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
 .xnote:empty{display:none}
+.xrow2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px;font-size:13px;color:var(--mute)}.xrow2 .sec{flex:none;min-height:38px;padding:6px 14px;font-size:13px}
 .xwide{width:100%;margin-top:16px}
 .xline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:8px 8px 8px 12px;font-size:13.5px;background:var(--tile);border-radius:14px 4px 14px 4px}
 .xline span{min-width:0;overflow-wrap:anywhere}
@@ -376,6 +377,11 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 .bar i,.xtask u,.m.on .dot{box-shadow:var(--gloss)}
 .xtask u{background:var(--ok)}
 .cb,.mb.leafy .cb,.sec{background:var(--dark);color:var(--ink);font-weight:600;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.2)}
+/* ===== calendar pager: segmented ===== */
+.gh:has(.pg){display:block}
+.pg{display:flex;width:100%;gap:4px;padding:4px;background:var(--dark);border:1px solid rgba(255,255,255,.08);border-radius:16px 5px 16px 5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.pg button{flex:1;min-width:0;min-height:38px;padding:0;background:none;border:1px solid transparent;border-radius:12px 3px 12px 3px;color:var(--mute);font:700 13.5px system-ui;cursor:pointer}
+.pg button.on{background:var(--em);color:var(--onem);border-color:rgba(255,255,255,.28);box-shadow:var(--gloss)}
 .card.rst .rsb{background:var(--red);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:var(--gloss)}
 
 /* ===== focus + reminders under tasks ===== */
@@ -384,7 +390,8 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 .xtool .xic{width:38px;height:38px}
 @media (prefers-reduced-motion:reduce){.m.on .dot{animation:none}}
 </style>
-<script>try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"orange")}catch(e){document.documentElement.setAttribute("data-tc","orange")}</script></head><body>
+<script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
+try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"orange")}catch(e){document.documentElement.setAttribute("data-tc","orange")}window.setFav()</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient></defs></svg>
 <div class="tbar"><span><span id="dl">Day</span> <b id="hd">1</b> of 111</span><span class="tm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span style="font-weight:500">Next day in</span><code id="cd">--:--:--</code></span></div>
 <main>
@@ -435,7 +442,7 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
  <p class="tiny" style="font-size:14px"><span id="rt">0 / 111</span> Days Completed</p><p class="cs" style="text-align:center;margin:0">A day counts when all Mandatory tasks are done.</p></div>
 
 <div class="card">
- <div class="gh"><div class="pg"><button id="gp" aria-label="Previous page">‹</button><b id="gr">1–40</b><button id="gn" aria-label="Next page">›</button></div>
+ <div class="gh"><div class="pg"><button data-pg="0">1–42</button><button data-pg="1">43–84</button><button data-pg="2">85–111</button></div>
  </div>
  <div class="grid" id="grid"></div><div class="tiny" id="gtip" hidden></div><div class="leg" style="justify-content:center;flex-wrap:wrap;margin-top:16px"><span style="color:var(--ok)">● Done</span><span style="color:var(--or)">● Incomplete</span><span style="color:var(--red)">● Slip</span><span style="color:var(--mute)"><i class="dk"></i>No entry</span></div>
 </div>
@@ -478,8 +485,6 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
  <h4>YOUR LIST <span style="text-transform:none;letter-spacing:0;font-weight:400">· hold a task and drag to reorder</span></h4>
  <div id="chl"></div>
 <div id="thz"><h4>THEME</h4><div class="thr"><button type="button" data-tc="orange" aria-pressed="true">&#127818; Orange</button><button type="button" data-tc="green" aria-pressed="false">&#128154; Green</button></div></div>
-<div id="bkz"><h4>BACKUP</h4><p class="cs" style="margin:0 0 8px">Your data is only in this browser. Save a backup file now and then.</p><div style="display:flex;gap:8px"><button class="sec" id="exp" style="flex:1">Save backup</button><button class="sec" id="imp" style="flex:1">Restore</button></div><input type="file" id="impf" accept=".json,application/json" hidden><p class="tiny" id="bkm" role="status" style="margin:8px 0 0"></p></div>
-<div class="dz" id="rz" style="margin-top:26px"><button class="dng2" id="reset">Start over from today</button></div>
 </aside>
 <div class="ov" id="ov"><div class="mb" id="mbx" role="dialog" aria-modal="true"></div></div>
 <div id="lg" hidden style="position:fixed;inset:0;z-index:100;background:rgba(5,8,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px">
@@ -569,7 +574,7 @@ $("note").oninput=function(){if(!canEdit(sel))return;var r=rec();r.note=this.val
 $("wt").onclick=function(){wrOpen=!wrOpen;render(true)};
 $("lkb").onclick=function(){unl=unl===sel?null:sel;render(true)};
 $("bk").onclick=function(){sel=today;render();window.scrollTo({top:0,behavior:"smooth"})};
-$("gp").onclick=function(){if(page>0){page--;drawGrid()}};$("gn").onclick=function(){if(page<2){page++;drawGrid()}};
+[].forEach.call(document.querySelectorAll(".pg [data-pg]"),function(b){b.onclick=function(){page=+b.dataset.pg;drawGrid()}});
 var open2=null,treeAll=false,demo=false,REAL=null,wrOpen=false;
 function hist(){var src=Object.assign({},D.days);for(var q=1;q<dayNo(today);q++){var qk=add(D.start,q-1);if(!src[qk])src[qk]={c:{},mood:"",wrong:[],slip:false,hard:"",note:""}}var ks=Object.keys(src).filter(function(k){var r=src[k];return dayNo(k)>=1&&k<=today&&(k<today||r.mood||r.note||r.slip)}).sort().reverse(),h="",el=$("hist");
  if(!ks.length){el.className="";el.innerHTML='<p class="tiny">Your tree is empty. Choose how a day went, and a leaf will grow here.</p>';return}
@@ -627,7 +632,7 @@ function drawJournal(){var tn=dayNo(today),days=[],q,g=0,sm=0,sl=0,no=0,run=0,be
   +tile("#f59e0b",'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',"NEEDS MORE CARE",mm?esc(mm[0]):"Nothing","Mandatory task missed "+(mm?"on "+mm[1]+" day"+(mm[1]>1?"s":""):"never so far"))
   +tile("#a78bfa",'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',"MOST MISTAKES",xx?esc(xx[0]):"None yet",xx?"Marked as a small mistake "+S1(xx[1]):"No small mistakes marked")
   +'<span class="hub" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/></svg></span></div>'}
-function drawGrid(){var P=42,a=page*P+1,b=Math.min(T,a+P-1),h="";$("gr").textContent=a+"\u2013"+b;
+function drawGrid(){var P=42,a=page*P+1,b=Math.min(T,a+P-1),h="";[].forEach.call(document.querySelectorAll(".pg [data-pg]"),function(x){x.classList.toggle("on",+x.dataset.pg===page)});
  for(var j=a;j<=b;j++){if((j-1)%7===0)h+='<em class="wk">W'+(((j-1)/7|0)+1)+'</em>';var k=add(D.start,j-1),s=ds(k);h+='<span data-j="'+j+'" class="'+(s==="cur"?"":s)+(k===today&&s==="cur"?" tdy":"")+(k>today?" fut":"")+'" title="Day '+j+'">'+(k===today&&s==="cur"?"\u25b6":j)+'</span>'}
  $("grid").innerHTML=h;$("gtip").innerHTML=""}
 var LOCKED='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',UNLOCKED='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.5-1.5"/></svg>';
@@ -695,8 +700,8 @@ function buildDemo(){var s=7,rnd=function(){s=(s*9301+49297)%233280;return s/233
   ms.forEach(function(m){var ok;if(mood==="slip")ok=m.m==="r"?rnd()<.6:rnd()<.35;else if(wrong.indexOf(m.id)>-1)ok=FM[n]?false:true;else ok=m.m==="r"?true:rnd()<Math.min(.95,.55+n/100);if(ok)c[m.id]=true});
   var nt=NT[mood];days[add(add(today,-45),n-1)]={c:c,mood:mood,slip:mood==="slip",wrong:wrong,hard:mood==="good"?"":(mood==="slip"?"Late night":HT[n%3]),note:(mood!=="good"||n%3)?nt[n%nt.length]:""}}
  return{start:add(today,-45),days:days,missions:ms}}
-function enterDemo(){REAL=D;D=buildDemo();demo=true;sel=today;page=1;drawPath.d=0;open2=null;treeAll=false;closeDr();$("rz").hidden=true;$("bkz").hidden=true;$("dl").textContent="Demo \u00b7 Day";$("dmo").hidden=false;build();render();tab("today")}
-function exitDemo(){demo=false;D=REAL;REAL=null;$("rz").hidden=false;$("bkz").hidden=false;$("dl").textContent="Day";$("dmo").hidden=true;drawPath.d=0;open2=null;treeAll=false;if(D){sel=today;page=Math.min(2,Math.floor((Math.max(dayNo(today),1)-1)/42));build();render();tab("today")}else showLogin()}
+function enterDemo(){REAL=D;D=buildDemo();demo=true;sel=today;page=1;drawPath.d=0;open2=null;treeAll=false;closeDr();$("dl").textContent="Demo \u00b7 Day";$("dmo").hidden=false;build();render();tab("today")}
+function exitDemo(){demo=false;D=REAL;REAL=null;$("dl").textContent="Day";$("dmo").hidden=true;drawPath.d=0;open2=null;treeAll=false;if(D){sel=today;page=Math.min(2,Math.floor((Math.max(dayNo(today),1)-1)/42));build();render();tab("today")}else showLogin()}
 var EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function accList(){try{return JSON.parse(localStorage.getItem("m115_accts")||"[]")}catch(e){return[]}}
 function keyFor(em){return"m115b:"+em}
@@ -784,12 +789,6 @@ function cleanData(o){var dk=/^\d{4}-\d{2}-\d{2}$/,idr=/^[\w-]{1,40}$/,str=funct
  Object.keys(o.days).forEach(function(k){var r=o.days[k];if(!dk.test(k)||!r)return;var c={};Object.keys(r.c||{}).forEach(function(i){if(idr.test(i)&&r.c[i])c[i]=true});
   var mo=["good","small","slip"].indexOf(r.mood)>-1?r.mood:"";days[k]={c:c,mood:mo,slip:!!r.slip,wrong:(Array.isArray(r.wrong)?r.wrong:[]).filter(function(i){return idr.test(i)}),hard:["Morning","Afternoon","Evening","Late night"].indexOf(r.hard)>-1?r.hard:"",note:str(r.note,200)}});
  return{start:o.start,days:days,missions:ms,v2:1,fx1:1,tour:today}}
-$("exp").onclick=function(){var a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify({app:"111days",data:D})],{type:"application/json"}));a.href=u;a.download="111-days-backup-"+today+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);$("bkm").textContent="Backup file created. Check your downloads."};
-$("imp").onclick=function(){$("impf").click()};
-$("impf").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){var n=null;try{var o=JSON.parse(rd.result);if(o&&o.app==="111days")n=cleanData(o.data)}catch(e){}
-  if(!n){$("bkm").textContent="This is not a 111 Days backup file.";return}
-  confirmBox("Replace the data of this account with the backup ("+Object.keys(n.days).length+" saved days)? Current data will be lost.","Restore",function(){D=n;save();sel=today;unl=null;open2=null;page=Math.max(0,Math.min(2,Math.floor((Math.max(dayNo(today),1)-1)/42)));drawPath.d=0;build();render();drawList();$("bkm").textContent="Backup restored."})};rd.readAsText(f)};
-$("reset").onclick=function(){confirmBox("Delete all days and start again from today? Your task list stays.","Start over",function(){D.start=today;D.days={};save();sel=today;page=0;drawPath.d=0;render()})};
 (function(){var cur=document.documentElement.getAttribute("data-tc")||"orange",bs=document.querySelectorAll(".thr button");function mark(){bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tc===cur?"true":"false")})}mark();bs.forEach(function(b){b.onclick=function(){cur=b.dataset.tc;document.documentElement.setAttribute("data-tc",cur);try{localStorage.setItem("111tc",cur)}catch(e){}mark()}})})();
 $("rsm").onclick=function(){confirmBox("Restart the mission from Day 1 today? All your days, streak and progress will be deleted. Your task list stays. This cannot be undone.","Restart mission",function(){D.start=today;D.days={};save();sel=today;page=0;drawPath.d=0;render();tab("today")})};
 $("lem").addEventListener("input",function(){var ok=EMRE.test(this.value.trim());$("lgo").classList.toggle("on",ok);$("lgo").disabled=!ok;renderSug()});
@@ -1101,13 +1100,46 @@ clock();setInterval(clock,1000);
     var asked = Notification.requestPermission(done);
     if (asked && asked.then) asked.then(done);
   }
-  function systemNotify(heading, body, tag) {
-    if (permission() !== "granted") return;
-    var options = { body: body, tag: "111days-" + tag, data: { url: location.href } };
-    if (worker) { worker.showNotification(heading, options).catch(function () {}); return; }
-    try { new Notification(heading, options); } catch (e) { /* this browser needs sw.js */ }
+  /* app icon and badge are drawn here, so no image files are needed */
+  var iconCache = {};
+  function drawIcon(size, mono) {
+    var key = size + (mono ? "m" : "c");
+    if (iconCache[key]) return iconCache[key];
+    try {
+      var c = document.createElement("canvas"), g, accent;
+      c.width = c.height = size; g = c.getContext("2d");
+      accent = (getComputedStyle(document.documentElement).getPropertyValue("--em") || "#10b981").trim();
+      if (!mono) {
+        var k = size / 64;
+        g.fillStyle = "#0f131a"; g.beginPath();
+        if (g.roundRect) g.roundRect(0, 0, size, size, size * 0.25); else g.rect(0, 0, size, size);
+        g.fill(); g.save(); g.scale(k, k);
+        g.fillStyle = "#10b981"; g.fill(new Path2D("M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z"));
+        g.strokeStyle = "#0f131a"; g.lineWidth = 4; g.lineCap = g.lineJoin = "round"; g.stroke(new Path2D("M17 47 35 29"));
+        g.restore();
+        return (iconCache[key] = c.toDataURL("image/png"));
+      }
+      g.fillStyle = mono ? "#fff" : accent; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = "800 " + Math.round(size * (mono ? 0.52 : 0.3)) + "px system-ui,sans-serif";
+      g.fillText("111", size / 2, size / 2 + size * 0.02);
+      return (iconCache[key] = c.toDataURL("image/png"));
+    } catch (e) { return undefined; }
   }
-  function remind(tag, heading, body, taskId) {
+  function systemNotify(heading, body, tag, taskId) {
+    if (permission() !== "granted") return;
+    var options = {
+      body: body, tag: "111days-" + tag, renotify: true, timestamp: Date.now(), lang: "en",
+      icon: drawIcon(192, false), badge: drawIcon(96, true), vibrate: [120, 70, 120],
+      data: { url: location.href.split("#")[0], taskId: taskId || "" }
+    };
+    if (worker) {
+      if (taskId) options.actions = [{ action: "focus", title: "Focus now" }];
+      worker.showNotification(heading, options).catch(function () {});
+      return;
+    }
+    try { delete options.renotify; new Notification(heading, options); } catch (e) { /* this browser needs sw.js */ }
+  }
+  function remind(tag, heading, body, taskId, plain) {
     var box = document.createElement("div");
     box.className = "xtoast"; box.setAttribute("role", "alert"); box.dataset.tag = tag;
     box.innerHTML = "<b>" + esc(heading) + "</b><p>" + esc(body) + '</p><div class="xacts"><button type="button" class="go">Focus now</button><button type="button" class="sec">Close</button></div>';
@@ -1115,7 +1147,7 @@ clock();setInterval(clock,1000);
     $("xts").appendChild(box);
     box.querySelector(".go").onclick = function () { box.remove(); openFocusSetup(taskId); };
     box.querySelector(".sec").onclick = function () { box.remove(); };
-    systemNotify(heading, body, tag);
+    if (document.hidden) systemNotify(heading, body, tag, plain ? "" : taskId);
   }
   /* Sent history has its own key, so a background tab never overwrites the main data. */
   function sentKey() { return (demo ? "demo" : KEY) + ":sent"; }
@@ -1132,7 +1164,7 @@ clock();setInterval(clock,1000);
       var late = minute - toMinutes(time), mark = m.id + "@" + time;
       if (late < 0 || late > LATE_MINUTES || log.done[mark]) return;
       log.done[mark] = changed = true;
-      remind("task-" + m.id, m.t, "It is time. Reminder set for " + time12(time) + ".", m.id);
+      remind("task-" + m.id, "\u23f0 " + m.t, "Time for this task \u00b7 " + time12(time) + ". Tap to start focus.", m.id);
     });
     /* default reminders from the app */
     var pend = pendingTasks(), todo = pend.filter(function (m) { return m.m === "r"; });
@@ -1141,14 +1173,14 @@ clock();setInterval(clock,1000);
       var late = minute - toMinutes(at);
       if (late < 0 || late > DEFAULT_LATE || log.done[mark]) return;
       log.done[mark] = changed = true;
-      remind("def-" + mark, heading, body, first);
+      remind("def-" + mark, heading, body, first, true);
     };
     if (pend.length) {
       var names = (todo.length ? todo : pend).map(function (m) { return m.t; });
       var more = names.length > 4 ? " and " + (names.length - 4) + " more" : "";
       var list = names.slice(0, 4).join(", ") + more + ".";
-      fire("def-am", DEFAULT_MORNING, "Bismillah, a new day", (todo.length ? "Mandatory today: " : "Today: ") + list);
-      fire("def-pm", DEFAULT_EVENING, "Today's tasks are still left", (todo.length ? "Mandatory left: " : "Left: ") + list);
+      fire("def-am", DEFAULT_MORNING, "\ud83c\udf05 Bismillah, a new day", (todo.length ? "Mandatory today: " : "Today: ") + list);
+      fire("def-pm", DEFAULT_EVENING, "\ud83c\udf19 Tasks still left today", (todo.length ? "Mandatory left: " : "Left: ") + list);
     }
     if (changed) storeSet(sentKey(), log);
   }
@@ -1167,16 +1199,27 @@ clock();setInterval(clock,1000);
   function openReminders(message) {
     var times = reminderTimes(), tasks = miss();
     var set = tasks.filter(function (m) { return times[m.id]; }).sort(function (a, b) { return times[a.id] < times[b.id] ? -1 : 1; });
-    var off = permission() !== "granted";
-    modal('<h3>Reminders</h3><p class="xnote">Choose a task and a time. Keep this website open to get it.' +
-      " A ticked task gets no reminder. The app also reminds you every day at " + time12(DEFAULT_MORNING) + " and " + time12(DEFAULT_EVENING) + " with the tasks still left." + (off ? " Notifications are off, so it will show only on this page." : "") + "</p>" +
-      '<p class="lb">Task</p><select id="xr1">' + tasks.map(function (m) { return '<option value="' + m.id + '">' + esc(m.t) + "</option>"; }).join("") +
+    var perm = permission(), nb;
+    if (perm === "granted") nb = '<div class="xrow2"><span>\ud83d\udd14 Notifications are on</span><button type="button" class="sec" id="xtn">Send test</button></div>';
+    else if (perm === "default") nb = '<div class="xrow2"><span>Allow notifications to get reminders on your phone.</span></div><button type="button" class="go" id="xta" style="margin-top:8px">Allow notifications</button>';
+    else if (perm === "denied") nb = '<p class="xnote">Notifications are blocked. Turn them on in the browser site settings, then open this again.</p>';
+    else nb = '<p class="xnote">This browser cannot show notifications. Reminders will show on this page only.</p>';
+    modal('<h3>Reminders</h3><p class="xnote">Choose a task and a time. Reminders come while the app is open or in the background. If the phone slept or the browser was closed, you get it when you open the app again.' +
+      " A ticked task gets no reminder. The app also reminds you every day at " + time12(DEFAULT_MORNING) + " and " + time12(DEFAULT_EVENING) + " with the tasks still left." +"" + "</p>" +
+      nb + '<p class="lb">Task</p><select id="xr1">' + tasks.map(function (m) { return '<option value="' + m.id + '">' + esc(m.t) + "</option>"; }).join("") +
       '</select><p class="lb">Time</p><input class="in" type="time" id="xr2"><button type="button" class="go" id="xrs">Set reminder</button>' +
       '<p class="xnote" id="xrm" role="status">' + (typeof message === "string" ? message : "") + "</p>" +
       set.map(function (m) {
         return '<div class="xline"><span>' + esc(m.t) + "<small>" + time12(times[m.id]) + '</small></span><button type="button" class="xdel" data-id="' + m.id + '" aria-label="Remove reminder">✕</button></div>';
       }).join("") + '<button type="button" class="cb" id="xrc">Close</button>');
     $("xrc").onclick = close;
+    if ($("xta")) $("xta").onclick = function () {
+      askPermission(function () {
+        if (permission() === "granted") systemNotify("\ud83d\udd14 Notifications are on", "Your reminders will look like this.", "test");
+        if ($("xta") && $("ov").classList.contains("show")) openReminders();
+      });
+    };
+    if ($("xtn")) $("xtn").onclick = function () { systemNotify("\u23f0 Test reminder", "This is how your reminders will look.", "test"); };
     $("xrs").onclick = function () {
       var id = $("xr1").value, time = $("xr2").value;
       if (!id || !TIME_RE.test(time)) { $("xrm").textContent = "Choose a task and a time first."; return; }
@@ -1301,6 +1344,16 @@ clock();setInterval(clock,1000);
 
   setInterval(tickFocus, 500);
   setInterval(checkReminders, 5000);
-  drawExtras(); checkReminders();
+  function fromNotification() {
+    var m = /^#focus-(.+)$/.exec(location.hash);
+    if (!m) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (D && !demo && $("lg").hidden) openFocusSetup(m[1]);
+  }
+  window.addEventListener("hashchange", fromNotification);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (e) {
+    if (e.data && e.data.type === "focus" && D && !demo) openFocusSetup(e.data.taskId || undefined);
+  });
+  drawExtras(); checkReminders(); setTimeout(fromNotification, 700);
 })();
 </script></body></html>
