@@ -168,10 +168,18 @@ details summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;di
 details summary::-webkit-details-marker{display:none}details summary::after{content:"▾";color:var(--mute)}details[open] summary::after{content:"▴"}
 
 
-/* achievement = royal violet (incomplete stays amber) */
-.nd.ms.ok .dp,.nd.ms.part .dp{fill:#4c1d95}.nd.ms.ok .lv,.nd.ms.part .lv{fill:url(#gWin)}.nd.ms.ok text,.nd.ms.part.ms text{fill:#fff}.nd.ms.ok text.cap,.nd.ms text.cap{fill:#a855f7}
-.nd .mr1{stroke:#a855f7}.nd.ms.ok .mr1,.nd.ms.part .mr1{stroke:#c084fc;filter:drop-shadow(0 0 4px #a855f7)}.nd.ms.lock .lv{fill:rgba(168,85,247,.16)}.nd.ms.lock text{fill:#a855f7}
-.nd .spk{fill:#fde047;filter:drop-shadow(0 0 3px #fde047)}.nxt b{color:#a855f7}.nxt .bar i{background:linear-gradient(90deg,#10b981,#a855f7)}
+/* achievement colour follows the theme (see --mL ... --mR) */
+.nd.ms.ok .dp,.nd.ms.part .dp{fill:var(--mS)}.nd.ms.ok .lv,.nd.ms.part .lv{fill:url(#gWin)}.nd.ms text.cap{fill:var(--mM)}
+.nd .mr1{stroke:var(--mM)}.nd.ms.ok .mr1,.nd.ms.part .mr1{stroke:var(--mL);filter:drop-shadow(0 0 4px var(--mM))}
+.nd.ms .dp{fill:color-mix(in srgb,var(--mS) 60%,#000)!important}.nd.ms .lv{fill:color-mix(in srgb,var(--mD) 62%,#05080d)!important;stroke:none}.nd.ms .sh{opacity:.25}
+.nd.ms.lock .dp{fill:#05080d!important;fill-opacity:1}.nd.ms.lock .lv{fill:#171d29!important}.nd.ms.lock .sh{display:none}
+.nd.ms:not(.lock) .mi{stroke:var(--ic);stroke-width:2.4;fill:color-mix(in srgb,var(--ic) 20%,transparent);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ic) 55%,transparent));animation:none}
+.nd.ms.lock .mi{stroke:var(--mL);fill:none}
+.nd .mc{display:none}
+.nd .mi{fill:color-mix(in srgb,var(--ic) 20%,transparent);stroke:var(--ic);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 0 3px var(--ic)) drop-shadow(0 0 8px color-mix(in srgb,var(--ic) 60%,transparent));animation:micglow 2.4s ease-in-out infinite alternate}
+@keyframes micglow{to{filter:drop-shadow(0 0 2px var(--ic)) drop-shadow(0 0 13px color-mix(in srgb,var(--ic) 70%,transparent))}}
+@media (prefers-reduced-motion:reduce){.nd .mi{animation:none}}.nd.ms.lock .mi{filter:none;opacity:.6}
+.nd .spk{fill:#fde047;filter:drop-shadow(0 0 3px #fde047)}.nxt b{color:var(--mM)}
 /* tap = scale up */
 .nd .zm{transform-box:fill-box;transform-origin:center;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}.nd.sel .zm{transform:scale(1.25)}.nd.sel .lv{stroke:none}.nd.sel.lock .lv{stroke:var(--line)}.path:focus,.nd:focus{outline:0}
 /* shared tile effect: gradient, gloss, depth */
@@ -185,7 +193,7 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 :root{--lkf:#1c2230;--lkd:#11151f;--lki:#6b7690}
 .nd.lock .dp{fill:var(--lkd)}.nd.lock .lv,.nd.sel.lock .lv{fill:var(--lkf);stroke:none}
 .nd .lk .ar{fill:none;stroke:var(--lki);stroke-width:2;stroke-linecap:round}.nd .lk .bd{fill:var(--lki)}.nd .lk circle{fill:var(--lkf)}
-.nd.ms.lock .dp{fill:#4c3a78;fill-opacity:.45}.nd.ms.lock .lv{fill:var(--lkf)}.nd.ms .lk .ar{stroke:#a78bda}.nd.ms .lk .bd{fill:#a78bda}.nd.ms.lock .mr1{stroke-opacity:.4}
+.nd.ms.lock .dp{fill:var(--mS);fill-opacity:.45}.nd.ms.lock .lv{fill:var(--lkf)}.nd.ms.lock .mr1{stroke-opacity:.4}
 .mb.urge{max-width:350px;max-height:calc(100dvh - 20px);padding:20px 18px 14px}.mb.urge h3{font-size:21px}.urge .up{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
 .urge .tl{margin:14px 0 0 2px}.urge .tl .st{padding:0 0 13px 28px;font-size:14.5px;line-height:1.4}.urge .tl .st::before{left:6px;top:18px}.urge .tl .st::after{width:14px;height:14px;top:3px}.urge .tl .st:last-child{padding-bottom:0}
 .ubx{display:flex;align-items:center;gap:14px;margin-top:15px;padding:12px;border-radius:22px 6px 22px 6px;background:color-mix(in srgb,var(--em) 14%,var(--card))}
@@ -261,10 +269,107 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 .xacts button{flex:1;margin:0}
 
 /* journal milestones */
+/* ===== tash card collection (Bangla) ===== */
+.bnf{font-family:"Noto Sans Bengali","Hind Siliguri","Kalpurush","SolaimanLipi",system-ui,sans-serif}
+.cback{background:repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.1) 0 1px,transparent 1px 9px),linear-gradient(160deg,var(--mM),var(--mD) 58%,var(--mS))}
+#xcd summary small{float:right;color:var(--mute);font-weight:600}.hinfo b{display:block;font-size:15px}.hinfo p{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:var(--mute)}.dcs span{font-size:11.5px;padding:3px 9px;border-radius:9px 3px 9px 3px;border:1px solid var(--ic);color:var(--ic)}
+.tcd{position:relative;flex:none;width:66px;height:94px;padding:0;border:0;border-radius:11px 3px 11px 3px;cursor:pointer;scroll-snap-align:center;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.tcd:active{transform:scale(.94)}
+.tcd.big{width:104px;height:148px;border-radius:16px 4px 16px 4px}
+.tcd.ton{color:var(--ic);border:1px solid rgba(var(--mR),.6);background:linear-gradient(165deg,rgba(var(--mR),.16),transparent 55%),var(--tile);box-shadow:0 4px 12px rgba(var(--mR),.18)}
+.tcd .tcn{position:absolute;display:grid;justify-items:center;gap:1px;line-height:1}
+.tcd .tcn b{font:800 12px system-ui}
+.tcd .tcn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tcd .tcn.ka{top:6px;left:7px}.tcd .tcn.kb{bottom:6px;right:7px;transform:rotate(180deg)}
+.tcd .tcs{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;fill:color-mix(in srgb,var(--ic) 16%,transparent);stroke:var(--ic);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ic) 55%,transparent))}
+.tcd.big .tcn b{font-size:16px}.tcd.big .tcn svg{width:15px;height:15px}.tcd.big .tcn.ka{top:10px;left:11px}.tcd.big .tcn.kb{bottom:10px;right:11px}.tcd.big .tcs{width:46px;height:46px;margin:-23px 0 0 -23px}
+.tcd.tlk{opacity:.6;border:1px solid rgba(255,255,255,.2)}
+.tcd .lc{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tcd.big .lc{width:30px;height:30px;margin:-15px 0 0 -15px}
+.tcd .ln{position:absolute;left:0;right:0;bottom:5px;text-align:center;font:700 10px system-ui;color:rgba(255,255,255,.85)}
+.tcd.nw{animation:cnewp 1.8s ease-in-out infinite}
+.tcd.nw::after{content:"নতুন";position:absolute;top:-8px;right:-6px;padding:1px 7px;border-radius:8px 2px 8px 2px;background:var(--mM);color:#fff;font:700 10px "Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+@keyframes cnewp{50%{box-shadow:0 0 0 3px rgba(var(--mR),.35),0 0 18px rgba(var(--mR),.6)}}
+/* card album (binder) */
+.albh{display:flex;align-items:center;gap:16px;margin-top:12px}
+.albr{flex:none;width:72px;height:72px}.albr text{font-size:19px;font-weight:800;fill:var(--ink)}
+.albs{flex:1;min-width:0;display:grid;gap:8px}
+.albs div{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;font-size:12px;color:var(--ic)}
+.albs i{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ic) 18%,transparent);overflow:hidden}
+.albs b{display:block;height:100%;border-radius:99px;background:var(--ic)}
+.albs em{font-style:normal;color:var(--mute);font-size:11.5px}
+.albm{margin:12px 0 0;font-size:12.5px;line-height:1.65;color:var(--mute)}
+.albg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;padding:3px;border-radius:14px 4px 14px 4px;background:var(--tile);border:1px solid var(--line)}
+.albg button{padding:7px 0;font-weight:600;font-size:12.5px;font-family:inherit;color:var(--mute);background:none;border:0;border-radius:11px 3px 11px 3px;cursor:pointer}
+.albg button.ton{color:var(--ink);background:rgba(var(--mR),.2);box-shadow:inset 0 0 0 1px rgba(var(--mR),.55)}
+.albk{position:relative;margin-top:12px;padding-left:18px;overflow:hidden;border-radius:18px 5px 18px 5px;border:1px solid rgba(var(--mR),.3);background:linear-gradient(180deg,rgba(var(--mR),.08),transparent 70%),var(--bg)}
+.albsp{position:absolute;left:0;top:0;bottom:0;width:18px;border-right:1px dashed rgba(var(--mR),.35);background:radial-gradient(circle at 50% 16%,var(--card) 0 3.5px,rgba(var(--mR),.5) 4px 4.8px,transparent 5.2px),radial-gradient(circle at 50% 50%,var(--card) 0 3.5px,rgba(var(--mR),.5) 4px 4.8px,transparent 5.2px),radial-gradient(circle at 50% 84%,var(--card) 0 3.5px,rgba(var(--mR),.5) 4px 4.8px,transparent 5.2px)}
+.albw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.albw::-webkit-scrollbar{display:none}
+.albp{flex:none;width:100%;box-sizing:border-box;scroll-snap-align:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start;padding:12px 12px 12px 10px}
+.albpk{position:relative;aspect-ratio:5/7;border-radius:10px 3px 10px 3px;border:1px solid rgba(var(--mR),.2);background:rgba(255,255,255,.025);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.albpk .tcd{position:absolute;inset:0;width:auto;height:auto;border-radius:inherit}
+.albe{position:absolute;inset:0;width:100%;display:grid;place-items:center;align-content:center;gap:4px;padding:0;color:var(--mute);background:none;border:1px dashed var(--line);border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.albe b{font:800 17px system-ui;opacity:.45}
+.albe svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.albn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.albn button{width:40px;height:34px;font-size:22px;line-height:1;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px 4px 12px 4px;cursor:pointer}
+.albn span{font-size:12.5px;color:var(--mute)}
+/* card in the popup / viewer */
+.fc{position:relative;perspective:1000px;display:grid;width:min(280px,100%);margin:2px auto 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc .fi{display:grid;transition:transform .85s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fc.flip .fi{transform:rotateY(180deg)}
+.fc.wig .fi{animation:cwig .7s ease-in-out}
+@keyframes cwig{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg) scale(1.02)}40%{transform:rotate(4deg) scale(1.03)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.fc .fb,.fc .ff{grid-area:1/1;position:relative;min-height:390px;border-radius:26px 7px 26px 7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fc .fb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 0 0 5px rgba(0,0,0,.12),inset 0 0 0 6px rgba(255,255,255,.22),0 14px 34px rgba(var(--mR),.28)}
+.fc .emb{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 6px rgba(255,255,255,.08)}
+.fc .emb svg{width:52px;height:52px;fill:rgba(255,255,255,.18);stroke:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.fc .fb b{font-size:17px}.fc .fb small{opacity:.88;font-size:12.5px;line-height:1.6;padding:0 22px;text-align:center}
+.fc.tlk .fb{filter:saturate(.55) brightness(.8)}
+.fc .ff{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 30px;background:linear-gradient(165deg,rgba(var(--mR),.16),transparent 48%),var(--tile);border:1px solid rgba(var(--mR),.6);box-shadow:inset 0 0 0 5px var(--tile),inset 0 0 0 6px rgba(var(--mR),.35),0 14px 34px rgba(var(--mR),.22)}
+.fc .cx{position:absolute;display:grid;justify-items:center;gap:3px;line-height:1;color:var(--ic)}
+.fc .cx b{font:800 18px/1 system-ui}
+.fc .cx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc .cx.cxa{top:16px;left:18px}.fc .cx.cxb{bottom:16px;right:18px;transform:rotate(180deg)}
+.fc .wm{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;fill:none;stroke:var(--ic);stroke-width:.6;opacity:.1;pointer-events:none}
+.fc .ft{position:relative;font-size:12px;font-weight:700;color:var(--ic);padding:3px 13px;border:1px solid var(--ic);border-radius:10px 3px 10px 3px}
+.fc .fx{position:relative;margin:0;font-size:17px;line-height:1.8;font-weight:600;color:var(--ink);text-align:center}
+.fc .fx.lg{font-size:14.8px;line-height:1.75}
+.fc .fr{position:relative;font-size:12.5px;color:var(--mute)}
+.fc .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.26) 50%,transparent 65%);transform:translateX(-120%)}
+.fc.flip .sheen{animation:csh 1.1s .55s ease-out 1 both}
+@keyframes csh{to{transform:translateX(120%)}}
+.bst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.bst i{position:absolute;width:7px;height:7px;border-radius:50% 20%;background:var(--mL);box-shadow:0 0 9px var(--mM);animation:bstk .85s ease-out both}
+@keyframes bstk{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(280px,100%);margin:0 auto 10px}
+.cnav button{flex:none;padding:8px 14px;font-weight:600;font-size:13px;font-family:inherit;color:var(--ink);cursor:pointer;border-radius:12px 4px 12px 4px;border:1px solid var(--line);background:var(--card)}
+.cnav button:disabled{opacity:.3;cursor:default}
+.cnav span{font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.fc .fi{transition:none}.fc.wig .fi,.fc.flip .sheen,.tcd.nw,.cpk::after,.cpk .stk i{animation:none}.bst{display:none}}
+/* success pop-up: card pack button */
+.cpk{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:12px 16px 12px 12px;text-align:left;color:#fff;border:0;cursor:pointer;overflow:hidden;border-radius:22px 6px 22px 6px;background:linear-gradient(135deg,var(--mM),var(--mD) 62%,var(--mS));box-shadow:0 8px 22px rgba(var(--mR),.35),inset 0 0 0 1px rgba(255,255,255,.25);-webkit-tap-highlight-color:transparent}
+.cpk:active{transform:scale(.98)}
+.cpk .stk{position:relative;flex:none;width:54px;height:60px}
+.cpk .stk i{position:absolute;left:10px;top:6px;width:34px;height:48px;border-radius:8px 2px 8px 2px;border:1px solid rgba(255,255,255,.6);transform-origin:50% 100%;transform:rotate(var(--r)) translateX(var(--x));animation:cfan 2.2s ease-in-out infinite alternate}
+.cpk .stk i:nth-child(1){--r:-18deg;--x:-6px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 1px,transparent 1px 6px),var(--mS)}
+.cpk .stk i:nth-child(2){--r:-3deg;--x:0px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.2) 0 1px,transparent 1px 6px),var(--mD);animation-delay:.15s}
+.cpk .stk i:nth-child(3){--r:13deg;--x:6px;display:grid;place-items:center;background:#fff;color:var(--mD);animation-delay:.3s}
+.cpk .stk i svg{width:20px;height:20px;fill:rgba(var(--mR),.18);stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes cfan{to{transform:rotate(calc(var(--r) + 7deg)) translateX(var(--x)) translateY(-3px)}}
+.cpk .tx{min-width:0}.cpk .tx b{display:block;font-size:16px}.cpk .tx small{display:block;margin-top:2px;font-size:12px;opacity:.9}
+.cpk .go2{margin-left:auto;font-size:26px;line-height:1;opacity:.9}
+.cpk::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:cshine 3s ease-in-out infinite}
+@keyframes cshine{0%,55%{left:-50%}100%{left:130%}}
 .xms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
 .xms li{display:grid;justify-items:center;padding:10px 2px 8px;color:var(--mute);border:1px dashed var(--line);border-radius:16px 5px 16px 5px}
-.xms b{font-size:18px;line-height:1.2}.xms small{font-size:10.5px}
-.xms .got{color:#fff;border:0;background:linear-gradient(160deg,#c084fc,#9333ea 55%,#6d28d9);box-shadow:0 3px 0 #4c1d95,inset 0 1.5px 0 rgba(255,255,255,.3)}
+.xms svg{width:34px;height:34px;padding:5px;margin-bottom:3px;box-sizing:border-box;border-radius:50%;fill:none;stroke:var(--ic);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.42}
+.xms small{font-size:10.5px;white-space:nowrap}
+@media (max-width:359px){.xms{gap:6px}.xms small{font-size:9.5px}}
+.xms .got{color:var(--ink);border:1px solid rgba(var(--mR),.5);background:none}
+.xms li:not(.got) svg{stroke:var(--mute)}
+.xms .got svg{opacity:1;stroke-width:2.2;fill:color-mix(in srgb,var(--ic) 10%,transparent);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ic) 55%,transparent))}
 
 /* popups */
 .xnote{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
@@ -279,7 +384,7 @@ input[type=time]{color-scheme:dark light;min-height:44px}
 
 /* no entry colour + path icons */
 .grid .none{border:0;background:var(--tile);color:var(--mute);box-shadow:0 3px 0 var(--line)}
-.nd .ic{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.nd.part .ic{stroke:#2b1800}.nd.ms.part .ic{stroke:#fff}
+.nd .ic{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.nd.part .ic{stroke:#2b1800}
 .xkey .none::before{background:var(--dark);box-shadow:inset 0 0 0 1px #2a3242}
 .card.rst b{color:var(--red)}
 .card.rst .rsb{color:#fff;border:0;background:var(--red);font-weight:700}
@@ -359,9 +464,9 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 .grid .ok,.grid .part,.grid .sl,.grid .tdy,.grid .none{background:none;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 .grid .ok{background:#10b981;color:#fff}.grid .part{background:var(--or);color:#2b1800}.grid .sl{background:var(--red);color:#fff}.grid .tdy{background:#3b82f6;color:#fff}.grid .none{background:var(--tile);color:var(--mute)}
 
-/* ===== next milestone bar: one purple, glassy ===== */
-.nxt .bar{height:8px;background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.25)}
-.nxt .bar i,.nxt .bar i{background:rgba(168,85,247,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 8px rgba(168,85,247,.35)}
+/* ===== next milestone bar: one theme colour, glassy ===== */
+.nxt .bar{height:8px;background:rgba(var(--mR),.16);border:1px solid rgba(var(--mR),.25)}
+.nxt .bar i{background:rgba(var(--mR),.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 8px rgba(var(--mR),.35)}
 
 /* ===== orange theme: glass accents ===== */
 :root[data-tc="orange"] .tbar{background:var(--em);color:#1f0e00;border-bottom:1px solid rgba(255,255,255,.28);box-shadow:var(--gloss)}
@@ -389,6 +494,11 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 :root[data-tc="orange"]{--g1:#fdba74;--g2:#ea580c;--p1:#fde047;--p2:#eab308}
 :root[data-tc="blue"]{--g1:#60a5fa;--g2:#2563eb}
 :root[data-tc="purple"]{--g1:#c084fc;--g2:#7e22ce}
+/* milestone colours: light, main, dark, edge, glow */
+:root{--mL:#93c5fd;--mM:#3b82f6;--mD:#1d4ed8;--mS:#1e3a8a;--mR:59,130,246}
+:root[data-tc="purple"]{--mL:#d8b4fe;--mM:#a855f7;--mD:#6d28d9;--mS:#4c1d95;--mR:168,85,247}
+:root[data-tc="orange"]{--mL:#fdba74;--mM:#f97316;--mD:#c2410c;--mS:#7c2d12;--mR:249,115,22}
+:root[data-tc="green"]{--mL:#bef264;--mM:#65a30d;--mD:#3f6212;--mS:#2c440d;--mR:132,204,22}
 /* Bonus is green in every theme; lighter in the green theme so it differs from Mandatory */
 :root{--b1:#34d399;--b2:#059669}
 :root[data-tc="green"]{--b1:#bef264;--b2:#65a30d}
@@ -520,10 +630,172 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 .dstat .pb i{display:block;height:100%;background:currentColor;border-radius:99px}
 @keyframes dgrow{from{opacity:0;transform:scale(0)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.dstat .pp i{animation:none}}
+
+/* card collection: a hand of overlapping cards (no grid, no progress bars) */
+.dkh{display:flex;align-items:baseline;gap:8px;margin-top:10px}.dkh b{font-size:34px;line-height:1;color:var(--em)}.dkh span{font-size:13px;color:var(--ink)}.dkh em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute)}
+.dkr{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:8px -18px 0;padding:20px 30px 14px 36px}.dkr::-webkit-scrollbar{display:none}
+.dkc{flex:none;position:relative;width:78px;height:112px;margin-left:-30px;transform:rotate(var(--rt,0deg));transform-origin:50% 100%}.dkc:first-child{margin-left:0}
+.dkc .tcd{width:100%;height:100%;border-radius:13px 4px 13px 4px;box-shadow:-5px 3px 10px rgba(0,0,0,.35)}
+.dkc.lt .tcd{box-shadow:0 0 0 2px rgba(var(--mR),.5),0 6px 18px rgba(var(--mR),.4)}
+.dkc.nx{margin-left:14px}
+
+/* card collection v2: featured card + reading list */
+.dkf{position:relative;display:block;width:100%;margin-top:14px;padding:14px 16px 12px;text-align:left;cursor:pointer;color:var(--ink);border:1px solid color-mix(in srgb,var(--ic) 55%,transparent);border-radius:22px 6px 22px 6px;background:linear-gradient(150deg,color-mix(in srgb,var(--ic) 16%,transparent),transparent 60%),var(--tile);box-shadow:0 6px 18px color-mix(in srgb,var(--ic) 16%,transparent);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.dkf:active{transform:scale(.99)}
+.dkf .dkw{position:absolute;right:-14px;top:-10px;width:110px;height:110px;fill:none;stroke:var(--ic);stroke-width:.7;opacity:.14}
+.dkt{position:relative;display:flex;align-items:center;gap:8px}.dkt i{font-style:normal;font-size:12px;font-weight:700;color:var(--ic);padding:2px 11px;border:1px solid var(--ic);border-radius:9px 3px 9px 3px}.dkt em{font-style:normal;font-size:11.5px;color:var(--mute)}
+.dkf p{position:relative;margin:10px 0 0;font-size:15px;line-height:1.75;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dkb{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}.dkb b{font-size:20px;color:var(--ic)}.dkb small{font-size:12px;color:var(--mute)}
+.dkls{margin-top:12px;max-height:268px;overflow-y:auto;scrollbar-width:thin;display:grid;gap:6px;padding-right:2px}
+.dkl{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px 9px 9px;text-align:left;cursor:pointer;color:var(--ink);background:none;border:0;border-left:3px solid var(--ic);border-radius:4px 14px 4px 14px;background:color-mix(in srgb,var(--ic) 8%,transparent);-webkit-tap-highlight-color:transparent}
+.dkl:active{background:color-mix(in srgb,var(--ic) 18%,transparent)}
+.dkl b{flex:none;min-width:26px;font-size:15px;color:var(--ic)}.dkl span{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkl svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--ic);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.dkn{display:flex;align-items:center;gap:9px;padding:9px 12px;color:var(--mute);font-size:12.5px;border:1px dashed var(--line);border-radius:4px 14px 4px 14px}.dkn svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* card collection v3: full cards in one calm row, no overlap */
+.dkr{gap:12px;scroll-snap-type:x proximity;padding:22px 18px 16px}
+.dkc{width:104px;height:148px;margin-left:0!important;transform:none;scroll-snap-align:center}
+.dkc .tcd{border-radius:16px 4px 16px 4px;box-shadow:0 5px 14px rgba(0,0,0,.3)}
+.dkc.lt .tcd{box-shadow:0 0 0 2px rgba(var(--mR),.5),0 6px 18px rgba(var(--mR),.4)}
+
+/* card collection v4: glowing icon nodes on a thread (same icon style as Milestones) */
+.dkr{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;margin:10px -18px 0;padding:6px 14px 4px}
+.dkp{position:relative;flex:none;width:68px;display:grid;justify-items:center;gap:6px;padding:0;background:none;border:0;cursor:pointer;color:var(--ink);scroll-snap-align:center;-webkit-tap-highlight-color:transparent}
+.dkp::after{content:"";position:absolute;left:50%;top:41px;width:100%;height:0;border-top:2px solid color-mix(in srgb,var(--ic) 45%,transparent)}
+.dkp.end::after{display:none}
+.dkp em{font-style:normal;font-weight:800;font-size:13px;color:var(--ic)}
+.dkp .ico{position:relative;z-index:1;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ic);background:color-mix(in srgb,var(--ic) 12%,var(--card));box-shadow:0 0 12px color-mix(in srgb,var(--ic) 35%,transparent)}
+.dkp .ico svg{width:24px;height:24px;fill:color-mix(in srgb,var(--ic) 14%,transparent);stroke:var(--ic);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ic) 55%,transparent))}
+.dkp small{font-size:11px;color:var(--mute)}
+.dkp:active .ico{transform:scale(.92)}
+.dkp.lt .ico{width:56px;height:56px;margin:-3px 0;box-shadow:0 0 0 4px color-mix(in srgb,var(--ic) 22%,transparent),0 0 18px color-mix(in srgb,var(--ic) 55%,transparent)}
+.dkp.lt::after{top:44px}
+.dkp.lk .ico{border-style:dashed;background:none;box-shadow:none}.dkp.lk .ico svg{fill:none;filter:none;opacity:.7}.dkp.lk em{color:var(--mute)}
+
+/* card collection v5: milestone-shaped tiles, staggered, no thread, number as a corner tab */
+.dkr{gap:10px;padding:8px 16px 26px}
+.dkp{width:76px;height:88px;align-content:center;gap:5px;border:1px solid color-mix(in srgb,var(--ic) 55%,transparent);border-radius:16px 5px 16px 5px;background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 14%,transparent),transparent 70%),var(--tile)}
+.dkp:nth-child(even){transform:translateY(16px)}
+.dkp::after{display:none!important}
+.dkp .ico{width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none}
+.dkp .ico svg{width:32px;height:32px}
+.dkp em{position:absolute;left:-1px;top:-1px;padding:2px 8px 2px 7px;font-size:11px;line-height:1.3;color:#fff;background:var(--ic);border-radius:15px 0 9px 0}
+.dkp.lt{width:84px;height:96px;margin-top:-4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--ic) 30%,transparent),0 6px 20px color-mix(in srgb,var(--ic) 45%,transparent)}
+.dkp.lt .ico{width:auto;height:auto;margin:0;box-shadow:none}
+.dkp.lk{border:1px dashed var(--line);background:none}.dkp.lk em{background:var(--line);color:var(--mute)}.dkp.lk .ico svg{opacity:.6}
+
+/* learn: social-style feed */
+#lrn{padding-bottom:8px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}.lh b{font-size:24px}
+.lpst{margin:0 0 12px;padding:14px 14px 4px;border:1px solid var(--line);border-radius:20px 6px 20px 6px;background:var(--card);animation:pin .35s ease-out both}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lph{display:flex;align-items:center;gap:10px}
+.lpav{flex:none;width:38px;height:38px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:14px 4px 14px 4px}
+.lpav svg{width:20px;height:20px}
+.lpnm{flex:1;min-width:0;line-height:1.35}.lpnm b{display:flex;align-items:center;gap:5px;font-size:14px}.lpnm b svg{flex:none;width:14px;height:14px;color:var(--em)}.lpnm small{display:block;font-size:11.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lptg{flex:none;padding:2px 10px;font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:8px 3px 8px 3px}
+.lpbd{margin-top:12px}
+.lpt{margin:0 0 8px;font-size:17px;line-height:1.55;font-weight:700}
+.lpq{margin:0 0 4px;font-size:18px;line-height:1.85;font-weight:600}
+.lpa{margin:0 0 6px;font-size:26px;line-height:1.9;text-align:right;direction:rtl;font-family:"Amiri","Noto Naskh Arabic","Scheherazade New",serif}
+.lpa.big{font-size:38px;text-align:center;line-height:1.5;margin:2px 0 2px}
+.lptr{margin:0 0 8px;text-align:center;font-size:13px;color:var(--mute);letter-spacing:.3px}
+.lpp{margin:0 0 10px;font-size:15px;line-height:1.85}
+.lpcl{position:relative;max-height:150px;overflow:hidden}
+.lpcl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,var(--card))}
+.lpmore{display:block;margin:0 0 6px;padding:2px 0;font:inherit;font-size:13.5px;font-weight:700;color:var(--em);background:none;border:0;cursor:pointer}
+.lpf{display:flex;align-items:center;margin-top:4px;padding:2px 0;border-top:1px solid var(--line)}
+.lpb{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;font:inherit;font-size:13px;color:var(--mute);text-decoration:none;background:none;border:0;border-radius:12px;cursor:pointer}
+.lpb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lpb:active{opacity:.6}
+.lpb.lpk.on{color:#ef4444}.lpb.lpk.on svg,.lpb.lpv.on svg{fill:currentColor}.lpb.lpv.on{color:var(--em)}
+.lpb.lpop svg{animation:lpop .38s}
+@keyframes lpop{40%{transform:scale(1.4)}}
+.lpb.src{margin-left:auto;font-weight:600}
+.lpsk{margin:0 0 12px;padding:14px;border:1px solid var(--line);border-radius:20px 6px 20px 6px;background:var(--card)}
+.lpsk i{display:block;height:11px;margin:10px 0 0;border-radius:6px;background:var(--tile);animation:lsh 1.2s ease-in-out infinite alternate}.lpsk i:nth-child(1){width:46%;height:14px;margin:0}.lpsk i:nth-child(3){width:82%}.lpsk i:nth-child(4){width:64%}
+@keyframes lsh{to{opacity:.4}}
+.lpqt{margin:0 0 10px;padding:10px 12px;border-left:3px solid var(--c);background:var(--tile);border-radius:4px 12px 12px 4px}
+.lpqt:empty{display:none}.lpqt small{display:block;margin-bottom:6px;font-size:11.5px;color:var(--mute)}.lpqt small a{color:inherit}
+.lpqt p{margin:0;font-size:14.5px;line-height:1.85}.lpqt .lpa.sm{margin:0 0 6px;font-size:21px;line-height:1.9}
+.lpr{margin:0 0 8px;font-size:12px;line-height:1.7;color:var(--mute)}.lpr a{color:var(--em);text-decoration:none}
+.lrf{display:grid;place-items:center;width:42px;height:42px;padding:0;color:var(--ink);cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px 5px 16px 5px}
+.lrf svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lrf.spin svg{animation:lspin .7s ease-in-out}.lrf:active{opacity:.7}
+@keyframes lspin{to{transform:rotate(360deg)}}
+.lch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 12px;padding:2px 2px 4px}.lch::-webkit-scrollbar{display:none}
+.lct{position:relative;flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;font:inherit;font-size:12px;color:var(--mute);background:none;border:0;cursor:pointer}
+.lct i{display:grid;place-items:center;width:54px;height:54px;color:var(--c);background:var(--card);border:1px solid var(--line);border-radius:20px 6px 20px 6px;transition:background .2s,border-color .2s,transform .15s}
+.lct i svg{width:24px;height:24px}
+.lct:active i{transform:scale(.94)}
+.lct.on{color:var(--ink);font-weight:700}
+.lct.on i{background:color-mix(in srgb,var(--c) 22%,var(--card));border-color:var(--c)}
+.lct b{position:absolute;top:-3px;right:6px;min-width:18px;padding:0 5px;font-size:10.5px;line-height:18px;text-align:center;color:#06150f;background:var(--c);border-radius:9px}
+@media (prefers-reduced-motion:reduce){.lrf.spin svg{animation:none}}
+.lpn{margin:2px 0 8px;font-size:11.5px;line-height:1.6;color:var(--mute)}
+main:has(section[data-p="learn"]:not([hidden])) > p.tiny{display:none}
+.lend{padding:18px 0 6px;text-align:center;font-size:12.5px;color:var(--mute)}
+.lempty{padding:38px 10px;text-align:center;font-size:14px;line-height:1.8;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.lpst,.lpb.lpop svg,.lpsk i{animation:none}}
+
+/* category dock: icon pills, the selected one expands to show its name */
+.lch{gap:4px;margin:12px 0 14px;padding:5px;border:1px solid var(--line);border-radius:24px 8px 24px 8px;background:var(--card);scroll-snap-type:x proximity}
+.lct{width:auto;flex:none;flex-direction:row;align-items:center;justify-content:center;gap:0;height:44px;min-width:44px;padding:0 11px;font-size:13.5px;font-weight:700;color:var(--mute);border-radius:18px 5px 18px 5px;transition:background .25s,color .25s,box-shadow .25s,padding .3s}
+.lct i{width:auto;height:auto;background:none!important;border:0!important;border-radius:0;color:var(--c);transition:color .25s}
+.lct i svg{width:22px;height:22px}
+.lct span{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .32s ease,opacity .25s,margin .3s}
+.lct.on{padding:0 14px 0 11px;color:#06150f;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 80%,#000));box-shadow:0 3px 0 color-mix(in srgb,var(--c) 45%,#000),inset 0 1.5px 0 rgba(255,255,255,.55),0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.lct.on i{color:#06150f}
+.lct.on span{max-width:96px;opacity:1;margin-left:7px}
+.lct b{position:static;top:auto;right:auto;min-width:18px;margin-left:6px;padding:0 5px;font-size:10.5px;line-height:18px;color:#06150f;background:var(--c);border-radius:9px}.lct.on b{background:rgba(6,21,15,.18)}
+.lct b[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.lct,.lct span{transition:none}}
+
+/* ---- minimal learn page ---- */
+.lh b{font-size:22px}
+.lch{gap:6px;margin:12px -2px 4px;padding:2px;border:0;border-radius:0;background:none}
+.lct{height:38px;min-width:38px;padding:0 10px;font-size:13px;font-weight:600;border-radius:14px 4px 14px 4px;background:none}
+.lct i svg{width:20px;height:20px}
+.lct.on{padding:0 13px 0 10px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:none}
+.lct.on i{color:var(--c)}.lct.on span{margin-left:6px}.lct.on b{background:color-mix(in srgb,var(--c) 28%,transparent);color:var(--c)}
+.lpst{margin:0;padding:18px 2px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;animation:pin .35s ease-out both}
+.lpav{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,transparent)}.lpav svg{width:16px;height:16px}
+.lpnm b{font-size:13.5px}.lpnm b svg{width:12px;height:12px}.lpnm small{font-size:11.5px}
+.lptg{padding:0;font-size:11.5px;background:none;border-radius:0}
+.lpbd{margin-top:12px}
+.lpt{font-size:18px;line-height:1.6;margin:0 0 10px}
+.lpq{font-size:18px;line-height:1.95;font-weight:500}
+.lpp{font-size:15.5px;line-height:2;margin:0 0 12px;color:var(--ink)}
+.lpcl::after{background:linear-gradient(transparent,var(--bg))}
+.lpf{margin-top:2px;padding:0;border-top:0}.lpb{min-height:42px;padding:0 10px 0 0;margin-right:6px}.lpb.src{padding:0 0 0 10px;font-size:12.5px;font-weight:500}
+.lpxb{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:2px 0 8px;padding:0 12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;background:var(--tile);border:1px solid var(--line);border-radius:14px 4px 14px 4px}
+.lpxb svg{flex:none;width:18px;height:18px;color:var(--c)}.lpxb span{flex:1;text-align:left}.lpxb em{font-style:normal;font-size:11.5px;min-width:20px;padding:0 6px;line-height:20px;text-align:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border-radius:8px}
+.lpxb i{font-style:normal;font-size:20px;line-height:1;color:var(--mute);transition:transform .2s}.lpxb.on i{transform:rotate(90deg)}
+.lpx{margin-bottom:6px}.lpx .lpqt{background:none;margin-bottom:8px}
+.lpn{margin:2px 0 6px}
+/* centre Learn tab in the bottom bar */
+.bn button[data-t="learn"]{position:relative;overflow:visible}
+.bn button[data-t="learn"] .bi{width:56px;height:56px;margin-top:-26px;border-radius:21px 6px 21px 6px;color:#06150f;background:linear-gradient(160deg,color-mix(in srgb,var(--em) 68%,#fff),var(--em) 55%,color-mix(in srgb,var(--em) 78%,#000));box-shadow:0 4px 0 color-mix(in srgb,var(--em) 45%,#000),inset 0 1.5px 0 rgba(255,255,255,.5),0 6px 18px rgba(var(--emr),.4);transform:none;filter:none;border:3px solid var(--bg)}
+.bn button[data-t="learn"] .bi svg{width:26px;height:26px;stroke-width:2.2}
+.bn button[data-t="learn"].on .bi{transform:translateY(-3px) scale(1.06);filter:none;background:linear-gradient(160deg,color-mix(in srgb,var(--em) 68%,#fff),var(--em) 55%,color-mix(in srgb,var(--em) 78%,#000));box-shadow:0 4px 0 color-mix(in srgb,var(--em) 45%,#000),inset 0 1.5px 0 rgba(255,255,255,.5),0 8px 24px rgba(var(--emr),.65)}
+.bn button[data-t="learn"]:active .bi{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--em) 45%,#000),0 4px 12px rgba(var(--emr),.4)}
+
+/* pull-to-refresh spinner */
+#lptr{position:fixed;left:50%;top:92px;z-index:30;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translate(-50%,-46px);transition:transform .25s,opacity .2s}
+#lptr svg{width:26px;height:26px;fill:none;stroke:var(--em);stroke-width:3.5;stroke-linecap:round}
+#lptr.spin svg{animation:lptrs .8s linear infinite}
+@keyframes lptrs{to{transform:rotate(360deg)}}
+html:has(section[data-p="learn"]:not([hidden])){overscroll-behavior-y:contain}
+@media (prefers-reduced-motion:reduce){#lptr.spin svg{animation:none}}
+
+/* no white focus/active outline on tapped cards and buttons */
+button,[role="button"],[tabindex],summary,.dkp,.lcd,.tcd,.fc{-webkit-tap-highlight-color:transparent}
+button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-visible,[tabindex]:focus,[tabindex]:focus-visible,summary:focus,summary:focus-visible,.fc:focus,.fc:focus-visible{outline:none!important}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="52"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gBonus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient><linearGradient id="gSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mL)"/><stop offset=".5" style="stop-color:var(--mM)"/><stop offset="1" style="stop-color:var(--mD)"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="52"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gBonus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient><linearGradient id="gSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
 <div class="tbar"><span><span id="dl">Day</span> <b id="hd">1</b> of 111</span><span class="tm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span style="font-weight:500">Next day in</span><code id="cd">--:--:--</code></span></div>
 <main>
 <header><div style="display:flex;align-items:center"><b>111 <em>Days</em></b></div><div style="display:flex;align-items:center;gap:8px"><button class="dm on" id="dmo" hidden aria-label="Exit demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="dml">Exit demo</span></button><button type="button" class="arr" id="xrb" aria-label="Reminders" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--em)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/></svg></button><button class="arr" id="sos" aria-label="Urge help" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--or)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></button></div></header>
@@ -580,6 +852,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <section data-p="journal" hidden>
 <div class="card" id="jg"></div>
 <div class="card"><h2>Milestones <small id="xmsn"></small></h2><ul class="xms" id="xms"></ul></div>
+<details class="card" id="xcd" open><summary class="bnf">কার্ড সংগ্রহ <small id="xcn"></small></summary><div id="xdk"></div></details>
 <div class="card"><h2>Journal tree</h2><div class="tree" id="hist"></div>
  </div>
 
@@ -587,11 +860,13 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <div class="card" id="jp"></div>
 </section>
 <p class="tiny">Saved automatically. Your data stays only in this browser on this device.</p>
+<section data-p="learn" hidden><div id="lrn"></div></section>
 </main>
 
 <nav class="bn" id="bn" aria-label="Main">
 <button data-t="today" class="on"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></i>Today</button>
 <button data-t="progress"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i>Progress</button>
+<button data-t="learn"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10 4.500 6.500 4 3 4.500V18c3.500-.5 7 0 9 2 2-2 5.500-2.500 9-2V4.500C17.500 4 14 4.500 12 6.500ZM12 6.500V20"/></svg></i>Learn</button>
 <button data-t="journal"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l8-8"/></svg></i>Journal</button>
 <button id="tasksb"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i>Tasks</button>
 </nav>
@@ -676,10 +951,31 @@ function state(k){var r=D.days[k];if(!r)return"";if(r.slip)return"sl";if(mand(r)
 function ds(k){if(k>today)return"lock";var s=state(k);if(k===today)return s==="ok"||s==="sl"?s:"cur";return s||"none"}
 var unl=null;function canEdit(k){return k===today||k===unl}
 function rec(){var r=D.days[sel];return r?JSON.parse(JSON.stringify(r)):{c:{},mood:"",wrong:[],slip:false,hard:"",note:""}}
-function commit(r){var was=state(sel)==="ok";D.days[sel]=r;save();render(true);if(!was&&state(sel)==="ok")popDone(sel)}
+function commit(r){var was=state(sel)==="ok",hv=doneDays();D.days[sel]=r;save();render(true);if(!was&&state(sel)==="ok")popDone(sel);else if(sel===today&&doneDays()>hv&&doneDays()>seenN())openCard(doneDays())}
 function title(id){var m=miss().filter(function(x){return x.id===id})[0];return m?m.t:"(removed task)"}
+/* ===== feedback: a light vibration for a tick, a soft chime for a completed day ===== */
+function buzz(pattern){if(navigator.vibrate)try{navigator.vibrate(pattern)}catch(e){}}
+var AC=null;
+/* four quiet bell notes made by the browser, so no sound file is needed */
+function chime(){var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+ try{if(!AC||AC.state==="closed")AC=new Audio();if(AC.state!=="running")AC.resume().catch(function(){});
+  [523.25,659.25,783.99,1046.5].forEach(function(pitch,i){var at=AC.currentTime+.05+i*.14,tone=AC.createOscillator(),vol=AC.createGain();
+   tone.frequency.value=pitch;vol.gain.setValueAtTime(0,at);vol.gain.linearRampToValueAtTime(.09,at+.025);vol.gain.exponentialRampToValueAtTime(.0001,at+1.3);
+   tone.connect(vol);vol.connect(AC.destination);tone.start(at);tone.stop(at+1.35)})}catch(e){}}
+/* a short tune for each "How was your day" answer: happy, so-so, or hard */
+var MOOD={good:{v:[40,40,90],n:[[659.25,0],[880,.11],[1174.7,.22]],t:"sine"},
+ small:{v:[60],n:[[523.25,0],[493.88,.16]],t:"triangle"},
+ slip:{v:[110],n:[[392,0],[329.63,.18],[261.63,.36]],t:"sine"},
+ urge:{v:[200,100,200,100,300],n:[[523.25,0],[659.25,.22],[783.99,.44],[1046.5,.66]],t:"sine"}};
+/* the browser only allows sound after a tap, so the urge timer wakes the sound system when it starts */
+function wake(){var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;try{if(!AC||AC.state==="closed")AC=new Audio();if(AC.state!=="running")AC.resume().catch(function(){})}catch(e){}}
+function mood(v){var m=MOOD[v];if(!m)return;buzz(m.v);var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+ try{if(!AC||AC.state==="closed")AC=new Audio();if(AC.state!=="running")AC.resume().catch(function(){});
+  m.n.forEach(function(x){var at=AC.currentTime+.03+x[1],tone=AC.createOscillator(),vol=AC.createGain();
+   tone.type=m.t;tone.frequency.value=x[0];vol.gain.setValueAtTime(0,at);vol.gain.linearRampToValueAtTime(.1,at+.02);vol.gain.exponentialRampToValueAtTime(.0001,at+.7);
+   tone.connect(vol);vol.connect(AC.destination);tone.start(at);tone.stop(at+.75)})}catch(e){}}
 function build(){var h="";miss().forEach(function(m){h+='<button class="m" data-id="'+m.id+'"><span class="dot">✓</span><span><b>'+esc(m.t)+'</b><span class="h">'+esc(m.d)+'</span></span><span class="al" title="Small mistake">'+ALERT+'</span><span class="tg '+m.m+'">'+(m.m==="r"?"Mandatory":"+Bonus")+'</span></button>'});$("list").innerHTML=h;
- document.querySelectorAll(".m").forEach(function(b){b.onclick=function(){if(!canEdit(sel))return;var r=rec();r.c[b.dataset.id]=!r.c[b.dataset.id];commit(r)}})}
+ document.querySelectorAll(".m").forEach(function(b){b.onclick=function(){if(!canEdit(sel))return;var r=rec(),id=b.dataset.id;r.c[id]=!r.c[id];if(r.c[id])buzz(60);commit(r)}})}
 function modal(h){$("mbx").className="mb";$("mbx").innerHTML=h;$("ov").classList.add("show")}
 var urgeT=null;function close(){clearInterval(urgeT);$("ov").classList.remove("show")}
 function confirmBox(msg,lab,fn){modal('<h3>Are you sure?</h3><p style="color:var(--mute);margin:8px 0 0;font-size:14px">'+msg+'</p><button class="go" id="cy">'+lab+'</button><button class="sec" style="width:100%;margin-top:8px" id="cn2">Cancel</button>');$("cy").onclick=function(){close();fn()};$("cn2").onclick=close}
@@ -703,14 +999,15 @@ function popDone(k){var r=D.days[k],list=miss(),mt=0,md=0,bt=0,bd=0,done=0,q;
  var nx=MSJ.filter(function(x){return x>streak})[0]||streak,pv=MSJ.filter(function(x){return x<=streak}).pop()||0,pg=nx>pv?Math.round((streak-pv)/(nx-pv)*100):100;
  modal(bloomArt(dayNo(k),r,list)+'<h3>Day '+dayNo(k)+' Completed</h3><p class="dsub">'+(md===mt&&bd===bt?"Perfect day, MashaAllah":"Excellent work, Alhamdulillah")+'</p>'+
   '<div class="dstat">'+badge("must","must","Mandatory "+md+" of "+mt,pips(md,mt))+badge("extra","extra","Bonus "+bd+" of "+bt,pips(bd,bt))+badge("fire","flame","Day streak "+streak,'<span class="pb"><i style="width:'+pg+'%"></i></span>')+'</div>'+
-  (big?'<div class="li win"><span>'+streak+'-day streak achieved! Give yourself a halal reward.</span></div>':'')+'<button class="go" id="cj">CONTINUE JOURNEY</button>');
- $("mbx").classList.add("done");$("cj").onclick=close;
+  '<button type="button" class="cpk bnf" id="cnew"><span class="stk" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 0 24 24"><path d="M12 21V11M12 14C12 10 9 8 4.500 8.500 4.500 12.500 7.500 14.500 12 14ZM12 11C12 6.500 15 3.500 19.500 3.500 19.500 8 16.500 11 12 11Z"/></svg></i></span><span class="tx"><b>আজকের কার্ড খুলুন</b><small>নতুন একটি কার্ড আনলক হয়েছে</small></span><span class="go2" aria-hidden="true">›</span></button>'+(big?'<div class="li win"><span>'+streak+'-day streak achieved! Give yourself a halal reward.</span></div>':'')+'<button class="go" id="cj">CONTINUE JOURNEY</button>');
+ $("mbx").classList.add("done");$("cj").onclick=close;$("cnew").onclick=function(){openCard(Math.min(Math.max(doneDays(),1),T))};
+ chime();
  
  leaves(big)}
 /* leaves burst out of the flower, then drift down; a streak milestone gets a second burst */
 function leaves(big){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  var flower=document.querySelector(".bloom");if(!flower||!flower.animate)return;
- if(navigator.vibrate)try{navigator.vibrate(big?[40,60,40,60,80]:[30,50,60])}catch(e){}
+ if(navigator.vibrate)try{navigator.vibrate(big?[80,50,80,50,160]:[70,50,120])}catch(e){}
  var at=flower.getBoundingClientRect(),box=document.createElement("div"),count=big?72:42;
  var colors=["var(--g1)","var(--em)","var(--b1)","#34d399",big?"#c084fc":"var(--g2)"];
  box.className="fall";box.setAttribute("aria-hidden","true");document.body.appendChild(box);
@@ -723,7 +1020,7 @@ function leaves(big){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:r
    {transform:"translate("+(x+Math.random()*100-50)+"px,"+(y+220+Math.random()*260)+"px) rotate("+turn*2.4+"deg) scale(.8)",opacity:0}],
    {duration:1900+Math.random()*1100,delay:350+(big&&i%2?650:0)+Math.random()*120,fill:"both"})}
  setTimeout(function(){box.remove()},4600)}
-document.querySelectorAll(".md").forEach(function(b){b.onclick=function(){if(!canEdit(sel))return;var r=rec(),v=b.dataset.v;r.mood=r.mood===v?"":v;r.slip=r.mood==="slip";if(r.mood!=="small")r.wrong=[];commit(r)}});
+document.querySelectorAll(".md").forEach(function(b){b.onclick=function(){if(!canEdit(sel))return;var r=rec(),v=b.dataset.v;r.mood=r.mood===v?"":v;if(r.mood)mood(v);r.slip=r.mood==="slip";if(r.mood!=="small")r.wrong=[];commit(r)}});
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b||!canEdit(sel))return;var r=rec(),w=r.wrong||[],i=w.indexOf(b.dataset.id);if(i>-1)w.splice(i,1);else w.push(b.dataset.id);r.wrong=w;commit(r)};
 $("hard").onchange=function(){if(!canEdit(sel))return;var r=rec();r.hard=this.value;commit(r)};
 $("note").oninput=function(){if(!canEdit(sel))return;var r=rec();r.note=this.value.trim();D.days[sel]=r;save();hist()};
@@ -818,6 +1115,468 @@ function drawGrid(){var P=42,a=page*P+1,b=Math.min(T,a+P-1),h="";[].forEach.call
  $("grid").innerHTML=h;$("gtip").innerHTML=""}
 var LOCKED='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',UNLOCKED='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.5-1.5"/></svg>';
 var MSJ=[3,7,11,15,31,41,50,60,91,100,111];
+/* each streak milestone has its own name and icon (drawn on a 24x24 grid) */
+var MSC={3:"#4ade80",7:"#fb923c",11:"#facc15",15:"#38bdf8",31:"#a78bfa",41:"#2dd4bf",50:"#f472b6",60:"#22d3ee",91:"#e879f9",100:"#fbbf24",111:"#fde047"};
+var CARDS=[["h", "সব কাজের ফলাফল নিয়তের উপর নির্ভর করে।", "Bukhari & Muslim"],
+ ["a", "নিশ্চয়ই কষ্টের সাথেই স্বস্তি আছে।", "Quran 94:6"],
+ ["a", "আল্লাহ কাউকে তার সাধ্যের বাইরে দায়িত্ব দেন না।", "Quran 2:286"],
+ ["r", "প্রতিদিনের ছোট ছোট পদক্ষেপ, মাঝে মাঝে একটা বড় লাফের চেয়ে অনেক বেশি কাজে আসে।", ""],
+ ["a", "তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।", "Quran 2:152"],
+ ["h", "আল্লাহর কাছে সবচেয়ে প্রিয় আমল সেটাই, যা নিয়মিত করা হয়, তা পরিমাণে অল্প হলেও।", "Bukhari & Muslim"],
+ ["a", "জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্তি পায়।", "Quran 13:28"],
+ ["r", "বিসমিল্লাহ বলে শুরু করো, বাকিটা আল্লাহ পূর্ণ করে দেবেন।", ""],
+ ["a", "আল্লাহর রহমত থেকে নিরাশ হয়ো না।", "Quran 39:53"],
+ ["h", "সহজ করো, কঠিন করো না। সুসংবাদ দাও, মানুষকে দূরে ঠেলে দিয়ো না।", "Bukhari & Muslim"],
+ ["a", "যে আল্লাহর উপর ভরসা করে, তার জন্য আল্লাহই যথেষ্ট।", "Quran 65:3"],
+ ["r", "তোমার প্রথম দিনকে অন্য কারও একশততম দিনের সাথে তুলনা করো না।", ""],
+ ["a", "নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন।", "Quran 2:153"],
+ ["h", "শক্তিশালী মুমিন আল্লাহর কাছে দুর্বল মুমিনের চেয়ে উত্তম ও প্রিয়, তবে উভয়ের মধ্যেই কল্যাণ আছে।", "Muslim"],
+ ["a", "তোমরা হীনবল হয়ো না, দুঃখও করো না। তোমরাই বিজয়ী হবে, যদি তোমরা মুমিন হও।", "Quran 3:139"],
+ ["r", "একটা দিন ছুটে গেলে সবকিছু শেষ হয়ে যায় না। আজই ফিরে এসো।", ""],
+ ["a", "ধৈর্য ও সালাতের মাধ্যমে সাহায্য প্রার্থনা করো।", "Quran 2:45"],
+ ["h", "তোমাদের কেউ প্রকৃত মুমিন হতে পারে না, যতক্ষণ না সে নিজের জন্য যা পছন্দ করে, তার ভাইয়ের জন্যও তা পছন্দ করে।", "Bukhari & Muslim"],
+ ["a", "যারা আমার পথে চেষ্টা-সাধনা করে, আমি অবশ্যই তাদের আমার পথ দেখাব।", "Quran 29:69"],
+ ["r", "ফজর আগলে রাখো। বাকি দিনটা তার পিছু পিছু ঠিক হয়ে যায়।", ""],
+ ["a", "অবসর পেলে ইবাদতে দাঁড়িয়ে যাও এবং আগ্রহভরে তোমার রবের দিকে ফিরে যাও।", "Quran 94:7-8"],
+ ["h", "যে আল্লাহ ও আখিরাতে বিশ্বাস করে, সে যেন ভালো কথা বলে, নয়তো চুপ থাকে।", "Bukhari & Muslim"],
+ ["a", "ভয় পেয়ো না। আমি তোমাদের দুজনের সাথেই আছি, আমি শুনি ও দেখি।", "Quran 20:46"],
+ ["r", "দশ মিনিট ফোন রেখে কুরআন হাতে নাও।", ""],
+ ["a", "দুঃখ করো না, নিশ্চয়ই আল্লাহ আমাদের সাথে আছেন।", "Quran 9:40"],
+ ["h", "তোমাদের মধ্যে সেই উত্তম, যে কুরআন শেখে এবং অন্যকে শেখায়।", "Bukhari"],
+ ["a", "তোমরা যেখানেই থাকো, তিনি তোমাদের সাথে আছেন।", "Quran 57:4"],
+ ["r", "আজ রাতে ঘুমানোর আগে একটা দুআ করো।", ""],
+ ["a", "আমি তার গলার শিরার চেয়েও কাছে আছি।", "Quran 50:16"],
+ ["h", "তোমার ভাইয়ের সামনে হাসিমুখে থাকাও সদকা।", "Tirmidhi"],
+ ["a", "আমি তো নিকটেই আছি। কেউ ডাকলে আমি তার ডাকে সাড়া দিই।", "Quran 2:186"],
+ ["r", "আজ তিনটি বিষয়ের জন্য আলহামদুলিল্লাহ বলো।", ""],
+ ["a", "তোমরা আমাকে ডাকো, আমি তোমাদের ডাকে সাড়া দেব।", "Quran 40:60"],
+ ["h", "পবিত্রতা ঈমানের অর্ধেক।", "Muslim"],
+ ["a", "তুমি যখন সিদ্ধান্ত নিয়ে ফেলো, তখন আল্লাহর উপর ভরসা করো।", "Quran 3:159"],
+ ["r", "আজ কাউকে ক্ষমা করে দাও, মনে মনে হলেও।", ""],
+ ["a", "তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব।", "Quran 14:7"],
+ ["h", "পাঁচটি জিনিসকে পাঁচটির আগে মূল্য দাও: বার্ধক্যের আগে যৌবন, অসুস্থতার আগে সুস্থতা, দারিদ্র্যের আগে সচ্ছলতা, ব্যস্ততার আগে অবসর এবং মৃত্যুর আগে জীবন।", "Hakim"],
+ ["a", "তোমার রব তোমাকে ছেড়ে দেননি, তোমার প্রতি অসন্তুষ্টও হননি।", "Quran 93:3"],
+ ["r", "আজ এমন একজনের প্রতি দয়া করো, যে তোমাকে প্রতিদান দিতে পারবে না।", ""],
+ ["a", "তোমার রব শীঘ্রই তোমাকে এমন দান করবেন যে তুমি সন্তুষ্ট হয়ে যাবে।", "Quran 93:5"],
+ ["h", "দুনিয়াতে এমনভাবে থাকো, যেন তুমি একজন অচেনা পথিক বা মুসাফির।", "Bukhari"],
+ ["a", "যে আল্লাহকে ভয় করে, আল্লাহ তার জন্য উত্তরণের পথ করে দেন এবং এমন জায়গা থেকে রিজিক দেন, যা সে কল্পনাও করেনি।", "Quran 65:2-3"],
+ ["r", "মানুষের কাছে চাওয়ার আগে আল্লাহর কাছে সাহায্য চাও।", ""],
+ ["a", "ধৈর্য ধরো, অবিচল থাকো, প্রস্তুত থাকো এবং আল্লাহকে ভয় করো, যাতে তোমরা সফল হতে পারো।", "Quran 3:200"],
+ ["h", "আল্লাহ কোমল এবং সব বিষয়ে কোমলতাকে ভালোবাসেন।", "Bukhari & Muslim"],
+ ["a", "ধৈর্য ধরো। আল্লাহ সৎকর্মশীলদের প্রতিদান নষ্ট করেন না।", "Quran 11:115"],
+ ["r", "আজকের অভ্যাসগুলোই ঠিক করছে, ১১১তম দিনে তুমি কেমন মানুষ হবে।", ""],
+ ["a", "নিশ্চয়ই আল্লাহ তাদের সাথে আছেন, যারা তাঁকে ভয় করে এবং যারা সৎকর্ম করে।", "Quran 16:128"],
+ ["h", "তোমাদের মধ্যে সেই উত্তম, যার চরিত্র সবচেয়ে সুন্দর।", "Bukhari & Muslim"],
+ ["a", "হতে পারে তোমরা কোনো জিনিস অপছন্দ করছ, অথচ তা তোমাদের জন্য কল্যাণকর।", "Quran 2:216"],
+ ["r", "কাজটা করো, মন না চাইলেও।", ""],
+ ["a", "আল্লাহ তোমাদের জন্য সহজ চান, কঠিন চান না।", "Quran 2:185"],
+ ["h", "যে জ্ঞান অর্জনের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।", "Muslim"],
+ ["a", "নিশ্চয়ই আল্লাহর রহমত সৎকর্মশীলদের কাছেই রয়েছে।", "Quran 7:56"],
+ ["r", "বিশ্রামও পরিকল্পনার অংশ। আজ রাতে তাড়াতাড়ি ঘুমাও।", ""],
+ ["a", "ধৈর্যশীলদের প্রতিদান দেওয়া হবে বেহিসাব।", "Quran 39:10"],
+ ["h", "আল্লাহ তোমাদের চেহারা বা সম্পদের দিকে তাকান না, তিনি তাকান তোমাদের অন্তর ও আমলের দিকে।", "Muslim"],
+ ["a", "সালাত কায়েম করো। নিশ্চয়ই সালাত অশ্লীল ও মন্দ কাজ থেকে বিরত রাখে।", "Quran 29:45"],
+ ["r", "পানি খাও, ধীরে শ্বাস নাও, আর নতুন করে শুরু করো।", ""],
+ ["a", "সে-ই সফল হলো, যে নিজেকে পরিশুদ্ধ করল, তার রবের নাম স্মরণ করল এবং সালাত আদায় করল।", "Quran 87:14-15"],
+ ["h", "যে মানুষের প্রতি দয়া করে না, আল্লাহও তার প্রতি দয়া করেন না।", "Bukhari & Muslim"],
+ ["a", "যে নিজের আত্মাকে পরিশুদ্ধ করল, সে-ই সফল হলো।", "Quran 91:9"],
+ ["r", "আল্লাহ প্রতিটি চেষ্টা দেখেন, এমনকি যে চেষ্টা কেউ লক্ষ করে না সেটাও।", ""],
+ ["a", "আল্লাহ কোনো জাতির অবস্থা পরিবর্তন করেন না, যতক্ষণ না তারা নিজেদের অবস্থা নিজেরা বদলায়।", "Quran 13:11"],
+ ["h", "রাগ করো না।", "Bukhari"],
+ ["a", "মানুষ তা-ই পায়, যার জন্য সে চেষ্টা করে।", "Quran 53:39"],
+ ["r", "আজ একটা ছোট প্রলোভনকে \"না\" বলো।", ""],
+ ["a", "হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দান করুন এবং আমাদের কাজে সঠিক পথনির্দেশের ব্যবস্থা করুন।", "Quran 18:10"],
+ ["h", "প্রকৃত শক্তিশালী সে নয়, যে কুস্তিতে অন্যকে হারায়; বরং সে-ই শক্তিশালী, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।", "Bukhari & Muslim"],
+ ["a", "হে আমার রব, আমার বুক প্রশস্ত করে দিন এবং আমার কাজ সহজ করে দিন।", "Quran 20:25-26"],
+ ["r", "আজ তুমি যে একটা ভালো কাজ করেছ, তা লিখে রাখো।", ""],
+ ["a", "হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।", "Quran 20:114"],
+ ["h", "তোমরা যদি সত্যিই আল্লাহর উপর ভরসা করতে, তাহলে তিনি পাখিদের মতো তোমাদেরও রিজিক দিতেন। তারা সকালে খালি পেটে বের হয়, আর সন্ধ্যায় ভরা পেটে ফেরে।", "Tirmidhi"],
+ ["a", "হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আমাদের আগুনের শাস্তি থেকে রক্ষা করুন।", "Quran 2:201"],
+ ["r", "আল্লাহর সাথে কথা বলো, যেমন কাছের বন্ধুর সাথে বলো।", ""],
+ ["a", "হে আমাদের রব, আপনি আমাদের সঠিক পথ দেখানোর পর আমাদের অন্তরকে বাঁকা করে দেবেন না।", "Quran 3:8"],
+ ["h", "মুমিনের বিষয়টি কতই না চমৎকার! তার কাছে কল্যাণ এলে সে শুকরিয়া আদায় করে, বিপদ এলে ধৈর্য ধরে। উভয়ই তার জন্য কল্যাণকর।", "Muslim"],
+ ["a", "হে আমাদের রব, আমরা নিজেদের উপর জুলুম করেছি। আপনি যদি আমাদের ক্ষমা না করেন এবং দয়া না করেন, তাহলে আমরা অবশ্যই ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।", "Quran 7:23"],
+ ["r", "প্রতিদিন অল্প অল্প করা, মাঝে মাঝে অনেকটা করার চেয়ে ভালো।", ""],
+ ["a", "আপনি ছাড়া কোনো ইলাহ নেই। আপনি পবিত্র। নিশ্চয়ই আমি জালিমদের অন্তর্ভুক্ত হয়ে গিয়েছিলাম।", "Quran 21:87"],
+ ["h", "আল্লাহ বলেন: আমার বান্দা আমার সম্পর্কে যেমন ধারণা রাখে, আমি তেমনই। সে যখন আমাকে স্মরণ করে, আমি তার সাথে থাকি।", "Bukhari & Muslim"],
+ ["a", "বলো, তিনিই আল্লাহ, এক ও অদ্বিতীয়।", "Quran 112:1"],
+ ["r", "শুরু করার আগে নিয়ত যাচাই করে নাও।", ""],
+ ["a", "আল্লাহ, তিনি ছাড়া কোনো ইলাহ নেই। তিনি চিরঞ্জীব, সবকিছুর ধারক।", "Quran 2:255"],
+ ["h", "যে ব্যক্তি দিনে একশ বার \"সুবহানাল্লাহি ওয়া বিহামদিহি\" বলে, তার গুনাহ সমুদ্রের ফেনার মতো হলেও মাফ করে দেওয়া হয়।", "Bukhari & Muslim"],
+ ["a", "আল্লাহ আসমান ও জমিনের নূর।", "Quran 24:35"],
+ ["r", "এই সপ্তাহে যে তোমাকে সাহায্য করেছে, তাকে ধন্যবাদ জানাও।", ""],
+ ["a", "তাহলে তোমরা তোমাদের রবের কোন কোন নিয়ামতকে অস্বীকার করবে?", "Quran 55:13"],
+ ["h", "দুটি বাক্য জিহ্বায় হালকা, মিযানে ভারী এবং দয়াময়ের কাছে প্রিয়: সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আযীম।", "Bukhari & Muslim"],
+ ["a", "সময়ের শপথ, নিশ্চয়ই মানুষ ক্ষতির মধ্যে আছে; তবে তারা নয়, যারা ঈমান এনেছে, সৎকর্ম করেছে এবং একে অপরকে সত্য ও ধৈর্যের উপদেশ দিয়েছে।", "Quran 103:1-3"],
+ ["r", "আজ তোমার জিহ্বাকে পরিচ্ছন্ন রাখো।", ""],
+ ["a", "যে অণু পরিমাণ ভালো কাজ করবে, সে তা দেখতে পাবে।", "Quran 99:7"],
+ ["h", "যে তার রবকে স্মরণ করে আর যে করে না, তাদের উদাহরণ জীবিত ও মৃতের মতো।", "Bukhari"],
+ ["a", "তোমার উপর যে বিপদ আসে, তাতে ধৈর্য ধরো।", "Quran 31:17"],
+ ["r", "আজ তোমার বাবা-মায়ের মন খুশি করো।", ""],
+ ["a", "হে মুমিনগণ, তোমরা আল্লাহকে বেশি বেশি স্মরণ করো।", "Quran 33:41"],
+ ["h", "পাঁচ ওয়াক্ত সালাত তোমাদের কারও দরজার সামনে বয়ে যাওয়া নদীর মতো, যাতে সে দিনে পাঁচবার গোসল করে। তার শরীরে কোনো ময়লা থাকতে পারে না।", "Bukhari & Muslim"],
+ ["a", "আল্লাহকে বেশি বেশি স্মরণ করো, যাতে তোমরা সফল হতে পারো।", "Quran 62:10"],
+ ["r", "আজ দিন যত ব্যস্তই হোক, সময়মতো সালাত আদায় করো।", ""],
+ ["h", "যে দুই শীতল সালাত, ফজর ও আসর, আদায় করে সে জান্নাতে প্রবেশ করবে।", "Bukhari & Muslim"],
+ ["h", "সদকা সম্পদ কমায় না।", "Muslim"],
+ ["h", "প্রতিটি ভালো কাজই সদকা।", "Muslim"],
+ ["r", "যা শুরু করেছ, তা শেষ করো। ১১১তম দিন তোমার অপেক্ষায় আছে।", ""],
+ ["h", "ভালো কথা সদকা।", "Bukhari & Muslim"],
+ ["h", "অপ্রয়োজনীয় বিষয় ছেড়ে দেওয়া একজন মানুষের ইসলামের সৌন্দর্যের অংশ।", "Tirmidhi"],
+ ["h", "যে আমার উপর একবার দরূদ পাঠায়, আল্লাহ তার উপর দশবার রহমত পাঠান।", "Muslim"],
+ ["h", "দুআই ইবাদত।", "Tirmidhi & Abu Dawud"],
+ ["h", "মানুষ মারা গেলে তার আমল বন্ধ হয়ে যায়, তিনটি ছাড়া: সদকায়ে জারিয়া, উপকারী ইলম, এবং নেক সন্তান যে তার জন্য দুআ করে।", "Muslim"],
+ ["h", "যে ভালো কাজের পথ দেখায়, সে ওই কাজ যে করে তার সমান সওয়াব পায়।", "Muslim"],
+ ["r", "তুমি ১১১তম দিনে পৌঁছে গেছ। আলহামদুলিল্লাহ। চলতে থাকো, আর আল্লাহকে সবার আগে রাখো।", ""]];
+/* the n-th finished day unlocks card n */
+/* a day earns a card as soon as one Mandatory task is done */
+function cardDay(r){var y=false;if(r)miss().forEach(function(m){if(m.m==="r"&&r.c[m.id])y=true});return y}
+function doneDays(){var n=0,q;for(q in D.days)if(cardDay(D.days[q]))n++;return Math.min(n,T)}
+var CKIND={a:["আয়াত","#34d399"],h:["হাদিস","#fbbf24"],r:["স্মরণ","#60a5fa"]};
+function bn(x){return String(x).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
+function refBn(r){if(!r)return"";var q=r.match(/^Quran (.+)$/);if(q)return"কুরআন "+bn(q[1]);
+ return({"Bukhari & Muslim":"বুখারী ও মুসলিম","Bukhari":"বুখারী","Muslim":"মুসলিম","Tirmidhi":"তিরমিযী","Tirmidhi & Abu Dawud":"তিরমিযী ও আবু দাউদ","Hakim":"হাকিম"})[r]||r}
+var LEAFP="M12 21V11M12 14C12 10 9 8 4.500 8.500 4.500 12.500 7.500 14.500 12 14ZM12 11C12 6.500 15 3.500 19.500 3.500 19.500 8 16.500 11 12 11Z";
+var SUIT={a:'<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v16H6.500A2.500 2.500 0 0 0 4 21.500ZM4 5.500v16M9 8h7M9 12h5"/>',h:'<path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5"/>',r:'<path d="'+LEAFP+'"/>'};
+function suit(k,cls){return'<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 24 24" aria-hidden="true">'+SUIT[k]+'</svg>'}
+function seenKey(){return"111cs:"+(typeof KEY!=="undefined"?KEY:"")}
+function seenN(){try{return+localStorage.getItem(seenKey())||0}catch(e){return 0}}
+function markSeen(n){try{if(n>seenN())localStorage.setItem(seenKey(),n)}catch(e){}}
+var DECKF="all",DECKP=-1,PGS=12;
+function miniCard(n,have,seen){var c=CARDS[n-1],k=CKIND[c[0]];
+ return'<button type="button" class="tcd ton'+(n===have&&n>seen?" nw":"")+'" style="--ic:'+k[1]+'" data-n="'+n+'" aria-label="কার্ড '+bn(n)+', '+k[0]+'"><span class="tcn ka"><b>'+bn(n)+'</b>'+suit(c[0])+'</span>'+suit(c[0],"tcs")+'<span class="tcn kb"><b>'+bn(n)+'</b>'+suit(c[0])+'</span></button>'}
+function renderDeck(){var box=$("xdk");if(!box)return;var have=doneDays(),seen=seenN(),cnt={a:0,h:0,r:0},n,fresh=0,items=[],msg;
+ CARDS.forEach(function(c,i){if(i<have)cnt[c[0]]++});
+ for(n=1;n<=have;n++)if(n>seen)fresh++;
+ for(n=1;n<=have;n++)if(DECKF==="all"||CARDS[n-1][0]===DECKF)items.push(n);
+ if(!have)msg="প্রতিদিন অন্তত একটি Mandatory কাজ করলে একটা করে নতুন কার্ড আনলক হবে।";
+ else if(have>=T)msg="সবগুলো ১১১টি কার্ড সংগ্রহ হয়েছে। আলহামদুলিল্লাহ।";
+ else msg="কার্ড "+bn(have+1)+(cardDay(D.days[today])?" আনলক হবে আগামীকাল একটি Mandatory কাজ করলে।":" আনলক করতে আজ অন্তত একটি Mandatory কাজ করো।")+(fresh?" নতুন "+bn(fresh)+"টি কার্ড দেখা বাকি।":"");
+ var h='<div class="dkh bnf"><b>'+bn(have)+'</b><span>টি কার্ড সংগ্রহ হয়েছে</span><em>মোট '+bn(T)+'</em></div>'+
+  '<p class="albm bnf">'+msg+'</p>'+
+  '<div class="albg bnf" role="tablist">'+[["all","সব",have],["a","আয়াত",cnt.a],["h","হাদিস",cnt.h],["r","স্মরণ",cnt.r]].map(function(f){return'<button type="button" role="tab" aria-selected="'+(DECKF===f[0])+'" class="'+(DECKF===f[0]?"ton":"")+'" data-f="'+f[0]+'">'+f[1]+" "+bn(f[2])+"</button>"}).join("")+'</div>';
+ var row="",nextN=have<T?have+1:0;
+ items.forEach(function(q,i){var c=CARDS[q-1],k=CKIND[c[0]],last=i===items.length-1&&!(DECKF==="all"&&nextN);
+  row+='<button type="button" class="dkp'+(q===have&&DECKF==="all"?" lt":"")+(last?" end":"")+'" style="--ic:'+k[1]+'" data-n="'+q+'" aria-label="কার্ড '+bn(q)+', '+k[0]+'"><span class="ico">'+suit(c[0])+'</span><small class="bnf">'+k[0]+'</small><em class="bnf">'+bn(q)+'</em></button>'});
+ if(DECKF==="all"&&nextN)row+='<button type="button" class="dkp end lk" style="--ic:var(--mute)" data-n="'+nextN+'" aria-label="কার্ড '+bn(nextN)+', তালাবদ্ধ"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><small class="bnf">আসছে</small><em class="bnf">'+bn(nextN)+'</em></button>';
+ h+='<div class="dkr" id="xdsh">'+(row||'<p class="albm bnf" style="padding:22px 12px;margin:0;text-align:center;width:100%">এই ধরনের কোনো কার্ড এখনো আনলক হয়নি।</p>')+'</div>';
+ box.innerHTML=h;
+ var w=$("xdsh"),els=w.querySelectorAll(".dkp"),tgt=els[Math.max(0,items.length-1)],go=function(){if(!tgt||!w.clientWidth)return;w.scrollLeft=Math.max(0,tgt.offsetLeft-(w.clientWidth-tgt.offsetWidth)/2)};
+ requestAnimationFrame(go);setTimeout(go,350);if(window.ResizeObserver&&!w.clientWidth){var ro=new ResizeObserver(function(){if(w.clientWidth){go();ro.disconnect()}});ro.observe(w)}
+ box.onclick=function(e){var f=e.target.closest("[data-f]");if(f){DECKF=f.dataset.f;DECKP=-1;renderDeck();return}
+  var m=e.target.closest("[data-n]");if(m)openCard(+m.dataset.n)}}
+/* ---------- "শিখি": endless random learning feed (no quiz) ---------- */
+var LX=[
+["a","নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।","Quran 94:6"],
+["a","আল্লাহ কারো ওপর তার সাধ্যের বাইরে বোঝা চাপান না।","Quran 2:286"],
+["a","তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।","Quran 2:152"],
+["a","যে আল্লাহকে ভয় করে, আল্লাহ তার জন্য উত্তরণের পথ করে দেন।","Quran 65:2"],
+["a","জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্তি লাভ করে।","Quran 13:28"],
+["a","আমি তো তার গলার শিরার চেয়েও নিকটে।","Quran 50:16"],
+["a","তোমরা ধৈর্য ও সালাতের মাধ্যমে সাহায্য চাও।","Quran 2:45"],
+["a","নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন।","Quran 2:153"],
+["a","যে আল্লাহর ওপর ভরসা করে, তার জন্য তিনিই যথেষ্ট।","Quran 65:3"],
+["a","তোমরা যদি কৃতজ্ঞ হও, তবে আমি অবশ্যই তোমাদের আরও দেব।","Quran 14:7"],
+["a","উত্তম দিয়ে মন্দ প্রতিহত করো।","Quran 41:34"],
+["a","মানুষের সাথে সুন্দরভাবে কথা বলো।","Quran 2:83"],
+["a","হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।","Quran 20:114"],
+["a","হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন।","Quran 2:201"],
+["a","তোমরা সৎকাজ ও তাকওয়ায় একে অপরকে সহযোগিতা করো।","Quran 5:2"],
+["a","তোমরা হতাশ হয়ো না এবং দুঃখ করো না।","Quran 3:139"],
+["a","নিশ্চয়ই সালাত অশ্লীল ও মন্দ কাজ থেকে বিরত রাখে।","Quran 29:45"],
+["a","পড়ো তোমার রবের নামে, যিনি সৃষ্টি করেছেন।","Quran 96:1"],
+["a","আল্লাহ ধৈর্যশীলদের ভালোবাসেন।","Quran 3:146"],
+["h","তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে এবং শেখায়।","Bukhari"],
+["h","প্রকৃত মুসলিম সে, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।","Bukhari & Muslim"],
+["h","তোমাদের কেউ মুমিন হবে না, যতক্ষণ না সে নিজের জন্য যা পছন্দ করে, ভাইয়ের জন্যও তা পছন্দ করে।","Bukhari & Muslim"],
+["h","যে আল্লাহ ও আখিরাতে বিশ্বাস রাখে, সে যেন ভালো কথা বলে, নয়তো চুপ থাকে।","Bukhari & Muslim"],
+["h","সে শক্তিশালী নয়, যে কুস্তিতে অন্যকে হারায়। শক্তিশালী সে, যে রাগের সময় নিজেকে সামলায়।","Bukhari & Muslim"],
+["h","সহজ করো, কঠিন করো না। সুসংবাদ দাও, দূরে সরিয়ে দিও না।","Bukhari & Muslim"],
+["h","আল্লাহর কাছে সবচেয়ে প্রিয় আমল সেটাই, যা নিয়মিত করা হয়, তা অল্প হলেও।","Bukhari & Muslim"],
+["h","আল্লাহ তোমাদের চেহারা ও সম্পদ দেখেন না। তিনি দেখেন তোমাদের অন্তর ও আমল।","Muslim"],
+["h","যে মানুষের প্রতি দয়া করে না, আল্লাহ তার প্রতি দয়া করেন না।","Bukhari & Muslim"],
+["h","যে জ্ঞান অর্জনের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।","Muslim"],
+["h","লজ্জা ঈমানের অংশ।","Bukhari & Muslim"],
+["h","মুমিনের ব্যাপারটি আশ্চর্যের। সুখ এলে সে শুকরিয়া করে, দুঃখ এলে সবর করে। দুটোই তার জন্য কল্যাণ।","Muslim"],
+["h","দুটি নিয়ামতের ব্যাপারে অনেক মানুষ ধোঁকায় থাকে: সুস্থতা ও অবসর।","Bukhari"],
+["h","যেখানেই থাকো আল্লাহকে ভয় করো। মন্দ কাজের পর ভালো কাজ করো, তা মন্দকে মুছে দেবে।","Tirmidhi"],
+["h","যে অন্যের দোষ গোপন রাখে, আল্লাহ দুনিয়া ও আখিরাতে তার দোষ গোপন রাখবেন।","Muslim"],
+["h","সবর হলো আলো।","Muslim"],
+["h","সত্য নেকির দিকে নিয়ে যায়, আর নেকি জান্নাতের দিকে নিয়ে যায়।","Bukhari & Muslim"],
+["r","ছোট কাজ রোজ করা, বড় কাজ একদিন করার চেয়ে অনেক শক্তিশালী।",""],
+["r","পড়ে গেলে লজ্জা পেও না। উঠে দাঁড়ানোটাই আসল জয়।",""],
+["r","আজ যে অভ্যাসটা কষ্টের মনে হচ্ছে, কয়েক সপ্তাহ পর সেটাই তোমার শক্তি হবে।",""],
+["r","রাগের মুহূর্তে চুপ থাকাটাই সবচেয়ে বড় শক্তি। আজ একবার চেষ্টা করে দেখো।",""],
+["r","নিজের সাথে করা ছোট প্রতিজ্ঞা রাখো। আত্মবিশ্বাস সেখান থেকেই আসে।",""],
+["r","ফোন রেখে একবার আকাশের দিকে তাকাও, তারপর আলহামদুলিল্লাহ বলো।",""],
+["r","দিনের শেষে একটি জিনিসের জন্য শুকরিয়া করো।",""],
+["r","তুলনা শান্তি কেড়ে নেয়। নিজের গতিতে চলো।",""],
+["r","কাজ কঠিন লাগলে বিসমিল্লাহ বলে শুধু প্রথম পাঁচ মিনিট শুরু করো।",""],
+["r","ভালো সঙ্গ ভালো অভ্যাসের অর্ধেক।",""],
+["r","মনে মনে ক্ষমা করে দিলে নিজেই হালকা হওয়া যায়।",""],
+["r","ঘুমানোর আগে ফোন সরিয়ে রাখলে সকালটা অন্যরকম হয়।",""],
+["r","আজ কাউকে একটা সুন্দর কথা বলো। তোমার কাছে ছোট, তার কাছে বড় হতে পারে।",""],
+["r","প্রলোভন এলে জায়গা বদলাও, পানি খাও, ওযু করো। প্রথম দশ মিনিট পার করলেই সহজ হয়।",""],
+["r","নিজের ভুল লিখে রাখো। যা লেখা থাকে, তা থেকে শেখা যায়।",""],
+["r","আজ মা-বাবাকে একটা ফোন করো।",""],
+["r","ধীরে চললেও থেমো না। ১১১ দিন এক পা এক পা করেই পূর্ণ হয়।",""],
+["r","ভুল হলে তাওবা করো, শিখো, আবার শুরু করো।",""],
+["r","যা তোমার হাতে নেই, আল্লাহর ওপর ছেড়ে দাও। যা হাতে আছে, সেটা করো।",""],
+["r","আজ কারও উপকার করো, কেউ না জানলেও।",""]];
+var LK={a:["আয়াত","#34d399"],h:["হাদিস","#fbbf24"],r:["জীবনের শিক্ষা","#60a5fa"]};
+var LPOOL=CARDS.concat(LX);
+/* ---------- "শিখি": a learning feed that looks like social posts ----------
+   LIVE DATA (no key needed, loaded while you scroll):
+   - Quran: quran-json on jsDelivr. Arabic text from The Noble Qur'an Encyclopedia (quranenc.com), Bengali translation by Muhiuddin Khan.
+   - Hadith: fawazahmed0/hadith-api on jsDelivr, Bengali editions of Sahih al-Bukhari and Sahih Muslim.
+   If the network fails, learnFetch falls back to the LEARN posts below so the feed never goes empty.
+   A post object: id (unique), t ("ayah" | "hadith" | "word" | "article"), src, ref, url, ar (Arabic), tr, title, text (short) or body (array of paragraphs), note. */
+var LKIND={ayah:["আয়াত","#34d399"],hadith:["হাদিস","#fbbf24"],word:["শব্দ","#a78bfa"],article:["লেখা","#60a5fa"],islam:["ইসলাম","#2dd4bf"],career:["ক্যারিয়ার","#60a5fa"],health:["স্বাস্থ্য","#f472b6"],life:["জীবন","#fb923c"]};
+var SURA=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহীম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হাজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদা","আল-আহযাব","সাবা","ফাতির","ইয়াসীন","আস-সাফফাত","সোয়াদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়া","আল-আহকাফ","মুহাম্মাদ","আল-ফাতহ","আল-হুজুরাত","ক্বাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-ক্বামার","আর-রাহমান","আল-ওয়াকিআ","আল-হাদীদ","আল-মুজাদালা","আল-হাশর","আল-মুমতাহিনা","আস-সাফ","আল-জুমুআ","আল-মুনাফিকূন","আত-তাগাবুন","আত-তালাক","আত-তাহরীম","আল-মুলক","আল-ক্বালাম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-ক্বিয়ামাহ","আদ-দাহর","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকবীর","আল-ইনফিতার","আল-মুতাফফিফীন","আল-ইনশিক্বাক্ব","আল-বুরূজ","আত-তারিক্ব","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তীন","আল-আলাক্ব","আল-ক্বদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-ক্বারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফীল","কুরাইশ","আল-মাঊন","আল-কাওসার","আল-কাফিরূন","আন-নাসর","আল-লাহাব","আল-ইখলাস","আল-ফালাক্ব","আন-নাস"];
+/* fallback posts, used only when the live sources can not be reached */
+var LEARN=[
+{id:"a1",t:"ayah",src:"কুরআন",ref:"সূরা ইনশিরাহ ৯৪:৫-৬",url:"https://quran.com/94/5-6",ar:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",text:"নিশ্চয়ই কষ্টের সাথেই স্বস্তি আছে। নিশ্চয়ই কষ্টের সাথেই স্বস্তি আছে।"},
+{id:"r1",t:"article",src:"সহিহ বুখারি",ref:"হাদিস ১",url:"https://sunnah.com/bukhari:1",title:"নিয়ত: কাজের আগে মনকে ঠিক করা",body:["সহিহ বুখারির প্রথম হাদিসটিই নিয়ত নিয়ে: কাজের ফলাফল নিয়তের ওপর নির্ভর করে, আর প্রত্যেকে তা-ই পায় যা সে নিয়ত করে।","একই কাজ, যেমন সকালে উঠে পড়াশোনা, নিয়ত বদলালে অর্থ বদলে যায়। শুধু নম্বরের জন্য করলে এক রকম, আল্লাহর সন্তুষ্টি আর নিজের উন্নতির জন্য করলে আরেক রকম।","প্রতিদিন কাজ শুরুর আগে এক লাইনে নিজেকে বলো: আজ আমি কেন এটা করছি? এই ছোট অভ্যাসটাই ১১১ দিনের পথে সবচেয়ে বড় জ্বালানি হয়ে ওঠে।"]},
+{id:"h1",t:"hadith",src:"সহিহ বুখারি",ref:"হাদিস ৬১১৪",url:"https://sunnah.com/bukhari:6114",text:"প্রকৃত বীর সে নয়, যে কুস্তিতে অন্যকে হারায়। প্রকৃত বীর সে, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।"},
+{id:"w1",t:"word",src:"কুরআন",ref:"সূরা বাকারা ২:৪৫",url:"https://quran.com/2/45",ar:"صَبْر",tr:"sabr · সবর",title:"ধৈর্য, নিজেকে ধরে রাখা",body:["আরবি সবর শব্দের মূল অর্থ আটকে রাখা। রাগ, অলসতা বা প্রলোভনের সামনে নিজেকে ধরে রাখাই সবর।","কুরআনে বলা হয়েছে: তোমরা ধৈর্য ও সালাতের মাধ্যমে সাহায্য চাও।"]},
+{id:"r2",t:"article",src:"সহিহ বুখারি",ref:"হাদিস ৬৪৬৪",url:"https://sunnah.com/bukhari:6464",title:"ছোট কিন্তু নিয়মিত",body:["রাসুলুল্লাহ (সা.) বলেছেন, আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, তা কম হলেও।","এর মানে বড় একদিনের চেয়ে ছোট প্রতিদিন বেশি মূল্যবান। দশ মিনিট পড়া, একটু জিকির, একটু ব্যায়াম। যা নিয়মিত হয়, সেটাই শিকড় গড়ে।","যেদিন মন চায় না, কাজটা ছোট করে ফেলো, কিন্তু বাদ দিও না। শুরু করাই অর্ধেক জয়।","এক দিন ছুটে গেলে আবার ফিরে এসো। হাল ছাড়ার চেয়ে ফিরে আসা অনেক বড় শক্তি।"]},
+{id:"a2",t:"ayah",src:"কুরআন",ref:"সূরা রা'দ ১৩:২৮",url:"https://quran.com/13/28",ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",text:"জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্তি লাভ করে।"},
+{id:"h2",t:"hadith",src:"সহিহ বুখারি",ref:"হাদিস ৬০১৮",url:"https://sunnah.com/bukhari:6018",text:"যে আল্লাহ ও আখিরাতে বিশ্বাস রাখে, সে যেন ভালো কথা বলে, অথবা চুপ থাকে।"},
+{id:"r3",t:"article",src:"কুরআন ও সহিহ বুখারি",ref:"সূরা আলাক ৯৬:১-৫, হাদিস ৫০২৭",url:"https://quran.com/96/1-5",title:"পড়ো: কুরআনের প্রথম নির্দেশ",body:["ওহির প্রথম শব্দ ছিল 'ইকরা', মানে 'পড়ো'। ইসলামে শেখা কোনো বাড়তি কাজ নয়, শুরুর নির্দেশ।","সূরা আলাকের প্রথম পাঁচ আয়াতে পড়া, কলম আর শেখানোর কথা এসেছে। আল্লাহ মানুষকে শিখিয়েছেন যা সে জানত না।","রাসুলুল্লাহ (সা.) বলেছেন, তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে ও শেখায়।","প্রতিদিন নতুন একটা কিছু শিখলে ১১১ দিনে অন্তত ১১১টা নতুন জিনিস জানা হয়।"]},
+{id:"w2",t:"word",src:"কুরআন",ref:"সূরা তাহরিম ৬৬:৮",url:"https://quran.com/66/8",ar:"تَوْبَة",tr:"tawbah · তাওবা",title:"ফিরে আসা",body:["তাওবা শব্দের অর্থ ফিরে আসা। ভুল করে বসে থাকা নয়, ফিরে এসে আবার শুরু করাই তাওবা।","কুরআনে আল্লাহ বলেছেন: হে মুমিনগণ, তোমরা আল্লাহর কাছে খাঁটি তাওবা করো।"]},
+{id:"a3",t:"ayah",src:"কুরআন",ref:"সূরা বাকারা ২:২৮৬",url:"https://quran.com/2/286",ar:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",text:"আল্লাহ কারো ওপর তার সাধ্যের বাইরে দায়িত্ব চাপান না।"},
+{id:"r4",t:"article",src:"সহিহ বুখারি",ref:"হাদিস ৬৪১২",url:"https://sunnah.com/bukhari:6412",title:"ফোন আর অবসর সময়",body:["রাসুলুল্লাহ (সা.) বলেছেন, দুটি নিয়ামত নিয়ে অনেক মানুষ ক্ষতিগ্রস্ত হয়: সুস্থতা ও অবসর সময়।","ফোনে ঢুকে এক ঘণ্টা কোথায় যায় টেরও পাওয়া যায় না। অবসর এমন নিয়ামত, যা চলে গেলে আর ফেরে না।","ছোট একটা নিয়ম: ঘুমের আগের আধা ঘণ্টা ফোন দূরে রাখো, আর সেই সময়টা কয়েক পাতা পড়া বা জিকিরে দাও।"]},
+{id:"h3",t:"hadith",src:"সহিহ বুখারি",ref:"হাদিস ৬৯",url:"https://sunnah.com/bukhari:69",text:"সহজ করো, কঠিন করো না। সুসংবাদ দাও, মানুষকে দূরে সরিয়ে দিও না।"},
+{id:"w3",t:"word",src:"কুরআন",ref:"সূরা যুমার ৩৯:৯",url:"https://quran.com/39/9",ar:"عِلْم",tr:"ilm · ইলম",title:"জ্ঞান",body:["ইলম মানে জানা, বোঝা ও চেনা। শুধু তথ্য জমানো নয়, যা জানা হলো তা নিজের জীবনে কাজে লাগানোই আসল ইলম।","কুরআনে বলা হয়েছে: বলো, যারা জানে আর যারা জানে না, তারা কি সমান?"]},
+{id:"a4",t:"ayah",src:"কুরআন",ref:"সূরা ত্ব-হা ২০:১১৪",url:"https://quran.com/20/114",ar:"وَقُل رَّبِّ زِدْنِي عِلْمًا",text:"আর বলো, হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।"},
+{id:"r5",t:"article",src:"কুরআন",ref:"সূরা যুমার ৩৯:৫৩",url:"https://quran.com/39/53",title:"তাওবা মানে হাল ছেড়ে দেওয়া নয়",body:["সূরা যুমারে আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না।","তাওবার তিনটি অংশ: ভুলটা ছেড়ে দেওয়া, মন থেকে অনুতপ্ত হওয়া, আর আবার না ফেরার সংকল্প করা।","যেদিন পিছলে যাও, সেদিনের শিক্ষাটা লিখে রাখো। কাল সেটাই তোমার পাহারাদার হবে।"]},
+{id:"h4",t:"hadith",src:"সহিহ বুখারি",ref:"হাদিস ২৯৮৯",url:"https://sunnah.com/bukhari:2989",text:"ভালো কথাও সদকা।"}];
+/* Curated posts. Every post rests on a named source: a Quran verse (the verse itself is loaded live from the Quran CDN, so the wording is never retyped),
+   a hadith from Sahih al-Bukhari / Sahih Muslim / Jami at-Tirmidhi (shown as a short meaning with its number and link), or a public guideline (WHO, CDC).
+   Fields: id, cat (islam | career | health | life), src, ref, url, title, body[], q[] (verse keys like "28:26" or "49:11-12"), hd[] ([label,url,meaning]), refs[] ([label,url]), note. */
+var BK="https://sunnah.com/bukhari:",MS="https://sunnah.com/muslim:",HEALTH_NOTE="সাধারণ তথ্য। নিজের শারীরিক অবস্থা অনুযায়ী ডাক্তারের পরামর্শ নিন।";
+var CURATED=[
+{id:"c-i1",cat:"islam",src:"ইসলামি জ্ঞান",ref:"সহিহ বুখারি ৮, সহিহ মুসলিম ১৬",url:BK+"8",title:"ইসলামের পাঁচ স্তম্ভ",
+ body:["হাদিসে বলা হয়েছে, ইসলাম পাঁচটি স্তম্ভের ওপর দাঁড়িয়ে আছে: আল্লাহ ছাড়া কোনো ইলাহ নেই এবং মুহাম্মাদ (সা.) আল্লাহর রাসুল, এই সাক্ষ্য দেওয়া; সালাত কায়েম করা; যাকাত দেওয়া; সামর্থ্য থাকলে হজ করা; এবং রমজানের সিয়াম পালন করা।","সাক্ষ্য বিশ্বাসের ভিত্তি, সালাত আল্লাহর সাথে নিয়মিত সম্পর্ক, যাকাত সমাজের প্রতি দায়িত্ব, আর সিয়াম আত্মনিয়ন্ত্রণের অনুশীলন।","একসাথে সব পারা না গেলে হতাশ হওয়ার কিছু নেই। প্রতিটি স্তম্ভ বুঝে ধীরে ধীরে নিয়মিত করার চেষ্টাই পথ।"],
+ hd:[["সহিহ বুখারি ৮",BK+"8","মর্ম: ইসলাম পাঁচটি বিষয়ের ওপর প্রতিষ্ঠিত: শাহাদাত, সালাত কায়েম, যাকাত প্রদান, হজ এবং রমজানের সিয়াম।"]]},
+{id:"c-i2",cat:"islam",src:"ইসলামি জ্ঞান",ref:"সহিহ মুসলিম ৮",url:MS+"8",title:"ঈমান, ইসলাম ও ইহসান",
+ body:["জিবরাইল (আ.) একজন মানুষের রূপে এসে রাসুলুল্লাহ (সা.)-কে তিনটি প্রশ্ন করেছিলেন: ইসলাম কী, ঈমান কী, আর ইহসান কী। এটি হাদিসে জিবরাইল নামে পরিচিত।","ঈমান হলো আল্লাহ, ফেরেশতা, কিতাব, রাসুল, আখিরাত ও তাকদিরের ওপর বিশ্বাস। ইসলাম হলো বাহ্যিক আমল, আর ইহসান হলো ইবাদতে এমন মনোযোগ, যেন তুমি আল্লাহকে দেখছ।","ইহসানের শিক্ষা কাজের মানেও প্রভাব ফেলে: কেউ দেখুক বা না দেখুক, কাজটা সুন্দর করে করা।"],
+ hd:[["সহিহ মুসলিম ৮",MS+"8","মর্ম: ইহসান হলো তুমি এমনভাবে আল্লাহর ইবাদত করবে, যেন তুমি তাঁকে দেখছ। আর যদি তুমি তাঁকে না-ও দেখো, তিনি তো তোমাকে দেখছেন।"]]},
+{id:"c-i3",cat:"islam",src:"ইসলামি জ্ঞান",ref:"সূরা বাকারা ২:১৮৬, সূরা গাফির ৪০:৬০",url:"https://quran.com/2/186",title:"দোয়া: তিনি কাছেই আছেন",
+ body:["দোয়া মানে আল্লাহর কাছে সরাসরি চাওয়া। এর জন্য কোনো মধ্যস্থতা বা বিশেষ ভাষা লাগে না। নিজের ভাষায়, নিজের কথায় চাওয়া যায়।","নিচের আয়াতগুলোতে আল্লাহ জানিয়েছেন যে তিনি কাছে আছেন এবং সাড়া দেন। তাই ছোট-বড় সব দরকারে তাঁকে ডাকা অভ্যাসে পরিণত করা যায়।"],q:["2:186","40:60"]},
+{id:"c-i4",cat:"islam",src:"ইসলামি জ্ঞান",ref:"সূরা ইবরাহীম ১৪:৭",url:"https://quran.com/14/7",title:"কৃতজ্ঞতা বাড়ায়",
+ body:["কৃতজ্ঞতা শুধু মুখে বলা নয়, এটা দেখার একটা অভ্যাস। যা আছে তা চিনতে পারলে মন অনেক হালকা হয়।","একটা সহজ নিয়ম: রাতে ঘুমানোর আগে আজকের তিনটি ভালো জিনিস মনে করো, আর মনে মনে আলহামদুলিল্লাহ বলো।"],q:["14:7"]},
+{id:"c-i5",cat:"islam",src:"ইসলামি জ্ঞান",ref:"সূরা যুমার ৩৯:৫৩, সূরা তাহরিম ৬৬:৮",url:"https://quran.com/39/53",title:"তাওবা: ফিরে আসার দরজা",
+ body:["ভুল হয়ে গেলে নিজেকে শেষ ভাবার কিছু নেই। কুরআন নিরাশ না হয়ে ফিরে আসতে বলে।","আলেমগণ সাধারণত তাওবার শর্ত হিসেবে বলেন: গুনাহ ছেড়ে দেওয়া, মন থেকে অনুতপ্ত হওয়া এবং আবার না করার দৃঢ় সংকল্প করা। কারো হক নষ্ট হলে তা ফিরিয়ে দেওয়াও এর অংশ।","আজ যা শিখলে, তা লিখে রাখো। কাল সেটাই তোমাকে সতর্ক রাখবে।"],q:["39:53","66:8"]},
+{id:"c-i6",cat:"islam",src:"ইসলামি জ্ঞান",ref:"সূরা ক্বামার ৫৪:১৭",url:"https://quran.com/54/17",title:"কুরআন বোঝার সহজ শুরু",
+ body:["আল্লাহ বলেছেন, তিনি কুরআনকে স্মরণ ও বোঝার জন্য সহজ করেছেন। তাই ভয় না পেয়ে ছোট করে শুরু করা যায়।","পরামর্শ: প্রতিদিন কয়েকটি আয়াত পড়ো, সাথে অনুবাদ দেখো, আর একটি শিক্ষা লিখে রাখো। পরিমাণ কম হলেও নিয়মিত হওয়াটা বেশি জরুরি।"],q:["54:17"]},
+
+{id:"c-c1",cat:"career",src:"ক্যারিয়ার",ref:"সহিহ বুখারি ২০৭২",url:BK+"2072",title:"নিজের হাতের উপার্জন",
+ body:["হাদিসে হালাল উপার্জনের সম্মান জানানো হয়েছে, আর উদাহরণ হিসেবে এসেছে দাউদ (আ.)-এর কথা, যিনি নিজের হাতের কাজ থেকে খেতেন।","এর শিক্ষা: কাজ ছোট না বড়, তার চেয়ে বেশি গুরুত্বপূর্ণ কাজটি সৎ কি না। একটা দক্ষতা শেখা মানে নিজের ওপর ভরসা করার শক্তি বাড়ানো।","আজ একটি দক্ষতা বেছে নাও, যা ছয় মাস পর তোমার কাজে লাগবে। তারপর প্রতিদিন ২০ মিনিট দাও।"],
+ hd:[["সহিহ বুখারি ২০৭২",BK+"2072","মর্ম: নিজের হাতের উপার্জন থেকে খাওয়ার চেয়ে উত্তম খাবার কেউ কখনো খায়নি। আল্লাহর নবী দাউদ (আ.) নিজের হাতের কাজ থেকে খেতেন।"]]},
+{id:"c-c2",cat:"career",src:"ক্যারিয়ার",ref:"সূরা কাসাস ২৮:২৬",url:"https://quran.com/28/26",title:"যোগ্য ও বিশ্বস্ত: কাজের দুই শক্তি",
+ body:["মুসা (আ.)-এর ঘটনায় একজন নারী বলেছিলেন, কাজে নেওয়ার জন্য সবচেয়ে ভালো মানুষ সে, যে শক্তিশালী (যোগ্য) এবং বিশ্বস্ত। যে-কোনো কাজেই এই দুটি গুণ লাগে।","যোগ্যতা আসে শেখা ও অনুশীলনে। বিশ্বস্ততা আসে ছোট ছোট অভ্যাসে: কথা রাখা, সময়মতো কাজ জমা দেওয়া, ভুল হলে সরাসরি স্বীকার করা।","এই দুটির একটা না থাকলে অন্যটা দিয়ে লম্বা সময় টেকা কঠিন হয়।"],q:["28:26"]},
+{id:"c-c3",cat:"career",src:"ক্যারিয়ার",ref:"সহিহ বুখারি ২০৭৬, সহিহ মুসলিম ১০১",url:BK+"2076",title:"লেনদেন ও ব্যবসায় সততা",
+ body:["ব্যবসা, চাকরি বা যেকোনো লেনদেনে দুটি জিনিস হাদিসে বিশেষভাবে এসেছে: উদারতা আর প্রতারণা না করা।","যে ক্রেতা-বিক্রেতা পরস্পরের প্রতি নম্র, লেনদেন তাদের জন্য সহজ হয়। আর প্রতারণা সাময়িক লাভ দিলেও বিশ্বাস নষ্ট করে, যা পরে ফেরানো কঠিন।","কাজে ফাঁকি না দেওয়া, ঠিক দাম বলা, ও প্রতিশ্রুতি রাখা সবই এর অংশ।"],
+ hd:[["সহিহ বুখারি ২০৭৬",BK+"2076","মর্ম: আল্লাহ সেই ব্যক্তির ওপর রহম করুন, যে বিক্রি করার সময়, কেনার সময় এবং নিজের পাওনা চাওয়ার সময় উদার ও নম্র।"],["সহিহ মুসলিম ১০১",MS+"101","মর্ম: যে আমাদের ধোঁকা দেয়, সে আমাদের দলভুক্ত নয়।"]]},
+{id:"c-c4",cat:"career",src:"ক্যারিয়ার",ref:"সূরা নাজম ৫৩:৩৯, সূরা আলে ইমরান ৩:১৫৯",url:"https://quran.com/53/39",title:"চেষ্টা তোমার, ফল আল্লাহর হাতে",
+ body:["কুরআন বলে, মানুষ তা-ই পায় যার জন্য সে চেষ্টা করে। আবার সিদ্ধান্ত নেওয়ার পর আল্লাহর ওপর ভরসা করতেও বলে।","অর্থাৎ পরিকল্পনা করো, কাজ করো, তারপর ফলাফলের বোঝা আল্লাহর ওপর ছেড়ে দাও। এতে চেষ্টা কমে না, দুশ্চিন্তা কমে।"],q:["53:39","3:159"]},
+{id:"c-c5",cat:"career",src:"ক্যারিয়ার",ref:"সূরা মুজাদালা ৫৮:১১, সহিহ মুসলিম ২৬৯৯",url:MS+"2699",title:"শেখা কখনো থামে না",
+ body:["কুরআন ও হাদিস দুটিতেই জ্ঞান অর্জনকে বড় মর্যাদা দেওয়া হয়েছে। ক্যারিয়ারেও যে নিয়মিত শেখে, সে পিছিয়ে পড়ে না।","ছোট পরিকল্পনা: সপ্তাহে একটি বিষয় বেছে নাও, রোজ ৩০ মিনিট পড়ো বা অনুশীলন করো, সপ্তাহ শেষে যা শিখলে তা একজনকে বুঝিয়ে বলো। অন্যকে শেখানোর সময় নিজের ফাঁক ধরা পড়ে।"],q:["58:11"],
+ hd:[["সহিহ মুসলিম ২৬৯৯",MS+"2699","মর্ম: যে ব্যক্তি ইলম অন্বেষণের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।"]]},
+{id:"c-c6",cat:"career",src:"ক্যারিয়ার",ref:"সূরা আসর ১০৩, সহিহ বুখারি ৬৪১২",url:"https://quran.com/103",title:"সময়ই আসল মূলধন",
+ body:["সূরা আসরে সময়ের কসম খেয়ে বলা হয়েছে, মানুষ ক্ষতির মধ্যে আছে, তবে যারা ঈমান আনে, সৎকাজ করে, সত্য ও ধৈর্যের উপদেশ দেয় তারা ছাড়া।","সময় গুছিয়ে চলার সহজ উপায়: দিনের শুরুতে সবচেয়ে জরুরি তিনটি কাজ লিখে রাখো, আগে সেগুলো শেষ করো, আর ফোনের নোটিফিকেশন কাজের সময় বন্ধ রাখো।"],q:["103:1-3"],
+ hd:[["সহিহ বুখারি ৬৪১২",BK+"6412","মর্ম: দুটি নিয়ামত নিয়ে অনেক মানুষ ক্ষতিগ্রস্ত হয়: সুস্থতা ও অবসর সময়।"]]},
+
+{id:"c-h1",cat:"health",src:"সুস্থ জীবন",ref:"সহিহ বুখারি ১৯৬৮, WHO",url:BK+"1968",title:"শরীরেরও তোমার ওপর হক আছে",
+ body:["সালমান ফারসি (রা.) আবু দারদা (রা.)-কে বলেছিলেন, তোমার রবের হক আছে, তোমার শরীরের হক আছে, আর পরিবারেরও হক আছে। রাসুলুল্লাহ (সা.) এ কথাকে সঠিক বলেছেন।","বিশ্ব স্বাস্থ্য সংস্থা (WHO) প্রাপ্তবয়স্কদের জন্য সপ্তাহে অন্তত ১৫০ থেকে ৩০০ মিনিট মাঝারি মাত্রার শারীরিক পরিশ্রম, এবং সপ্তাহে দুই দিন বা বেশি পেশি শক্ত করার ব্যায়ামের পরামর্শ দেয়।","শুরুতে প্রতিদিন ২০ মিনিট হাঁটাই যথেষ্ট। এটা সপ্তাহে প্রায় আড়াই ঘণ্টার কাছাকাছি হয়।"],
+ hd:[["সহিহ বুখারি ১৯৬৮",BK+"1968","মর্ম: তোমার শরীরেরও তোমার ওপর হক আছে। প্রত্যেক হকদারকে তার হক দিয়ে দাও। (রাসুলুল্লাহ (সা.) বললেন, সালমান সত্য বলেছে।)"]],
+ refs:[["WHO: শারীরিক কার্যক্রম","https://www.who.int/news-room/fact-sheets/detail/physical-activity"]],note:HEALTH_NOTE},
+{id:"c-h2",cat:"health",src:"সুস্থ জীবন",ref:"তিরমিযি ২৩৮০, সূরা আ'রাফ ৭:৩১, WHO",url:"https://www.who.int/news-room/fact-sheets/detail/healthy-diet",title:"খাবারে মধ্যপন্থা",
+ body:["কুরআনে খাও ও পান করো, কিন্তু অপচয় করো না বলা হয়েছে। হাদিসেও পেট ভরে খাওয়ার চেয়ে পরিমিত খাওয়ার শিক্ষা এসেছে।","WHO-র পরামর্শ অনুযায়ী প্রতিদিন অন্তত ৪০০ গ্রাম (প্রায় পাঁচ ভাগ) ফল ও শাকসবজি খাওয়া ভালো। বাড়তি চিনি মোট শক্তির ১০ শতাংশের কম রাখা এবং লবণ দিনে ৫ গ্রামের (প্রায় এক চা-চামচ) কম খাওয়ার পরামর্শও আছে।"],q:["7:31"],
+ hd:[["জামে তিরমিযি ২৩৮০","https://sunnah.com/tirmidhi:2380","মর্ম: মানুষ পেটের চেয়ে খারাপ কোনো পাত্র ভরে না। আদমসন্তানের জন্য এতটুকু খাবারই যথেষ্ট, যা তার পিঠ সোজা রাখে। একান্ত প্রয়োজন হলে পেটের এক-তৃতীয়াংশ খাবার, এক-তৃতীয়াংশ পানি এবং এক-তৃতীয়াংশ শ্বাসের জন্য।"]],
+ refs:[["WHO: সুষম খাদ্য","https://www.who.int/news-room/fact-sheets/detail/healthy-diet"]],note:HEALTH_NOTE},
+{id:"c-h3",cat:"health",src:"সুস্থ জীবন",ref:"সূরা নাবা ৭৮:৯, CDC",url:"https://quran.com/78/9",title:"ঘুম: আল্লাহর দেওয়া বিশ্রাম",
+ body:["কুরআনে ঘুমকে বিশ্রামের উপায় হিসেবে উল্লেখ করা হয়েছে। ঘুম শুধু ক্লান্তি দূর করে না, মনোযোগ ও মেজাজও ঠিক রাখে।","যুক্তরাষ্ট্রের রোগ নিয়ন্ত্রণ ও প্রতিরোধ কেন্দ্র (CDC) বলছে, প্রাপ্তবয়স্কদের রাতে সাধারণত অন্তত ৭ ঘণ্টা ঘুম দরকার।","চেষ্টা করো রোজ একই সময়ে ঘুমাতে যেতে, আর ঘুমের আধা ঘণ্টা আগে ফোন দূরে রাখতে।"],q:["78:9"],
+ refs:[["CDC: ঘুম","https://www.cdc.gov/sleep/"]],note:HEALTH_NOTE},
+{id:"c-h4",cat:"health",src:"সুস্থ জীবন",ref:"সহিহ মুসলিম ২২৩, সহিহ বুখারি ৮৮৭",url:MS+"223",title:"পরিচ্ছন্নতা ঈমানের অংশ",
+ body:["ইসলামে পবিত্রতা ও পরিচ্ছন্নতাকে খুব গুরুত্ব দেওয়া হয়েছে। অজু, গোসল ও মিসওয়াকের শিক্ষা প্রতিদিনের জীবনেই স্বাস্থ্যকর অভ্যাস তৈরি করে।","ছোট কয়েকটি অভ্যাস: খাওয়ার আগে ও টয়লেটের পরে হাত ধোয়া, দাঁত নিয়মিত পরিষ্কার করা, আর শরীর ও কাপড় পরিচ্ছন্ন রাখা।"],
+ hd:[["সহিহ মুসলিম ২২৩",MS+"223","মর্ম: পবিত্রতা ঈমানের অর্ধেক।"],["সহিহ বুখারি ৮৮৭",BK+"887","মর্ম: আমার উম্মতের জন্য কষ্টকর হবে মনে না করলে আমি তাদের প্রতিটি সালাতের সময় মিসওয়াক করার আদেশ দিতাম।"]],note:HEALTH_NOTE},
+{id:"c-h5",cat:"health",src:"সুস্থ জীবন",ref:"সূরা রা'দ ১৩:২৮, সহিহ বুখারি ৫৬৭৮",url:"https://quran.com/13/28",title:"মন ভালো রাখা ও সাহায্য চাওয়া",
+ body:["আল্লাহর স্মরণে মন শান্ত হয়, এটি কুরআনের কথা। জিকির, প্রকৃতির মধ্যে হাঁটা, ঘুম ঠিক রাখা এবং কাছের মানুষের সাথে কথা বলা মন ভালো রাখতে সাহায্য করে।","হাদিসে এসেছে, আল্লাহ প্রতিটি রোগের প্রতিকারও দিয়েছেন। তাই কষ্ট বেশি দিন ধরে থাকলে ডাক্তার বা কাউন্সেলরের সাহায্য নেওয়া দুর্বলতা নয়, এটা চিকিৎসা নেওয়ার একটি সঠিক পথ।"],q:["13:28"],
+ hd:[["সহিহ বুখারি ৫৬৭৮",BK+"5678","মর্ম: আল্লাহ এমন কোনো রোগ নাজিল করেননি, যার প্রতিকারও নাজিল করেননি।"]],
+ refs:[["WHO: মানসিক স্বাস্থ্য","https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response"]],note:HEALTH_NOTE},
+
+{id:"c-l1",cat:"life",src:"সুন্দর জীবন",ref:"সহিহ বুখারি ৬০৯৪",url:BK+"6094",title:"সত্যবাদিতা: শান্তির সহজ পথ",
+ body:["হাদিসে বলা হয়েছে, সত্য মানুষকে সৎকর্মের দিকে নিয়ে যায়। একটি মিথ্যা ঢাকতে আরেকটি বলতে হয়, আর এভাবে মন ভারী হতে থাকে।","সত্য বলা মানে কঠোর হওয়া নয়। নম্রভাবে, সঠিক সময়ে সত্য বলা যায়।"],
+ hd:[["সহিহ বুখারি ৬০৯৪",BK+"6094","মর্ম: সত্যবাদিতা সৎকর্মের দিকে নিয়ে যায়, আর সৎকর্ম জান্নাতের দিকে নিয়ে যায়। মানুষ সত্য বলতে থাকলে আল্লাহর কাছে সে সিদ্দিক হিসেবে লিখিত হয়।"]]},
+{id:"c-l2",cat:"life",src:"সুন্দর জীবন",ref:"সূরা হুজুরাত ৪৯:১১-১২, সহিহ বুখারি ৬০১৮",url:"https://quran.com/49/11-12",title:"মুখের সংযম",
+ body:["সূরা হুজুরাতে কাউকে নিয়ে ঠাট্টা করতে, মন্দ নামে ডাকতে, অনুমান করতে এবং গীবত করতে নিষেধ করা হয়েছে।","সম্পর্ক ভালো রাখার একটি সহজ পরীক্ষা: কথাটি যদি সামনে বলতে সংকোচ হয়, তবে পেছনে বলা ঠিক নয়।"],q:["49:11-12"],
+ hd:[["সহিহ বুখারি ৬০১৮",BK+"6018","মর্ম: যে আল্লাহ ও আখিরাতে বিশ্বাস রাখে, সে যেন ভালো কথা বলে, না হয় চুপ থাকে।"]]},
+{id:"c-l3",cat:"life",src:"সুন্দর জীবন",ref:"সূরা আলে ইমরান ৩:১৩৪, সহিহ বুখারি ৬১১৪",url:"https://quran.com/3/134",title:"রাগের সময় নিজেকে সামলানো",
+ body:["রাগ আসা স্বাভাবিক, কিন্তু রাগের মাথায় বলা কথা বা নেওয়া সিদ্ধান্ত পরে কষ্ট দেয়।","কুরআনে মুত্তাকিদের গুণ হিসেবে রাগ সামলানো ও মানুষকে ক্ষমা করার কথা এসেছে। রাগ উঠলে কথা বলার আগে চুপ থাকো, জায়গা বদলাও, আর শান্ত হওয়ার পর কথা বলো।"],q:["3:134"],
+ hd:[["সহিহ বুখারি ৬১১৪",BK+"6114","মর্ম: প্রকৃত বীর সে নয়, যে কুস্তিতে অন্যকে হারায়। প্রকৃত বীর সে, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।"]]},
+{id:"c-l4",cat:"life",src:"সুন্দর জীবন",ref:"সহিহ বুখারি ৫৯৮৫",url:BK+"5985",title:"আত্মীয়তার বন্ধন",
+ body:["ব্যস্ততার মধ্যে আত্মীয়দের সাথে যোগাযোগ কমে যায়। অথচ হাদিসে আত্মীয়তার বন্ধন রক্ষার জন্য বড় উৎসাহ দেওয়া হয়েছে।","এই সপ্তাহে একজন আত্মীয়কে ফোন করো, যাঁর সাথে অনেক দিন কথা হয়নি। একটা ছোট খোঁজখবরই সম্পর্ক জীবিত রাখে।"],
+ hd:[["সহিহ বুখারি ৫৯৮৫",BK+"5985","মর্ম: যে চায় তার রিজিক প্রশস্ত হোক এবং আয়ু বাড়ুক, সে যেন আত্মীয়তার সম্পর্ক রক্ষা করে।"]]},
+{id:"c-l5",cat:"life",src:"সুন্দর জীবন",ref:"সহিহ বুখারি ৬০১৪",url:BK+"6014",title:"প্রতিবেশীর হক",
+ body:["রাসুলুল্লাহ (সা.) প্রতিবেশীর অধিকারের কথা এত গুরুত্ব দিয়ে বলেছেন যে সাহাবিদের মনে হয়েছিল প্রতিবেশীকে হয়তো উত্তরাধিকারীই করে দেওয়া হবে।","সালাম দেওয়া, খোঁজ নেওয়া, বিপদে পাশে থাকা, আর নিজের কোনো কাজে তাঁদের কষ্ট না দেওয়া, এই ছোট বিষয়গুলোই প্রতিবেশীর হক।"],
+ hd:[["সহিহ বুখারি ৬০১৪",BK+"6014","মর্ম: জিবরাইল আমাকে প্রতিবেশীর ব্যাপারে এত উপদেশ দিচ্ছিলেন যে আমি ভাবলাম, তিনি তাকে উত্তরাধিকারী বানিয়ে দেবেন।"]]},
+{id:"c-l6",cat:"life",src:"সুন্দর জীবন",ref:"সূরা লুকমান ৩১:১৮-১৯, সহিহ বুখারি ৬০২৪",url:"https://quran.com/31/18-19",title:"নম্রতা মানুষকে সুন্দর করে",
+ body:["লুকমান (আ.)-এর উপদেশে অহংকার না করা, বিনয়ী হয়ে চলা এবং কণ্ঠ নিচু রাখার কথা আছে।","নম্র ব্যবহার দুর্বলতা নয়। এটা এমন শক্তি, যা কঠিন মুহূর্তেও সম্পর্ক ভাঙতে দেয় না।"],q:["31:18-19"],
+ hd:[["সহিহ বুখারি ৬০২৪",BK+"6024","মর্ম: আল্লাহ কোমল, তিনি সব বিষয়ে কোমলতা পছন্দ করেন।"]]},
+{id:"c-l7",cat:"life",src:"সুন্দর জীবন",ref:"সূরা ফুরকান ২৫:৬৭",url:"https://quran.com/25/67",title:"খরচে মধ্যপন্থা",
+ body:["কুরআনে আল্লাহর প্রিয় বান্দাদের একটি গুণ হিসেবে বলা হয়েছে, তারা খরচে অপচয়ও করে না, কৃপণতাও করে না, মাঝামাঝি পথে থাকে।","সহজ অভ্যাস: আয় এলে আগে একটা অংশ আলাদা করে রাখো, তারপর বাকি টাকা থেকে খরচের পরিকল্পনা করো।"],q:["25:67"]},
+{id:"c-l8",cat:"life",src:"সুন্দর জীবন",ref:"সহিহ মুসলিম ২৫৫৩",url:MS+"2553",title:"উত্তম চরিত্রই আসল সৌন্দর্য",
+ body:["পোশাক, চেহারা বা পরিচয় নয়, মানুষের আসল সৌন্দর্য তার আচরণে ফুটে ওঠে।","আজ নিজের জন্য একটি ছোট লক্ষ্য ঠিক করো: কারো সাথে কথা বলার সময় ধৈর্য ধরব, বা কাউকে একটি ভালো কথা বলব।"],
+ hd:[["সহিহ মুসলিম ২৫৫৩",MS+"2553","মর্ম: সৎকর্ম হলো উত্তম চরিত্র।"]]}
+];
+var LQ={};
+function lGet(url,alt){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){if(alt)return lGet(alt);throw 0})}
+function lChapter(n){return LQ[n]||(LQ[n]=lGet("https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/bn/"+n+".json").catch(function(e){delete LQ[n];throw e}))}
+function lAyah(){var ch=1+Math.floor(Math.random()*114);
+ return lChapter(ch).then(function(c){var vs=c.verses||[],tot=vs.length;if(!tot)throw 0;
+  var r=Math.random(),len=r<.55?1:r<.82?2:3,from=Math.floor(Math.random()*tot),part=vs.slice(from,from+len),a=part[0].id,b=part[part.length-1].id,span=b>a?a+"-"+b:""+a,bspan=b>a?bn(a)+"-"+bn(b):bn(a);
+  var p={live:1,id:"q:"+ch+":"+span,t:"ayah",src:"কুরআন",ref:"সূরা "+(SURA[ch-1]||c.transliteration)+" "+bn(ch)+":"+bspan,url:"https://quran.com/"+ch+"/"+span,
+   note:"অনুবাদ: মুহিউদ্দীন খান"};
+  if(part.length===1)p.text=part[0].translation;else p.body=part.map(function(v){return bn(v.id)+"। "+v.translation});
+  return p})}
+var HB=[["bukhari","ben-bukhari","সহিহ বুখারি"],["muslim","ben-muslim","সহিহ মুসলিম"]];
+function lHadith(){var b=HB[Math.random()<.6?0:1],tries=0;
+ var go=function(){var n=1+Math.floor(Math.random()*7000),base="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/"+b[1]+"/"+n;
+  return lGet(base+".min.json",base+".json").then(function(j){var h=j&&j.hadiths?j.hadiths[0]:j,t=String(h&&h.text||"").replace(/\s+/g," ").trim();if(t.length<25)throw 0;
+   var num=h.hadithnumber||n,rf=h.reference||{},has=rf.book&&rf.hadith,
+    p={live:1,id:b[0]+":"+(has?rf.book+"/"+rf.hadith:num),t:"hadith",src:b[2],ref:has?"বই "+bn(rf.book)+", হাদিস "+bn(rf.hadith):"হাদিস নং "+bn(num)+" (বাংলা সংস্করণ)",
+     url:has?"https://sunnah.com/"+b[0]+"/"+rf.book+"/"+rf.hadith:"https://sunnah.com/"+b[0],note:"বাংলা অনুবাদ: open hadith dataset। নিশ্চিত হতে উৎস লিংক দেখো।"};
+   if(t.length<=260)p.text=t;else p.body=[t];return p}).catch(function(){if(++tries<3)return go();throw 0})};
+ return go()}
+/* learnFetch: resolves with the next batch of posts (an array; .fb is true when it had to use the fallback posts) */
+var LD={};
+var LSEEN={};
+function lCur(cat){var k=cat||"*";if(!LD[k]||!LD[k].length){LD[k]=CURATED.filter(function(p){return(!cat||p.cat===cat)&&!LSEEN[p.id]});if(!LD[k].length){CURATED.forEach(function(p){if(!cat||p.cat===cat)delete LSEEN[p.id]});LD[k]=CURATED.filter(function(p){return!cat||p.cat===cat})}for(var i=LD[k].length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=LD[k][i];LD[k][i]=LD[k][j];LD[k][j]=t}}var pick=LD[k].pop();LSEEN[pick.id]=1;return pick}
+function learnFetch(offset,kind,count){var jobs=[],kinds=[],i,r;
+ for(i=0;i<count;i++){var k=kind;if(kind==="all"){r=Math.random();k=r<.3?"ayah":r<.55?"hadith":"cur"}
+  kinds.push(k);jobs.push(k==="ayah"?lAyah().catch(function(){return null}):k==="hadith"?lHadith().catch(function(){return null}):Promise.resolve(lCur(k==="cur"?null:k)))}
+ return Promise.all(jobs).then(function(res){var out=[];out.fb=false;
+  res.forEach(function(p,j){if(p){out.push(p);return}out.fb=true;var pool=LEARN.filter(function(x){return x.t===kinds[j]});if(!pool.length)pool=CURATED;out.push(pool[Math.floor(Math.random()*pool.length)])});
+  return out})}
+
+function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit.done=1;
+ var lk="111ll:"+KEY,sk="111lw:"+KEY,liked={},saved=[],PM={},seen={},F="all",offset=0,loading=false,view="feed",miss=0,warned=false;
+ try{liked=JSON.parse(localStorage.getItem(lk)||"{}")||{}}catch(e){liked={}}
+ try{saved=JSON.parse(localStorage.getItem(sk)||"[]")||[]}catch(e){saved=[]}
+ var persist=function(){try{localStorage.setItem(lk,JSON.stringify(liked));localStorage.setItem(sk,JSON.stringify(saved))}catch(e){}};
+ var isSaved=function(id){return saved.some(function(x){return x.id===id})};
+ var IC={
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.1 1.8-2 3.5-3.1 5.5-3.1 3.7 0 5.6 3.8 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  mark:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v12M7.5 7.5L12 3l4.5 4.5"/></svg>',
+  link:'<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2 3.1-.2 1 3 2.6 1.7-.9 3 .9 3-2.6 1.7-1 3-3.1-.2L12 22l-2.4-2-3.1.2-1-3-2.6-1.7.9-3-.9-3L5.5 7l1-3 3.1.2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ayah:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>',
+  hadith:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2.5-8-2v14c3-.5 6 0 8 2 2-2 5-2.5 8-2V4c-3-.5-6 0-8 2zM12 6v14"/></svg>',
+  word:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M11 5c0 4-3 7-7 9M13 21l4-10 4 10M14.5 17h5"/></svg>',
+  islam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>',
+  all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>',
+  sv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>',
+  career:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v11H3zM8 8V5h8v3M3 13h18"/></svg>',
+  health:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.1 1.8-2 3.5-3.1 5.5-3.1 3.7 0 5.6 3.8 4.1 7.3C19.5 16.4 12 21 12 21zM12 9v5M9.5 11.5h5"/></svg>',
+  life:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ article:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg>'};
+ var count=function(p){var n=(p.likes||0)+(liked[p.id]?1:0);return n>0?bn(n):""};
+ var card=function(p){var kk=p.cat||p.t,k=LKIND[kk]||LKIND.article,long=p.body&&p.body.join("").length>230,on=!!liked[p.id],sv=isSaved(p.id),h="";PM[p.id]=p;
+  h+='<article class="lpst bnf" style="--c:'+k[1]+'" data-pid="'+esc(p.id)+'"><div class="lph"><span class="lpav">'+(IC[kk]||IC.article)+'</span><div class="lpnm"><b>'+esc(p.src)+IC.ok+'</b><small>'+esc(p.ref)+'</small></div><span class="lptg">'+k[0]+'</span></div><div class="lpbd">';
+  if(p.ar&&p.t!=="ayah")h+='<p class="lpa'+(p.t==="word"?" big":"")+'" lang="ar" dir="rtl">'+esc(p.ar)+'</p>';
+  if(p.tr)h+='<p class="lptr">'+esc(p.tr)+'</p>';
+  if(p.title)h+='<h3 class="lpt">'+esc(p.title)+'</h3>';
+  if(p.text)h+='<p class="lpq">'+esc(p.text)+'</p>';
+  if(p.body)h+='<div class="'+(long?"lpcl":"")+'" data-bd>'+p.body.map(function(x){return'<p class="lpp">'+esc(x)+'</p>'}).join("")+'</div>'+(long?'<button type="button" class="lpmore" data-more>আরও পড়ুন</button>':"");
+  var nq=(p.q||[]).length,nh=(p.hd||[]).length;
+  if(nq+nh){h+='<button type="button" class="lpxb" data-x aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2.5-8-2v14c3-.5 6 0 8 2 2-2 5-2.5 8-2V4c-3-.5-6 0-8 2zM12 6v14"/></svg><span>'+(nq?"আয়াত":"")+(nq&&nh?" ও ":"")+(nh?"হাদিস":"")+' দেখুন</span><em>'+bn(nq+nh)+'</em><i aria-hidden="true">›</i></button><div class="lpx" hidden>';
+   (p.q||[]).forEach(function(q){h+='<div class="lpqt" data-q="'+esc(q)+'"></div>'});
+   (p.hd||[]).forEach(function(x){h+='<div class="lpqt"><small>হাদিসের মর্ম · <a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a></small><p>'+esc(x[2])+'</p></div>'});
+   h+='</div>'}
+  if(p.refs&&p.refs.length)h+='<p class="lpr">উৎস: '+p.refs.map(function(x){return'<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>'}).join(" · ")+'</p>';
+  if(p.note)h+='<p class="lpn">'+esc(p.note)+'</p>';
+  h+='</div><div class="lpf"><button type="button" class="lpb lpk'+(on?" on":"")+'" data-lk aria-pressed="'+on+'" aria-label="লাইক">'+IC.heart+'<span>'+count(p)+'</span></button><button type="button" class="lpb lpv'+(sv?" on":"")+'" data-sv aria-pressed="'+sv+'" aria-label="সেভ করো">'+IC.mark+'</button><button type="button" class="lpb" data-sh aria-label="শেয়ার">'+IC.share+'</button><a class="lpb src" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener noreferrer">উৎস'+IC.link+'</a></div></article>';
+  return h};
+ var hydrate=function(){[].forEach.call(fd.querySelectorAll("[data-q]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
+  var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(el.dataset.q);if(!m){el.remove();return}var ch=+m[1],a=+m[2],b=+(m[3]||m[2]);
+  lChapter(ch).then(function(c){var vs=(c.verses||[]).filter(function(v){return v.id>=a&&v.id<=b});if(!vs.length)throw 0;
+   el.innerHTML='<small>কুরআন · সূরা '+esc(SURA[ch-1])+' '+bn(ch)+':'+bn(a)+(b>a?"-"+bn(b):"")+'</small><p>'+esc(vs.map(function(v){return(b>a?bn(v.id)+"। ":"")+v.translation}).join(" "))+'</p>'}).catch(function(){el.remove()})})};
+ var chipsHTML=function(){var col={all:"var(--em)",ayah:LKIND.ayah[1],hadith:LKIND.hadith[1],islam:LKIND.islam[1],career:LKIND.career[1],health:LKIND.health[1],life:LKIND.life[1],sv:"#a78bfa"};
+  return[["all","সব"],["ayah","আয়াত"],["hadith","হাদিস"],["islam","ইসলাম"],["career","ক্যারিয়ার"],["health","স্বাস্থ্য"],["life","জীবন"],["sv","সেভ"]].map(function(f){var on=f[0]==="sv"?view==="saved":(view==="feed"&&F===f[0]);
+   return'<button type="button" data-f="'+f[0]+'" class="lct'+(on?" on":"")+'" style="--c:'+col[f[0]]+'" aria-pressed="'+on+'" aria-label="'+f[1]+'"><i>'+IC[f[0]==="sv"?"sv":f[0]]+'</i><span>'+f[1]+'</span>'+(f[0]==="sv"?'<b'+(saved.length?'':' hidden')+'>'+bn(saved.length)+'</b>':"")+'</button>'}).join("")};
+ root.innerHTML='<div class="lh"><b class="bnf">জ্ঞানের আলো</b></div><div class="lch bnf" id="lfl"></div><div id="lfd"></div><div id="lsn"></div>';
+ var fd=$("lfd"),sn=$("lsn"),skel='<div class="lpsk" id="lsk"><i></i><i></i><i></i><i></i></div>';
+ var chips=function(){var el=$("lfl");if(!el.firstChild)el.innerHTML=chipsHTML();
+  [].forEach.call(el.children,function(b){var f=b.dataset.f,on=f==="sv"?view==="saved":(view==="feed"&&F===f);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+   if(f==="sv"){var c=b.querySelector("b");c.textContent=bn(saved.length);c.hidden=!saved.length}});
+  var a=el.querySelector(".on");if(a){var go=function(){el.scrollTo?el.scrollTo({left:a.offsetLeft-(el.clientWidth-a.offsetWidth)/2,behavior:"smooth"}):0};go();setTimeout(go,330)}};
+ var more=function(){if(loading||view!=="feed")return;loading=true;var ft=F;fd.insertAdjacentHTML("beforeend",skel);
+  learnFetch(offset,F,4).then(function(list){var sk=$("lsk");if(sk)sk.remove();if(ft!==F||view!=="feed"){loading=false;return}
+   offset+=list.length;var fresh=list.filter(function(p){if(!p.live)return true;if(seen[p.id])return false;seen[p.id]=1;return true}),note="";
+   if(list.fb&&!warned){warned=true;note='<p class="lend bnf">ইন্টারনেট পাওয়া যায়নি, সংরক্ষিত পোস্ট দেখানো হচ্ছে।</p>'}
+   miss=fresh.length?0:miss+1;
+   fd.insertAdjacentHTML("beforeend",fresh.map(card).join("")+note);hydrate();loading=false;
+   if(!fresh.length&&miss<4)setTimeout(check,200);else check()})};
+ var check=function(){if(view!=="feed"||loading)return;var r=sn.getBoundingClientRect();if(r.top>0&&r.top<innerHeight+600&&sn.offsetParent!==null)more()};
+ var refresh=function(){buzz(8);
+  view="feed";window.scrollTo({top:0});offset=0;loading=false;miss=0;fd.innerHTML="";chips();more()};
+ var reset=function(){offset=0;loading=false;seen={};miss=0;fd.innerHTML="";chips();if(view==="feed")more()};
+ var showSaved=function(){view="saved";chips();var list=saved.slice().reverse();
+  fd.innerHTML=list.length?list.map(card).join("")+'<p class="lend bnf">এ পর্যন্ত সেভ করা সব</p>':'<p class="lempty bnf">এখনো কিছু সেভ করা হয়নি।<br>কোনো পোস্টের বুকমার্ক চাপলে এখানে জমা হবে।</p>';hydrate()};
+ /* pull down at the top to refresh (Google-style spinner) */
+ var ptr=document.createElement("div");ptr.id="lptr";ptr.setAttribute("aria-hidden","true");ptr.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" pathLength="100" stroke-dasharray="72 28"/></svg>';document.body.appendChild(ptr);
+ var py=null,pull=0,busyP=false,TH=70,setP=function(d,spin){ptr.style.transform="translate(-50%,"+(Math.min(d,110)-46)+"px)";ptr.style.opacity=Math.min(1,d/40);ptr.firstChild.style.transform=spin?"":"rotate("+(d*4)+"deg)"};
+ var sec=document.querySelector('section[data-p="learn"]'),active=function(){return sec&&!sec.hidden&&view==="feed"&&!document.querySelector(".ov.show,#ov.show")};
+ document.addEventListener("touchstart",function(e){if(busyP||!active()||window.scrollY>0||e.touches.length!==1){py=null;return}py=e.touches[0].clientY;pull=0},{passive:true});
+ document.addEventListener("touchmove",function(e){if(py==null)return;var d=(e.touches[0].clientY-py)*.5;if(d<=0){if(pull>0){pull=0;ptr.classList.remove("on");setP(0)}return}if(window.scrollY>0){py=null;return}
+  pull=d;ptr.classList.add("on");ptr.classList.remove("spin");ptr.style.transition="none";setP(pull);if(e.cancelable)e.preventDefault()},{passive:false});
+ var endPull=function(){if(py==null)return;py=null;ptr.style.transition="";if(pull>=TH*.5){busyP=true;ptr.classList.add("spin");setP(52,true);refresh();setTimeout(function(){ptr.classList.remove("on","spin");setP(0);busyP=false},1100)}else{ptr.classList.remove("on");setP(0)}pull=0};
+ document.addEventListener("touchend",endPull);document.addEventListener("touchcancel",endPull);
+ $("lfl").onclick=function(e){var b=e.target.closest("[data-f]");if(!b)return;if(b.dataset.f==="sv"){showSaved();return}var same=view==="feed"&&F===b.dataset.f;view="feed";F=b.dataset.f;if(!same)reset();else chips()};
+ fd.onclick=function(e){var c=e.target.closest("[data-pid]");if(!c)return;var id=c.dataset.pid,p=PM[id];if(!p)return;
+  var all=function(){return fd.querySelectorAll('[data-pid="'+id+'"]')};
+  if(e.target.closest("[data-lk]")){liked[id]=!liked[id];if(!liked[id])delete liked[id];persist();buzz(liked[id]?[10,30,10]:6);
+   all().forEach(function(el){var b=el.querySelector("[data-lk]");b.classList.toggle("on",!!liked[id]);b.setAttribute("aria-pressed",!!liked[id]);b.querySelector("span").textContent=count(p);b.classList.remove("lpop");void b.offsetWidth;if(liked[id])b.classList.add("lpop")});return}
+  if(e.target.closest("[data-sv]")){if(isSaved(id))saved=saved.filter(function(x){return x.id!==id});else{saved.push(p);buzz(10)}persist();
+   all().forEach(function(el){var b=el.querySelector("[data-sv]");b.classList.toggle("on",isSaved(id));b.setAttribute("aria-pressed",isSaved(id))});
+   if(view==="saved")showSaved();else chips();return}
+  var xb=e.target.closest("[data-x]");if(xb){var bxx=xb.nextElementSibling,op=bxx.hidden;bxx.hidden=!op;xb.setAttribute("aria-expanded",op);xb.classList.toggle("on",op);if(op)hydrate();return}
+  if(e.target.closest("[data-more]")){var bd=c.querySelector("[data-bd]"),m=c.querySelector("[data-more]"),open=bd.classList.toggle("lpcl");m.textContent=open?"আরও পড়ুন":"কম দেখাও";return}
+  if(e.target.closest("[data-sh]")){var txt=(p.title?p.title+"\n":"")+(p.text||(p.body||[]).join("\n"))+"\n"+p.src+", "+p.ref+(p.url?"\n"+p.url:"");
+   if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){buzz(8)}).catch(function(){})}};
+ if("IntersectionObserver"in window)new IntersectionObserver(function(en){if(en[0].isIntersecting)more()},{rootMargin:"600px 0px"}).observe(sn);
+ window.addEventListener("scroll",check,{passive:true});
+ chips();more()}
+function sparkFx(el){var h="",i,a,d;for(i=0;i<16;i++){a=i/16*6.283;d=80+Math.random()*60;h+='<i style="--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d)+'px;animation-delay:'+(Math.random()*.12).toFixed(2)+'s"></i>'}el.insertAdjacentHTML("beforeend",'<div class="bst" aria-hidden="true">'+h+"</div>")}
+function openCard(n){n=Math.min(Math.max(+n||1,1),T);var have=doneDays(),open=n<=have,c=CARDS[n-1],k=CKIND[c[0]],isNew=open&&n>seenN(),lg=c[1].length>105,
+ back='<div class="fb cback"><div class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+LEAFP+'"/></svg></div><b class="bnf">কার্ড '+bn(n)+'</b><small class="bnf">'+(open?"উল্টাতে ট্যাপ করুন":"আরও "+bn(n-have)+" দিন Mandatory কাজ করলে আনলক হবে")+'</small></div>',
+ face=open?'<div class="ff"><div class="cx cxa"><b>'+bn(n)+'</b>'+suit(c[0])+'</div>'+suit(c[0],"wm")+'<span class="ft bnf">'+k[0]+'</span><p class="fx bnf'+(lg?" lg":"")+'">'+esc(c[1])+'</p>'+(c[2]?'<span class="fr bnf">'+esc(refBn(c[2]))+'</span>':'')+'<div class="cx cxb"><b>'+bn(n)+'</b>'+suit(c[0])+'</div><i class="sheen"></i></div>':'';
+ modal('<div class="fc'+(open?'':' tlk')+'" id="fc" style="--ic:'+k[1]+'" role="button" tabindex="0" aria-label="কার্ড '+bn(n)+(open?', উল্টাতে ট্যাপ করুন':', তালাবদ্ধ')+'"><div class="fi">'+back+face+'</div></div>'+
+  '<div class="cnav bnf"><button type="button" id="cpv"'+(n<=1?' disabled':'')+'>‹ আগের</button><span>'+bn(n)+' / '+bn(T)+'</span><button type="button" id="cnx"'+(n>=have||n>=T?' disabled':'')+'>পরের ›</button></div>'+
+  '<button class="sec bnf" id="ccx" type="button" style="width:100%">বন্ধ করুন</button>');
+ $("ccx").onclick=close;$("cpv").onclick=function(){openCard(n-1)};$("cnx").onclick=function(){openCard(n+1)};
+ if(!open)return;
+ var box=$("fc"),flip=function(){box.classList.toggle("flip");buzz(15)};
+ box.onclick=flip;box.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+ markSeen(n);try{renderDeck()}catch(e){}
+ if(isNew){box.classList.add("wig");setTimeout(function(){box.classList.add("flip");sparkFx(box);buzz([20,40,20])},750)}
+ else setTimeout(function(){box.classList.add("flip")},300)}
+var MSI={
+ 3:["Start",'<path d="M12 21v-9M8 21h8M12 14.500C12 10.500 9 8.500 4.500 8.500c0 4 3 6 7.500 6ZM12 12c0-4.500 3-7.500 7.500-7.500C19.500 9 16.500 12 12 12Z"/>'],
+ 7:["On fire",'<path d="M12 2.500c1 3.800 6.500 6 6.500 11.800a6.500 6.500 0 0 1-13 0c0-2.600 1.200-4.300 2.700-5.400.2 1.800 1 2.800 2.200 3-.8-3.700-.3-6.800 1.600-9.400Z"/>'],
+ 11:["Energy",'<path d="M13 2.500 5 13.500h6l-.5 8 8.500-11.500h-6Z"/>'],
+ 15:["Strong",'<path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6ZM8.500 12l2.500 2.500 4.500-4.800"/>'],
+ 31:["One month",'<path d="M19.500 15.500A8.500 8.500 0 1 1 9.500 3.500a7 7 0 0 0 10 12ZM17 3.500l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1Z"/>'],
+ 41:["Habit",'<path d="M12 3c2.800 0 4.800 2.100 4.800 4.600 1.900.5 3.200 2 3.200 3.900 0 2.200-1.900 4-4.200 4H8.200c-2.300 0-4.200-1.800-4.200-4 0-1.900 1.300-3.400 3.200-3.900C7.200 5.100 9.200 3 12 3ZM12 10v11M12 13.500l2.500-2.500M8.500 21h7"/>'],
+ 50:["On track",'<path d="M5.500 21.500V3.500M5.500 5c4.500-3 8 2.500 13 0v9c-5 2.500-8.500-3-13 0"/>'],
+ 60:["Steady",'<path d="M2.500 19.500 9 7.500l4.200 7 2.600-3.800 5.700 8.800ZM6.800 11.600 9 13.200l2.100-2.100"/>'],
+ 91:["Rare",'<path d="M7 4h10l4.500 5.500L12 20.500 2.500 9.500ZM2.500 9.500h19M9.500 4 8 9.500l4 11 4-11L14.500 4"/>'],
+ 100:["Champion",'<path d="M8.500 10.200 5.500 3h4.200L12 8M15.500 10.200 18.500 3h-4.200L12 8"/><circle cx="12" cy="15" r="6"/><circle cx="12" cy="15" r="1.800"/>'],
+ 111:["Victory",'<path d="M7 3.500h10V9a5 5 0 0 1-10 0ZM7 5.500H3.800V7A3.800 3.800 0 0 0 7.600 10.800M17 5.500h3.200V7a3.800 3.800 0 0 1-3.800 3.800M12 14v3.500M8 20.500h8M9.500 20.500l.5-3h4l.5 3"/>']};
 var ALERT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 var LOCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 function tileD(w){var h=w/2,a=(w*.42).toFixed(1),b=(w*.12).toFixed(1),n=function(v){return+v.toFixed(1)};
@@ -842,7 +1601,7 @@ function drawPath(){$("ptip").textContent=PTIP;var tn=dayNo(today),last=0,k,STEP
   else s="lock";
   if(s==="lock")txt="";var ico=s==="ok"?"M6 12.5l4 4L18 8":s==="part"?"M12 5.5v8M12 18.5h.01":"";
   var ms=MSJ.indexOf(j)>-1,w=s==="cur"?34:30,cap=s==="cur"?"TODAY":"";
-  h+='<g class="nd '+s+(ms?" ms":"")+'" data-j="'+j+'" data-s="'+s+'" data-k="'+dk+'" transform="translate('+xs(j)+' '+ys(j)+')"><g class="pop" style="animation-delay:'+(an?Math.min(j,45)*14:0)+'ms"><g class="zm"><circle r="24" fill="transparent"/>'+(ms?'<path class="mr1" d="'+tileD(w+9)+'" transform="translate(0 1.5)"/>':'')+(s==="cur"?'<path class="halo" d="'+tileD(w+8)+'"/>':'')+nodeArt(w)+(s==="lock"?'<g class="lk"><path class="ar" d="M-3.6-1V-2.6a3.6 3.6 0 017.2 0V-1"/><path class="bd" d="M-3-1.5H5.4Q7-1.5 7 .1V3Q7 7 3 7H-5.4Q-7 7-7 5.4V2.5Q-7-1.5-3-1.5Z"/><circle cx="0" cy="2.7" r="1.5"/></g>':(ico?'<g class="ic" transform="scale('+(s==="part"?.85:.62)+') translate(-12 -12)"><path d="'+ico+'"/></g>':'<text y="0">'+txt+'</text>'))+''+(ms&&j<=S+(tdone?1:0)?'<path class="spk" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform="translate('+(w/2+1)+' '+(-w/2-1)+')"/>':'')+'</g>'+(cap?'<text class="cap" y="'+(w/2+15)+'">'+cap+'</text>':'')+'</g></g>'}
+  h+='<g class="nd '+s+(ms?" ms":"")+'" data-j="'+j+'" data-s="'+s+'" data-k="'+dk+'" transform="translate('+xs(j)+' '+ys(j)+')"><g class="pop" style="animation-delay:'+(an?Math.min(j,45)*14:0)+'ms"><g class="zm"><circle r="24" fill="transparent"/>'+(ms?'<path class="mr1" d="'+tileD(w+9)+'" transform="translate(0 1.5)"/>':'')+(s==="cur"?'<path class="halo" d="'+tileD(w+8)+'"/>':'')+nodeArt(w)+(ms?'<circle class="mc" r="'+(w*.36).toFixed(1)+'"/><g class="mi" style="--ic:'+MSC[j]+'" transform="scale('+(w/27).toFixed(2)+') translate(-12 -12)">'+MSI[j][1]+'</g>':s==="lock"?'<g class="lk"><path class="ar" d="M-3.6-1V-2.6a3.6 3.6 0 017.2 0V-1"/><path class="bd" d="M-3-1.5H5.4Q7-1.5 7 .1V3Q7 7 3 7H-5.4Q-7 7-7 5.4V2.5Q-7-1.5-3-1.5Z"/><circle cx="0" cy="2.7" r="1.5"/></g>':(ico?'<g class="ic" transform="scale('+(s==="part"?.85:.62)+') translate(-12 -12)"><path d="'+ico+'"/></g>':'<text y="0">'+txt+'</text>'))+''+(ms&&j<=S+(tdone?1:0)?'<path class="spk" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform="translate('+(w/2+1)+' '+(-w/2-1)+')"/>':'')+'</g>'+(cap?'<text class="cap" y="'+(w/2+15)+'">'+cap+'</text>':'')+'</g></g>'}
  h+='</svg>';
  var p=$("path"),sl=p.scrollLeft;p.innerHTML=h;
  if(an){drawPath.d=1;p.scrollLeft=Math.max(0,xs(S+1)-p.clientWidth/2)}else p.scrollLeft=sl}
@@ -913,7 +1672,7 @@ function showTour(i){var st=TOUR[i],last=i===TOUR.length-1;
  $("tourc").innerHTML='<div class="tic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+st.i+'</svg></div><h3>'+st.t+'</h3><div class="tb">'+st.b+'</div><div class="tdots">'+TOUR.map(function(_,j){return'<i class="'+(j===i?"on":"")+'"></i>'}).join("")+'</div><button class="go" id="tn" style="margin-top:12px">'+(last?"Start":"Next")+'</button>'+(last?'<div class="tft" style="margin-top:8px"></div>':'<button class="tsk tft" id="ts">Skip</button>');
  $("tour").hidden=false;$("tn").onclick=function(){last?endTour():showTour(i+1)};if(!last)$("ts").onclick=endTour}
 function endTour(){$("tour").hidden=true;}
-function tab(t){document.querySelectorAll("[data-p]").forEach(function(e){e.hidden=e.dataset.p!==t});document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0})}
+function tab(t){if(t==="learn")try{learnInit()}catch(e){}document.querySelectorAll("[data-p]").forEach(function(e){e.hidden=e.dataset.p!==t});document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0})}
 var URGE_DEFAULT=15,URGE_MAX=180;
 function urgeMinutes(v){v=Math.round(+v);return v>=1?Math.min(URGE_MAX,v):URGE_DEFAULT}
 function mmss(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
@@ -931,8 +1690,8 @@ function openUrge(){var st=["Leave the place. Go near people.","Make wudu with c
  $("uin").onchange=function(){setMinutes(this.value)};
  $("uin").oninput=function(){if(+this.value>=1){mins=urgeMinutes(this.value);show(mins*60,1)}};
  $("us").onclick=function(){if(running){idle();return}setMinutes($("uin").value);
-  var total=mins*60,end=Date.now()+total*1000;running=true;$("uwv").classList.add("run");$("uin").disabled=$("udn").disabled=$("uup").disabled=true;this.textContent="Stop";$("um").textContent="Ride the wave.";
-  var tick=function(){var left=Math.max(0,end-Date.now()),t=Math.ceil(left/1000);show(t,left/(total*1000));if(!t){idle("Alhamdulillah. You won.");$("ut").textContent="Done";$("uwt").style.height="0%";if(navigator.vibrate){try{navigator.vibrate([200,100,200])}catch(e){}}}};
+  var total=mins*60,end=Date.now()+total*1000;running=true;wake();$("uwv").classList.add("run");$("uin").disabled=$("udn").disabled=$("uup").disabled=true;this.textContent="Stop";$("um").textContent="Ride the wave.";
+  var tick=function(){var left=Math.max(0,end-Date.now()),t=Math.ceil(left/1000);show(t,left/(total*1000));if(!t){idle("Alhamdulillah. You won.");$("ut").textContent="Done";$("uwt").style.height="0%";mood("urge")}};
   tick();urgeT=setInterval(tick,250)};
  idle()}
 function openDr(){$("dr").classList.add("open");$("dov").classList.add("show");drawList()}
@@ -943,7 +1702,7 @@ $("path").onclick=function(e){var n=e.target.closest(".nd");if(!n)return;var j=+
  var was=n.classList.contains("sel");[].forEach.call($("path").querySelectorAll(".nd.sel"),function(x){x.classList.remove("sel")});if(was){$("ptip").textContent=PTIP;return}n.classList.add("sel");
  if(st==="lock")t="Step "+j+" \u00b7 locked until you get there";
  else{var ds2=toDate(k).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});t=st==="cur"?"Step "+j+" \u00b7 today, in progress":"Step "+j+" \u00b7 "+ds2+" \u00b7 "+(st==="ok"?"Done":"Incomplete")}
- if(MSJ.indexOf(j)>-1)t+=" \u00b7 milestone";$("ptip").textContent=t};$("sos").onclick=openUrge;$("dmo").onclick=exitDemo;$("drx").onclick=closeDr;$("dov").onclick=closeDr;
+ if(MSI[j])t+=" \u00b7 milestone: "+MSI[j][0];$("ptip").textContent=t};$("sos").onclick=openUrge;$("dmo").onclick=exitDemo;$("drx").onclick=closeDr;$("dov").onclick=closeDr;
 function drawList(){var h="";miss().forEach(function(m){h+='<div class="ci" data-id="'+m.id+'"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>'+esc(m.t)+'</b><span class="tg '+m.m+'" style="margin:0">'+(m.m==="r"?"Mandatory":"+Bonus")+'</span></div><p>'+esc(m.d)+'</p><div class="ac"><button class="sec" data-e="'+m.id+'">Edit</button><button class="sec" style="color:var(--red)" data-x="'+m.id+'">Delete</button></div></div>'});
  $("chl").innerHTML=h||'<p class="tiny">No tasks yet.</p>'}
 $("chl").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.e)editM(b.dataset.e);if(b.dataset.x)delM(b.dataset.x)};
@@ -1354,9 +2113,11 @@ clock();setInterval(clock,1000);
     $("xms").innerHTML = MSJ.map(function (m) {
       var done = h.best >= m;
       if (done) got++;
-      return '<li class="' + (done ? "got" : "") + '"><b>' + m + "</b><small>" + (done ? dateText(h.reached[m]) : "days") + "</small></li>";
+      var name = MSI[m][0], label = name + ": " + m + "-day streak, " + (done ? "achieved" : "not achieved yet");
+      return '<li class="' + (done ? "got" : "") + '" style="--ic:' + MSC[m] + '" title="' + label + '"><svg viewBox="0 0 24 24" role="img" aria-label="' + label + '">' + MSI[m][1] + "</svg><small>" + (done ? dateText(h.reached[m]) : name) + "</small></li>";
     }).join("");
     $("xmsn").textContent = got + " of " + MSJ.length + " done";
+    learnInit(); renderDeck(); $("xcn").textContent = bn(doneDays()) + " / " + bn(T);
   }
 
   /* ---------- 6. journey report (one dark page, save as PDF) ---------- */
