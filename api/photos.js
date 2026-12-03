@@ -44,8 +44,8 @@ module.exports = async (req, res) => {
     const j = await r.json();
     const photos = (j.hits || []).map((p) => ({
       id: p.id,
-      // webformatURL is 640 px wide; "_960" is the same photo in a sharper size for phone screens
-      src: p.webformatURL ? p.webformatURL.replace("_640", "_960") : p.largeImageURL,
+      // webformatURL (640 px wide) is the link Pixabay promises to work, so it is used as it is
+      src: p.webformatURL || p.largeImageURL,
       w: p.imageWidth,
       h: p.imageHeight,
       c: PLACEHOLDER,
