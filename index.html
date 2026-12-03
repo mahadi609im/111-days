@@ -821,13 +821,7 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 .lct span{max-width:none;opacity:1;margin-left:0}
 .lct.on{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
 .lct.on span{max-width:none;margin-left:0}
-/* topic photo posts */
-.lpim{margin:12px 0 8px;border-radius:14px 4px 14px 4px;overflow:hidden;border:1px solid var(--line);background:var(--tile);cursor:zoom-in}
-.lpim img{display:block;width:100%;height:100%;object-fit:cover}
-.lpie{padding:28px 12px;text-align:center;font-size:13px;color:var(--mute);cursor:default}
-.lbx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(3,6,10,.94);animation:pin .25s ease-out both}
-.lbx img{max-width:100%;max-height:86vh;border-radius:14px 4px 14px 4px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.lbc{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:40px;height:40px;font-size:26px;line-height:1;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px 4px 12px 4px;cursor:pointer}
+.lpav.lpl{background:none;overflow:hidden;padding:0}.lpav.lpl svg{width:100%;height:100%;display:block}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1367,7 +1361,7 @@ var LPOOL=CARDS.concat(LX);
    - Hadith: fawazahmed0/hadith-api on jsDelivr, Bengali editions of Sahih al-Bukhari and Sahih Muslim.
    If the network fails, learnFetch falls back to the LEARN posts below so the feed never goes empty.
    A post object: id (unique), t ("ayah" | "hadith" | "word" | "article"), src, ref, url, ar (Arabic), tr, title, text (short) or body (array of paragraphs), note. */
-var LKIND={ayah:["আয়াত","#34d399"],hadith:["হাদিস","#fbbf24"],word:["শব্দ","#a78bfa"],article:["লেখা","#60a5fa"],islam:["ইসলাম","#2dd4bf"],career:["ক্যারিয়ার","#60a5fa"],health:["স্বাস্থ্য","#f472b6"],life:["জীবন","#fb923c"],img:["ছবি","#22d3ee"]};
+var LKIND={ayah:["আয়াত","#34d399"],hadith:["হাদিস","#fbbf24"],word:["শব্দ","#a78bfa"],article:["লেখা","#60a5fa"],islam:["ইসলাম","#2dd4bf"],career:["ক্যারিয়ার","#60a5fa"],health:["স্বাস্থ্য","#f472b6"],life:["জীবন","#fb923c"]};
 var SURA=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহীম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হাজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদা","আল-আহযাব","সাবা","ফাতির","ইয়াসীন","আস-সাফফাত","সোয়াদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়া","আল-আহকাফ","মুহাম্মাদ","আল-ফাতহ","আল-হুজুরাত","ক্বাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-ক্বামার","আর-রাহমান","আল-ওয়াকিআ","আল-হাদীদ","আল-মুজাদালা","আল-হাশর","আল-মুমতাহিনা","আস-সাফ","আল-জুমুআ","আল-মুনাফিকূন","আত-তাগাবুন","আত-তালাক","আত-তাহরীম","আল-মুলক","আল-ক্বালাম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-ক্বিয়ামাহ","আদ-দাহর","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকবীর","আল-ইনফিতার","আল-মুতাফফিফীন","আল-ইনশিক্বাক্ব","আল-বুরূজ","আত-তারিক্ব","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তীন","আল-আলাক্ব","আল-ক্বদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-ক্বারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফীল","কুরাইশ","আল-মাঊন","আল-কাওসার","আল-কাফিরূন","আন-নাসর","আল-লাহাব","আল-ইখলাস","আল-ফালাক্ব","আন-নাস"];
 /* fallback posts, used only when the live sources can not be reached */
 var LEARN=[
@@ -1493,8 +1487,8 @@ function lReset(){LSEEN={};LD={}}
 function lCur(cat){var k=cat||"*";if(!LD[k]){LD[k]=CURATED.filter(function(p){return(!cat||p.cat===cat)&&!LSEEN[p.id]});for(var i=LD[k].length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=LD[k][i];LD[k][i]=LD[k][j];LD[k][j]=t}}
  while(LD[k].length){var pick=LD[k].pop();if(LSEEN[pick.id])continue;LSEEN[pick.id]=1;return pick}return null}
 function learnFetch(offset,kind,count){var jobs=[],kinds=[],i,r;
- for(i=0;i<count;i++){var k=kind;if(kind==="all"){r=Math.random();k=r<.25?"ayah":r<.45?"hadith":r<.62?"photo":"cur"}else if(kind==="img")k="photo";else if(PHTOP[kind]&&Math.random()<.25)k="photo:"+kind;
-  kinds.push(k);jobs.push(k==="photo"||k.indexOf("photo:")===0?lPhoto(k.split(":")[1]).catch(function(){return null}):k==="ayah"?lAyah().catch(function(){return null}):k==="hadith"?lHadith().catch(function(){return null}):Promise.resolve(lCur(k==="cur"?null:k)))}
+ for(i=0;i<count;i++){var k=kind;if(kind==="all"){r=Math.random();k=r<.3?"ayah":r<.55?"hadith":"cur"}
+  kinds.push(k);jobs.push(k==="ayah"?lAyah().catch(function(){return null}):k==="hadith"?lHadith().catch(function(){return null}):Promise.resolve(lCur(k==="cur"?null:k)))}
  return Promise.all(jobs).then(function(res){var out=[];out.fb=false;
   out.none=0;
   res.forEach(function(p,j){if(p){out.push(p);return}var kk=kinds[j],pool=[];
@@ -1509,6 +1503,7 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
  try{saved=JSON.parse(localStorage.getItem(sk)||"[]")||[]}catch(e){saved=[]}
  var persist=function(){try{localStorage.setItem(lk,JSON.stringify(liked));localStorage.setItem(sk,JSON.stringify(saved))}catch(e){}};
  var isSaved=function(id){return saved.some(function(x){return x.id===id})};
+ var LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f131a"/><path d="M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z" style="fill:var(--em)"/><path d="M17 47 35 29" fill="none" stroke="#0f131a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  var IC={
   heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.1 1.8-2 3.5-3.1 5.5-3.1 3.7 0 5.6 3.8 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg>',
   mark:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
@@ -1525,12 +1520,10 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
   career:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v11H3zM8 8V5h8v3M3 13h18"/></svg>',
   health:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.1 1.8-2 3.5-3.1 5.5-3.1 3.7 0 5.6 3.8 4.1 7.3C19.5 16.4 12 21 12 21zM12 9v5M9.5 11.5h5"/></svg>',
   life:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
- img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 16l4.500-4.500 4 4 2.500-2.500L20 17M9 9.500h.01"/></svg>',
-  dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19h14"/></svg>',
-  article:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg>'};
+ article:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg>'};
  var count=function(p){var n=(p.likes||0)+(liked[p.id]?1:0);return n>0?bn(n):""};
  var card=function(p){var kk=p.cat||p.t,k=LKIND[kk]||LKIND.article,long=p.body&&p.body.join("").length>230,on=!!liked[p.id],sv=isSaved(p.id),h="";PM[p.id]=p;
-  h+='<article class="lpst bnf" style="--c:'+k[1]+'" data-pid="'+esc(p.id)+'"><div class="lph"><span class="lpav">'+(IC[kk]||IC.article)+'</span><div class="lpnm"><b>'+esc(p.src)+IC.ok+'</b><small>'+esc(p.ref)+'</small></div><span class="lptg">'+k[0]+'</span></div><div class="lpbd">'+(p.img?imgBlock(p):"");
+  h+='<article class="lpst bnf" style="--c:'+k[1]+'" data-pid="'+esc(p.id)+'"><div class="lph"><span class="lpav lpl">'+LOGO+'</span><div class="lpnm"><b>Anonymous'+IC.ok+'</b><small>'+esc(p.ref)+'</small></div><span class="lptg">'+k[0]+'</span></div><div class="lpbd">';
   if(p.ar&&p.t!=="ayah")h+='<p class="lpa'+(p.t==="word"?" big":"")+'" lang="ar" dir="rtl">'+esc(p.ar)+'</p>';
   if(p.tr)h+='<p class="lptr">'+esc(p.tr)+'</p>';
   if(p.title)h+='<h3 class="lpt">'+esc(p.title)+'</h3>';
@@ -1543,14 +1536,14 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
    h+='</div></div>'}
   if(p.refs&&p.refs.length)h+='<p class="lpr">উৎস: '+p.refs.map(function(x){return'<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>'}).join(" · ")+'</p>';
   if(p.note)h+='<p class="lpn">'+esc(p.note)+'</p>';
-  h+='</div><div class="lpf"><button type="button" class="lpb lpk'+(on?" on":"")+'" data-lk aria-pressed="'+on+'" aria-label="লাইক">'+IC.heart+'<span>'+count(p)+'</span></button><button type="button" class="lpb lpv'+(sv?" on":"")+'" data-sv aria-pressed="'+sv+'" aria-label="সেভ করো">'+IC.mark+'</button><button type="button" class="lpb" data-sh aria-label="শেয়ার">'+IC.share+'</button>'+(p.img?'<button type="button" class="lpb" data-dl aria-label="ছবি সেভ করো">'+IC.dl+'</button>':"")+(p.url?'<a class="lpb src" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">উৎস'+IC.link+'</a>':"")+'</div></article>';
+  h+='</div><div class="lpf"><button type="button" class="lpb lpk'+(on?" on":"")+'" data-lk aria-pressed="'+on+'" aria-label="লাইক">'+IC.heart+'<span>'+count(p)+'</span></button><button type="button" class="lpb lpv'+(sv?" on":"")+'" data-sv aria-pressed="'+sv+'" aria-label="সেভ করো">'+IC.mark+'</button><button type="button" class="lpb" data-sh aria-label="শেয়ার">'+IC.share+'</button><a class="lpb src" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener noreferrer">উৎস'+IC.link+'</a></div></article>';
   return h};
- var hydrate=function(){imgHydrate(fd);[].forEach.call(fd.querySelectorAll("[data-q]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
+ var hydrate=function(){[].forEach.call(fd.querySelectorAll("[data-q]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
   var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(el.dataset.q);if(!m){el.remove();return}var ch=+m[1],a=+m[2],b=+(m[3]||m[2]);
   lChapter(ch).then(function(c){var vs=(c.verses||[]).filter(function(v){return v.id>=a&&v.id<=b});if(!vs.length)throw 0;
    el.innerHTML='<small>কুরআন · সূরা '+esc(SURA[ch-1])+' '+bn(ch)+':'+bn(a)+(b>a?"-"+bn(b):"")+'</small><p>'+esc(vs.map(function(v){return(b>a?bn(v.id)+"। ":"")+v.translation}).join(" "))+'</p>'}).catch(function(){el.remove()})})};
- var chipsHTML=function(){var col={all:"var(--em)",ayah:LKIND.ayah[1],hadith:LKIND.hadith[1],islam:LKIND.islam[1],career:LKIND.career[1],health:LKIND.health[1],life:LKIND.life[1],img:LKIND.img[1],sv:"#a78bfa"};
-  return[["all","সব"],["ayah","আয়াত"],["hadith","হাদিস"],["islam","ইসলাম"],["career","ক্যারিয়ার"],["health","স্বাস্থ্য"],["life","জীবন"],["img","ছবি"]].map(function(f){var on=f[0]==="sv"?view==="saved":(view==="feed"&&F===f[0]);
+ var chipsHTML=function(){var col={all:"var(--em)",ayah:LKIND.ayah[1],hadith:LKIND.hadith[1],islam:LKIND.islam[1],career:LKIND.career[1],health:LKIND.health[1],life:LKIND.life[1],sv:"#a78bfa"};
+  return[["all","সব"],["ayah","আয়াত"],["hadith","হাদিস"],["islam","ইসলাম"],["career","ক্যারিয়ার"],["health","স্বাস্থ্য"],["life","জীবন"]].map(function(f){var on=f[0]==="sv"?view==="saved":(view==="feed"&&F===f[0]);
    return'<button type="button" data-f="'+f[0]+'" class="lct'+(on?" on":"")+'" style="--c:'+col[f[0]]+'" aria-pressed="'+on+'" aria-label="'+f[1]+'"><i>'+IC[f[0]==="sv"?"sv":f[0]]+'</i><span>'+f[1]+'</span>'+(f[0]==="sv"?'<b'+(saved.length?'':' hidden')+'>'+bn(saved.length)+'</b>':"")+'</button>'}).join("")};
  root.innerHTML='<div class="lh"><b class="bnf">জ্ঞানের আলো</b><button type="button" class="lsvb" id="lsvb" aria-label="সেভ করা পোস্ট" aria-pressed="false">'+IC.sv+'<em class="bnf" hidden></em></button></div><div class="lch bnf" id="lfl"></div><div id="lfd"></div><div id="lsn"></div>';
  var fd=$("lfd"),sn=$("lsn"),skel1='<div class="lpsk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>',skelN=function(n){var h="";while(n--)h+=skel1;return h};
@@ -1592,7 +1585,7 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
    if(view==="saved")showSaved();else chips();return}
   var xb=e.target.closest("[data-x]");if(xb){var bxx=xb.nextElementSibling,op=bxx.hidden;bxx.hidden=!op;xb.setAttribute("aria-expanded",op);xb.classList.toggle("on",op);if(op)hydrate();return}
   if(e.target.closest("[data-more]")){var bd=c.querySelector("[data-bd]"),m=c.querySelector("[data-more]"),open=bd.classList.toggle("lpcl");m.textContent=open?"আরও পড়ুন":"কম দেখাও";return}
-  if(e.target.closest("[data-zoom]")){imgZoom(p);return}if(e.target.closest("[data-dl]")){imgSave(p);return}if(e.target.closest("[data-sh]")){if(p.img){imgShare(p);return}var txt=(p.title?p.title+"\n":"")+(p.text||(p.body||[]).join("\n"))+"\n"+p.src+", "+p.ref+(p.url?"\n"+p.url:"");
+  if(e.target.closest("[data-sh]")){var txt=(p.title?p.title+"\n":"")+(p.text||(p.body||[]).join("\n"))+"\n"+p.src+", "+p.ref+(p.url?"\n"+p.url:"");
    if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){buzz(8)}).catch(function(){})}};
  if("IntersectionObserver"in window)new IntersectionObserver(function(en){if(en[0].isIntersecting)more()},{rootMargin:"600px 0px"}).observe(sn);
  window.addEventListener("scroll",check,{passive:true});
@@ -2248,37 +2241,4 @@ clock();setInterval(clock,1000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) checkReminders(); });
   drawExtras(); checkReminders();
 })();
-</script><script>
-/* topic photo posts for the Learn feed (photos come from /api/photos, which uses Pixabay) */
-var PHT=["islam","career","health","life","ayah","hadith"],PHTOP={islam:1,career:1,health:1,life:1},LPH={};
-var PHCAP={
- islam:["আজ অন্তত পাঁচ মিনিট চুপচাপ আল্লাহর কথা ভাবো।","ছোট ছোট নিয়মিত আমলই মনকে শান্ত রাখে।","একটা ভালো কাজ দিয়ে আজকের দিন শুরু করো।","থেমে যাও, শ্বাস নাও, আর আলহামদুলিল্লাহ বলো।"],
- career:["আজকের একটা কাজ শেষ করাই আগামীকালের ভিত্তি।","ধীরে হলেও প্রতিদিন একটু একটু শেখো।","মনোযোগ ভাগ করো না, একটা কাজ ভালোভাবে শেষ করো।","পরিকল্পনা লিখে ফেললে কাজ অর্ধেক সহজ হয়ে যায়।"],
- health:["আজ একটু বেশি পানি পান করো।","শরীরের যত্ন নেওয়াও একটা দায়িত্ব।","হাঁটো, শ্বাস নাও, মনটা হালকা করো।","ঘুম আর খাবার ঠিক থাকলে অর্ধেক সমস্যা মিটে যায়।"],
- life:["প্রতিটি সকাল নতুন করে শুরু করার সুযোগ।","বড় বদল আসে ছোট ছোট দিনের ধারাবাহিকতা থেকে।","আজকের দিনটা তোমার, ভালোভাবে কাটাও।","থেমে গেলে ক্ষতি নেই, থেমে না থাকলেই হলো।"],
- ayah:["আজ কুরআনের একটা আয়াত অর্থসহ পড়ো।","আয়াতের অর্থ নিয়ে ভাবলে মন স্থির হয়।","দিনে অল্প হলেও কুরআনের সাথে সম্পর্ক ধরে রাখো।"],
- hadith:["রাসূলুল্লাহ (সা.)-এর একটা সুন্নাহ আজ মেনে চলার চেষ্টা করো।","নিয়মিত ছোট আমলই আল্লাহর কাছে প্রিয়।","আজ কোনো একটা হাদিসের অর্থ জেনে নাও।"]};
-function lPhoto(topic){
- if(PHT.indexOf(topic)<0)topic=PHT[Math.floor(Math.random()*PHT.length)];
- /* the caption is chosen first; the photo is searched for that same caption (same position in the server's list) */
- var cp=PHCAP[topic],ci=Math.floor(Math.random()*cp.length),st=LPH[topic+ci]||(LPH[topic+ci]={list:null,n:ci});
- /* the photo request keeps running in the background; a post waits for it only 3.5 seconds, so a slow answer never slows the whole feed */
- var get=st.list&&st.list.length?Promise.resolve(st.list):st.p||(st.p=lGet("/api/photos?topic="+topic+"&n="+st.n).then(function(j){var l=(j&&j.photos||[]).slice(),i,k,t;
-  for(i=l.length-1;i>0;i--){k=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[k];l[k]=t}st.list=l;st.n+=cp.length;st.p=null;return l},function(e){st.p=null;throw e}));
- var wait=new Promise(function(done,fail){setTimeout(function(){fail(0)},3500)});
- return Promise.race([get,wait]).then(function(l){var ph=null;while(l.length){ph=l.pop();if(!LSEEN["ph"+ph.id])break;ph=null}
-  if(!ph)throw 0;LSEEN["ph"+ph.id]=1;
-  return{id:"ph"+ph.id,cat:topic,src:"ছবি",ref:"ফটো: "+ph.photographer,url:ph.url,text:cp[ci],
-   refs:[[ph.photographer+" · Pixabay",ph.url]],img:{u:ph.src,w:ph.w,h:ph.h,c:ph.c,alt:ph.alt}}})}
-function imgSrc(p){return p.img.u||""}
-function imgBlock(p){var w=p.img.w||1200,h=p.img.h||800;return'<figure class="lpim" data-zoom style="aspect-ratio:'+w+'/'+h+(p.img.c?';background:'+esc(p.img.c):'')+'"><img src="'+esc(imgSrc(p))+'" alt="'+esc(p.img.alt||"")+'" loading="lazy" decoding="async"></figure>'}
-function imgBlob(p){return fetch(imgSrc(p)).then(function(r){if(!r.ok)throw 0;return r.blob()})}
-function imgSave(p){imgBlob(p).then(function(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="111days-"+p.id+".jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);buzz(8)}).catch(function(){window.open(imgSrc(p),"_blank","noopener")})}
-function imgShare(p){imgBlob(p).then(function(b){var f=new File([b],"111days-"+p.id+".jpg",{type:b.type||"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else imgSave(p)}).catch(function(){var t=(p.text||"")+"\n"+(p.url||imgSrc(p));if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){})})}
-function imgZoom(p){var o=document.createElement("div"),kd;
- o.className="lbx";o.setAttribute("role","dialog");o.setAttribute("aria-label","ছবি");o.innerHTML='<button type="button" class="lbc" aria-label="বন্ধ করো">\u00D7</button><img alt="">';
- var im=o.querySelector("img");im.src=imgSrc(p);im.alt=p.img.alt||"";
- var cl=function(){o.remove();document.removeEventListener("keydown",kd)};kd=function(e){if(e.key==="Escape")cl()};o.onclick=cl;document.addEventListener("keydown",kd);document.body.appendChild(o)}
-function imgHydrate(root){root=root||document;
- [].forEach.call(root.querySelectorAll("figure.lpim img"),function(im){if(im.dataset.eh)return;im.dataset.eh="1";im.onerror=function(){var f=im.closest("figure");if(f){f.className="lpim lpie bnf";f.removeAttribute("data-zoom");f.removeAttribute("style");f.textContent="ছবি লোড হয়নি।"}}})}
 </script></body></html>
