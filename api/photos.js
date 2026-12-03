@@ -4,7 +4,7 @@
 //
 // Pixabay rules this file follows:
 // - Requests are cached (s-maxage) so the API limit of 100 requests per minute is never a problem.
-// - Image links are valid for 24 hours, so the cache is kept just under 24 hours and never served stale.
+// - Image links are valid for 24 hours, so a saved answer is never served for longer than 22 hours.
 // - The Learn page shows "Pixabay" and the photographer's name next to every photo.
 const TOPICS = {
   islam:  ["mosque architecture", "islamic geometric pattern", "quran book", "crescent moon night", "prayer beads"],
@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
     orientation: "horizontal",
     safesearch: "true",
     order: "popular",
-    per_page: "30"
+    per_page: "24"
   });
 
   const timer = new AbortController();
@@ -49,12 +49,13 @@ module.exports = async (req, res) => {
       w: p.imageWidth,
       h: p.imageHeight,
       c: PLACEHOLDER,
-      alt: p.tags || q,
+      alt: (p.tags || q).split(",").slice(0, 4).join(",").trim(),
       photographer: p.user,
       url: p.pageURL
     })).filter((p) => p.src && p.w && p.h);
-    // links last 24 hours, so keep the answer for 20 hours and do not reuse it after that
-    res.setHeader("Cache-Control", "public, s-maxage=72000, max-age=3600");
+    // links last 24 hours: serve the saved answer for 18 hours, then for up to 4 more hours while a fresh one
+    // is fetched quietly in the background (so visitors do not wait for Pixabay). 18 + 4 = 22 hours, under 24.
+    res.setHeader("Cache-Control", "public, s-maxage=64800, stale-while-revalidate=14400");
     return res.status(200).json({ photos });
   } catch (e) {
     return res.status(502).json({ error: "fetch_failed" });
