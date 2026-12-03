@@ -693,7 +693,8 @@ html.xprint,html.xprint body,#xrp,#xrp *{-webkit-print-color-adjust:exact;print-
 .lph{display:flex;align-items:center;gap:10px}
 .lpav{flex:none;width:38px;height:38px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:14px 4px 14px 4px}
 .lpav svg{width:20px;height:20px}
-.lpnm{flex:1;min-width:0;line-height:1.35}.lpnm b{display:flex;align-items:center;gap:5px;font-size:14px}.lpnm b svg{flex:none;width:14px;height:14px;color:var(--em)}.lpnm small{display:block;font-size:11.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lpnm{flex:none;line-height:1.35}.lpnm b{display:flex;align-items:center;gap:5px;font-size:14px}.lpnm b svg{flex:none;width:14px;height:14px;color:var(--em)}.lpnm small{display:block;font-size:11.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lprt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}.lprt small{max-width:104px;font-size:11.5px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.lprt small.open{max-width:150px;white-space:normal;overflow:visible;text-align:right}
 .lptg{flex:none;padding:2px 10px;font-size:11.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:8px 3px 8px 3px}
 .lpbd{margin-top:12px}
 .lpt{margin:0 0 8px;font-size:17px;line-height:1.55;font-weight:700}
@@ -783,6 +784,12 @@ main:has(section[data-p="learn"]:not([hidden])) > p.tiny{display:none}
 /* loading placeholders fill the page */
 .lpsk{position:relative;margin:0 0 14px;padding:18px 16px}
 .lpsk i{height:12px;margin:14px 0 0}.lpsk i:nth-child(1){width:46%;height:16px;margin:0}.lpsk i:nth-child(3){width:90%}.lpsk i:nth-child(4){width:78%}.lpsk i:nth-child(5){width:56%}
+/* navbar: icons only, small raised leaf-shaped centre button, dark by default, theme colour when active */
+.bn button{min-height:46px;position:relative;padding:8px 0;align-content:center}
+.bn button[data-t="learn"]{overflow:visible}
+.bn button[data-t="learn"] .bi{width:44px;height:44px;margin-top:-22px;border-radius:16px 5px 16px 5px;color:var(--mute);background:var(--tile);border:0;box-shadow:0 0 0 5px var(--bg);transform:none;filter:none}
+.bn button[data-t="learn"] .bi svg{width:21px;height:21px}
+.bn button[data-t="learn"].on .bi,.bn button[data-t="learn"]:active .bi{color:var(--em);background:color-mix(in srgb,var(--em) 20%,var(--tile));transform:none;filter:none}
 /* pull-to-refresh spinner */
 #lptr{position:fixed;left:50%;top:92px;z-index:30;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translate(-50%,-46px);transition:transform .25s,opacity .2s}
 #lptr svg{width:26px;height:26px;fill:none;stroke:var(--em);stroke-width:3.5;stroke-linecap:round}
@@ -795,11 +802,7 @@ html:has(section[data-p="learn"]:not([hidden])){overscroll-behavior-y:contain}
 button,[role="button"],[tabindex],summary,.dkp,.lcd,.tcd,.fc{-webkit-tap-highlight-color:transparent}
 button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-visible,[tabindex]:focus,[tabindex]:focus-visible,summary:focus,summary:focus-visible,.fc:focus,.fc:focus-visible{outline:none!important}
 /* nav: Learn sits above the bar in a notch, the border curves round it */
-.bn button[data-t="learn"]{position:relative;overflow:visible}
-.bn button[data-t="learn"] .bi{width:52px;height:52px;margin-top:-28px;border-radius:20px 6px 20px 6px;color:var(--mute);background:var(--card);border:0;box-shadow:0 0 0 6px var(--bg),0 8px 18px rgba(0,0,0,.35);transition:transform .2s,background .2s,color .2s,box-shadow .2s}
-.bn button[data-t="learn"] .bi svg{width:24px;height:24px}
-.bn button[data-t="learn"].on .bi{color:var(--em);background:var(--card);filter:none;transform:translateY(-2px);box-shadow:0 0 0 6px var(--bg),0 10px 22px rgba(var(--emr),.45)}
-.bn button[data-t="learn"]:active .bi{transform:scale(.94)}
+
 
 /* ayat / hadith box: toggle and opened notes live in one box */
 .lpxw{margin:2px 0 10px;border:1px solid var(--line);border-radius:14px 4px 14px 4px;background:var(--tile);overflow:hidden}
@@ -811,7 +814,10 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 /* read-more: text fades out at the bottom */
 .lpcl{max-height:160px;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 72px),transparent)}
 .lpcl::after{display:none}
-.lpmore{margin:2px 0 12px}
+.lpmore{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:2px 0 12px}
+.lpmore::before,.lpmore::after{content:"";flex:1;height:1px;background:var(--line)}
+.lpmore span{flex:none}.lpch{flex:none;width:7px;height:7px;margin:-3px 0 0 -4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.lpmore.op .lpch{transform:rotate(-135deg);margin-top:3px}
 /* categories: every name is always visible, the selected one is clearly marked */
 .lch{gap:8px;margin:12px -2px 6px;padding:2px 28px 6px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 .lct{height:40px;gap:7px;padding:0 13px 0 11px;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);box-shadow:none}
@@ -819,7 +825,7 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 .lct span{max-width:none;opacity:1;margin-left:0}
 .lct.on{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
 .lct.on span{max-width:none;margin-left:0}
-.lpav.lpl{background:none;overflow:hidden;padding:0}.lpav.lpl svg{width:100%;height:100%;display:block}
+.lph{gap:7px}.lpav.lpl{width:34px;height:34px;overflow:hidden;padding:0;background:rgba(var(--emr),.10);border:0;box-shadow:none}.lpav.lpl svg{width:62%;height:62%;display:block}
 /* tafsir and explanation inside the same collapse box */
 .lpts{padding:6px 0 4px}.lpts>p{margin:0 0 8px;font-size:14px;line-height:1.9}
 .lptf{padding:8px 0;border-top:1px dashed var(--line)}.lptf:first-child{border-top:0}
@@ -828,10 +834,19 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 .lptf a,.lpld a{color:var(--em);font-size:12.5px;font-weight:600;text-decoration:none}
 .lpld{margin:8px 0;font-size:13px;color:var(--mute)}
 .lpsm{display:block;margin-top:2px;font-size:11px;line-height:1.6;color:var(--mute)}
+/* mission path: milestone tiles are glossy purple, no ring, no star */
+.nd.ms .mr1,.nd.ms .spk{display:none}
+.nd.ms:not(.lock) .dp{fill:#581c87!important}
+.nd.ms:not(.lock) .lv{fill:url(#gPur)!important;stroke:none}
+.nd.ms:not(.lock) .sh{opacity:.55!important;stroke:#fff;stroke-opacity:.6}
+.nd.ms:not(.lock) .mi{stroke:#fff;stroke-width:2.2;fill:rgba(255,255,255,.22);filter:drop-shadow(0 1px 2px rgba(60,10,100,.55))}
+.nd.ms.lock .dp{fill:#2e1065!important;fill-opacity:.8}
+.nd.ms.lock .lv{fill:#3b1a63!important;stroke:none}
+.nd.ms.lock .mi{stroke:rgba(216,180,254,.75);fill:none;opacity:.8}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mL)"/><stop offset=".5" style="stop-color:var(--mM)"/><stop offset="1" style="stop-color:var(--mD)"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="52"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gBonus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient><linearGradient id="gSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mL)"/><stop offset=".5" style="stop-color:var(--mM)"/><stop offset="1" style="stop-color:var(--mD)"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="52"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gBonus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient><linearGradient id="gSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
 <div class="tbar"><span><span id="dl">Day</span> <b id="hd">1</b> of 111</span><span class="tm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span style="font-weight:500">Next day in</span><code id="cd">--:--:--</code></span></div>
 <main>
 <header><div style="display:flex;align-items:center"><b>111 <em>Days</em></b></div><div style="display:flex;align-items:center;gap:8px"><button class="dm on" id="dmo" hidden aria-label="Exit demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="dml">Exit demo</span></button><button type="button" class="arr" id="xrb" aria-label="Reminders" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--em)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/></svg></button><button class="arr" id="sos" aria-label="Urge help" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--or)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></button></div></header>
@@ -900,11 +915,11 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 </main>
 
 <nav class="bn" id="bn" aria-label="Main">
-<button data-t="today" class="on"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></i>Today</button>
-<button data-t="progress"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i>Progress</button>
-<button data-t="learn"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21.500h4"/><path d="M12 3a6 6 0 00-3.600 10.800c.7.600 1.100 1.300 1.100 2.200h5c0-.9.4-1.600 1.100-2.200A6 6 0 0012 3z"/></svg></i>Learn</button>
-<button data-t="journal"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l8-8"/></svg></i>Journal</button>
-<button id="tasksb"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i>Tasks</button>
+<button aria-label="Today" data-t="today" class="on"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></i></button>
+<button aria-label="Progress" data-t="progress"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i></button>
+<button aria-label="Learn" data-t="learn"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21.500h4"/><path d="M12 3a6 6 0 00-3.600 10.800c.7.600 1.100 1.300 1.100 2.200h5c0-.9.4-1.600 1.100-2.200A6 6 0 0012 3z"/></svg></i></button>
+<button aria-label="Journal" data-t="journal"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l8-8"/></svg></i></button>
+<button aria-label="Tasks" id="tasksb"><i class="bi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></i></button>
 </nav>
 <div id="tour" hidden><div class="tc" id="tourc"></div></div>
 <div class="dov" id="dov"></div>
@@ -1367,7 +1382,7 @@ var LPOOL=CARDS.concat(LX);
    - Hadith: fawazahmed0/hadith-api on jsDelivr, Bengali editions of Sahih al-Bukhari and Sahih Muslim.
    If the network fails, learnFetch falls back to the LEARN posts below so the feed never goes empty.
    A post object: id (unique), t ("ayah" | "hadith" | "word" | "article"), src, ref, url, ar (Arabic), tr, title, text (short) or body (array of paragraphs), note. */
-var LKIND={ayah:["আয়াত","#34d399"],hadith:["হাদিস","#fbbf24"],word:["শব্দ","#a78bfa"],article:["লেখা","#60a5fa"],islam:["ইসলাম","#2dd4bf"],career:["ক্যারিয়ার","#60a5fa"],health:["স্বাস্থ্য","#f472b6"],life:["জীবন","#fb923c"]};
+var LKIND={ayah:["আয়াত","#34d399"],hadith:["হাদিস","#fbbf24"],word:["শব্দ","#a78bfa"],article:["লেখা","#60a5fa"],islam:["ইসলাম","#2dd4bf"],career:["ক্যারিয়ার","#60a5fa"],health:["স্বাস্থ্য","#f472b6"],life:["জীবন","#fb923c"],book:["বই","#e879f9"]};
 var SURA=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহীম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্ব-হা","আল-আম্বিয়া","আল-হাজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদা","আল-আহযাব","সাবা","ফাতির","ইয়াসীন","আস-সাফফাত","সোয়াদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়া","আল-আহকাফ","মুহাম্মাদ","আল-ফাতহ","আল-হুজুরাত","ক্বাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-ক্বামার","আর-রাহমান","আল-ওয়াকিআ","আল-হাদীদ","আল-মুজাদালা","আল-হাশর","আল-মুমতাহিনা","আস-সাফ","আল-জুমুআ","আল-মুনাফিকূন","আত-তাগাবুন","আত-তালাক","আত-তাহরীম","আল-মুলক","আল-ক্বালাম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-ক্বিয়ামাহ","আদ-দাহর","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকবীর","আল-ইনফিতার","আল-মুতাফফিফীন","আল-ইনশিক্বাক্ব","আল-বুরূজ","আত-তারিক্ব","আল-আলা","আল-গাশিয়াহ","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তীন","আল-আলাক্ব","আল-ক্বদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-ক্বারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফীল","কুরাইশ","আল-মাঊন","আল-কাওসার","আল-কাফিরূন","আন-নাসর","আল-লাহাব","আল-ইখলাস","আল-ফালাক্ব","আন-নাস"];
 /* fallback posts, used only when the live sources can not be reached */
 var LEARN=[
@@ -1391,7 +1406,194 @@ var LEARN=[
    a hadith from Sahih al-Bukhari / Sahih Muslim / Jami at-Tirmidhi (shown as a short meaning with its number and link), or a public guideline (WHO, CDC).
    Fields: id, cat (islam | career | health | life), src, ref, url, title, body[], q[] (verse keys like "28:26" or "49:11-12"), hd[] ([label,url,meaning]), refs[] ([label,url]), note. */
 var BK="https://sunnah.com/bukhari:",MS="https://sunnah.com/muslim:",HEALTH_NOTE="সাধারণ তথ্য। নিজের শারীরিক অবস্থা অনুযায়ী ডাক্তারের পরামর্শ নিন।";
+var BQ="https://www.google.com/search?q=";
 var CURATED=[
+{id:"c-e1",cat:"book",src:"বই থেকে",ref:"ইহইয়াউ উলুমিদ্দিন · ইমাম গাজ্জালী (রহ.)",url:BQ+encodeURIComponent("ইহইয়াউ উলুমিদ্দিন ইমাম গাজ্জালী (রহ.)"),title:"রিয়া: লোকদেখানো আমলের ক্ষতি",
+ body:["ইহইয়াউ উলুমিদ্দিনে অন্তরের যে রোগগুলোকে ধ্বংসাত্মক বলা হয়েছে, রিয়া তার একটি। রিয়া মানে মানুষ দেখুক বা প্রশংসা করুক, এই উদ্দেশ্যে ইবাদত করা।","হাদিসে আছে, কিয়ামতের দিন প্রথমে যাদের বিচার হবে তাদের মধ্যে আছে একজন আলেম, একজন শহীদ ও একজন দানশীল, যারা মানুষের প্রশংসার জন্য ভালো কাজ করেছিল। শেষ পর্যন্ত তাদের জাহান্নামে নিক্ষেপ করা হবে।","বাঁচার উপায়: কিছু আমল গোপনে করো যা কেউ জানে না। নিজেকে মনে করিয়ে দাও, আল্লাহ সব দেখছেন। প্রশংসা পেলে ভেতরে ভেতরে নিয়ত আবার ঠিক করে নাও।"],
+ hd:[["সহিহ মুসলিম ১৯০৫",MS+"1905","মর্ম: যারা মানুষকে দেখানোর জন্য ইবাদত করেছিল, কিয়ামতে তাদের বিচারের কথা এসেছে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e2",cat:"book",src:"বই থেকে",ref:"ইহইয়াউ উলুমিদ্দিন · ইমাম গাজ্জালী (রহ.)",url:BQ+encodeURIComponent("ইহইয়াউ উলুমিদ্দিন ইমাম গাজ্জালী (রহ.)"),title:"অহংকার: নিজেকে বড় ভাবার রোগ",
+ body:["অহংকার অন্তরের রোগগুলোর মধ্যে সবচেয়ে ভয়ংকর। ইমাম গাজ্জালী (রহ.) অহংকারের চিকিৎসা নিয়েও আলোচনা করেছেন।","রাসুলুল্লাহ (সা.) অহংকারের সংজ্ঞা দিয়েছেন: সত্যকে প্রত্যাখ্যান করা এবং মানুষকে তুচ্ছ মনে করা।","চিকিৎসা: নিজের শুরুর কথা মনে রাখো, আল্লাহ তোমাকে যা দিয়েছেন তা তাঁরই দান। অন্যের সাথে নম্র আচরণ করো, নিজের ভুল স্বীকার করে নাও।"],
+ hd:[["সহিহ মুসলিম ৯১",MS+"91","মর্ম: যার অন্তরে অণু পরিমাণ অহংকার আছে সে জান্নাতে প্রবেশ করবে না। অহংকার হলো সত্য প্রত্যাখ্যান করা ও মানুষকে তুচ্ছ করা।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e3",cat:"book",src:"বই থেকে",ref:"ইহইয়াউ উলুমিদ্দিন · ইমাম গাজ্জালী (রহ.)",url:BQ+encodeURIComponent("ইহইয়াউ উলুমিদ্দিন ইমাম গাজ্জালী (রহ.)"),title:"হিংসা: যে রোগ নিজেকেই খায়",
+ body:["হিংসা মানে অন্যের নিয়ামত দেখে কষ্ট পাওয়া এবং সেটা শেষ হয়ে যাক চাওয়া। ইহইয়াউ উলুমিদ্দিনে এটিকেও অন্তরের রোগের মধ্যে ধরা হয়েছে।","রাসুলুল্লাহ (সা.) বলেছেন, তোমরা পরস্পর হিংসা করো না, বিদ্বেষ রেখো না, একে অপরের পিছনে লেগো না, আর আল্লাহর বান্দারা ভাই ভাই হয়ে যাও।","চিকিৎসা: যার প্রতি হিংসা হচ্ছে, তার জন্য গোপনে দোয়া করো। দেখবে ভেতরের জ্বালা কমে যাবে।"],
+ hd:[["সহিহ মুসলিম ২৫৬৩",MS+"2563","মর্ম: পরস্পর হিংসা করো না, বিদ্বেষ রেখো না, আল্লাহর বান্দারা ভাই ভাই হয়ে যাও।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e4",cat:"book",src:"বই থেকে",ref:"মিনহাজুল আবেদীন · ইমাম গাজ্জালী (রহ.)",url:BQ+encodeURIComponent("মিনহাজুল আবেদীন ইমাম গাজ্জালী (রহ.)"),title:"আগে ইলম, তারপর আমল",
+ body:["মিনহাজুল আবেদীনে ইবাদতের পথকে ধাপে ধাপে ভাগ করা হয়েছে, আর শুরুতেই আছে ইলমের কথা। কারণ না জেনে আমল করলে ভুল হওয়ার সম্ভাবনা থাকে।","তাই কোনো আমল শুরুর আগে জেনে নাও সেটা কীভাবে করতে হয় এবং কোন অবস্থায় করা বৈধ। প্রতিদিন অল্প অল্প করে হলেও দ্বীনের ইলম শেখার অভ্যাস করো।","হাদিসে আছে, আল্লাহ যার কল্যাণ চান তাকে দ্বীনের গভীর বুঝ দান করেন।"],
+ hd:[["সহিহ বুখারি ৭১",BK+"71","মর্ম: আল্লাহ যার কল্যাণ চান তাকে দ্বীনের বুঝ দান করেন।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e5",cat:"book",src:"বই থেকে",ref:"আল-ফাওয়াইদ · ইমাম ইবনুল কাইয়্যিম (রহ.)",url:BQ+encodeURIComponent("আল-ফাওয়াইদ ইমাম ইবনুল কাইয়্যিম (রহ.)"),title:"অন্তরের শান্তি আসে জিকির থেকে",
+ q:["13:28"],
+ body:["আল-ফাওয়াইদে ইবনুল কাইয়্যিম (রহ.) অন্তরের অবস্থা ও আল্লাহর স্মরণ নিয়ে বারবার কথা বলেছেন। তাঁর ভাবনা হলো, অন্তর আল্লাহর স্মরণ ছাড়া সত্যিকারের শান্তি পায় না।","দিনের ব্যস্ততার মাঝেও ছোট ছোট জিকির করা যায়, যেমন হাঁটতে হাঁটতে বা অপেক্ষার সময়। এতে মন ধীরে ধীরে স্থির হয়।","নিচের আয়াতটি এই বিষয়ে সবচেয়ে পরিচিত।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e6",cat:"book",src:"বই থেকে",ref:"আদ-দা ওয়াদ-দাওয়া · ইমাম ইবনুল কাইয়্যিম (রহ.)",url:BQ+encodeURIComponent("আদ-দা ওয়াদ-দাওয়া ইমাম ইবনুল কাইয়্যিম (রহ.)"),title:"গুনাহ হলে ফিরে আসার দরজা খোলা",
+ q:["39:53","66:8"],
+ body:["এই বইয়ে ইবনুল কাইয়্যিম (রহ.) গুনাহ মানুষের অন্তর ও জীবনে কী ক্ষতি করে এবং তার প্রতিকার কী, তা আলোচনা করেছেন।","প্রতিকারের কেন্দ্রে আছে তওবা: অনুতপ্ত হওয়া, গুনাহ ছেড়ে দেওয়া এবং আর না করার সংকল্প। আল্লাহ বলছেন, তাঁর রহমত থেকে নিরাশ হয়ো না।","গুনাহ হয়ে গেলে দেরি না করে ফিরে এসো, আর সাথে সাথে একটা ভালো কাজ করো।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e7",cat:"book",src:"বই থেকে",ref:"আদ-দা ওয়াদ-দাওয়া · ইমাম ইবনুল কাইয়্যিম (রহ.)",url:BQ+encodeURIComponent("আদ-দা ওয়াদ-দাওয়া ইমাম ইবনুল কাইয়্যিম (রহ.)"),title:"ছোট গুনাহকে হালকা ভাবো না",
+ body:["গুনাহ নিয়ে আলোচনার একটা বড় শিক্ষা হলো, ছোট গুনাহকে তুচ্ছ ভাবা বিপজ্জনক। ছোট গুনাহ জমতে জমতে অন্তরে দাগ ফেলে দেয়।","সাহাবি ইবনে মাসউদ (রা.) বলেছেন, মুমিন তার গুনাহকে এমনভাবে দেখে যেন একটি পাহাড়ের নিচে বসে আছে আর পাহাড় তার ওপর ভেঙে পড়বে। আর পাপী তার গুনাহকে দেখে মাছি নাকের ওপর বসেছে, হাত দিয়ে উড়িয়ে দিলাম।","প্রতিদিন শোয়ার আগে ইস্তিগফার করো, ছোট বড় সব গুনাহর জন্য।"],
+ hd:[["সহিহ বুখারি ৬৩০৮",BK+"6308","মর্ম: মুমিন তার গুনাহকে পাহাড়ের মতো ভারী মনে করে, আর পাপী তাকে মাছির মতো হালকা মনে করে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e8",cat:"book",src:"বই থেকে",ref:"তালবিসু ইবলিস · ইবনুল জাওযী (রহ.)",url:BQ+encodeURIComponent("তালবিসু ইবলিস ইবনুল জাওযী (রহ.)"),title:"শয়তানকে শত্রু মনে রাখো",
+ q:["35:6"],
+ body:["তালবিসু ইবলিসে ইবনুল জাওযী (রহ.) দেখিয়েছেন, শয়তান নানা রূপে ধোঁকা দেয়, কখনো খারাপ কাজ সুন্দর করে দেখিয়ে, কখনো ভালো কাজে বাড়াবাড়ি বা অহংকার ঢুকিয়ে।","তাই সবসময় সতর্ক থাকতে হয়। কুরআন বলছে, শয়তান তোমাদের শত্রু, তাকে শত্রু হিসেবেই গ্রহণ করো।","বাঁচার উপায়: ইলম শেখা, আমল সুন্নাহর সাথে মিলিয়ে নেওয়া, আর ঘন ঘন আল্লাহর আশ্রয় চাওয়া।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e9",cat:"book",src:"বই থেকে",ref:"সায়দুল খাতির · ইবনুল জাওযী (রহ.)",url:BQ+encodeURIComponent("সায়দুল খাতির ইবনুল জাওযী (রহ.)"),title:"দুনিয়ায় মুসাফিরের মতো থাকো",
+ body:["সায়দুল খাতিরে ইবনুল জাওযী (রহ.) জীবন, সময় ও আখিরাত নিয়ে নিজের ভাবনাগুলো লিখেছেন। সময়ের মূল্য নিয়ে তাঁর সতর্কতা সুপরিচিত।","রাসুলুল্লাহ (সা.) ইবনে উমর (রা.)-এর কাঁধে ধরে বলেছিলেন, দুনিয়ায় এমনভাবে থাকো যেন তুমি একজন অপরিচিত বা পথিক।","দিনের শেষে নিজেকে জিজ্ঞেস করো, আজ আমি কতটুকু আখিরাতের পথে এগোলাম?"],
+ hd:[["সহিহ বুখারি ৬৪১৬",BK+"6416","মর্ম: দুনিয়ায় অপরিচিত বা পথিকের মতো থাকো।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e10",cat:"book",src:"বই থেকে",ref:"মুখতাসার মিনহাজুল কাসিদীন · ইবনে কুদামা আল-মাকদিসী (রহ.)",url:BQ+encodeURIComponent("মুখতাসার মিনহাজুল কাসিদীন ইবনে কুদামা আল-মাকদিসী (রহ.)"),title:"নিজের হিসাব নিজে নাও",
+ q:["59:18"],
+ body:["এই বইয়ে অন্তরের পরিশুদ্ধির জন্য অনেক বিষয়ের মধ্যে নিজের হিসাব নেওয়া বা মুহাসাবার গুরুত্বও এসেছে।","কুরআন বলছে, প্রত্যেক ব্যক্তি দেখে নিক আগামীকালের জন্য সে কী পাঠিয়েছে।","প্রতিদিন রাতে তিনটা প্রশ্ন করো: কী ভালো করলাম? কী ভুল করলাম? কাল কী ঠিক করব?"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e11",cat:"book",src:"বই থেকে",ref:"পিউরিফিকেশন অফ দ্য হার্ট · শায়খ হামজা ইউসুফ",url:BQ+encodeURIComponent("পিউরিফিকেশন অফ দ্য হার্ট শায়খ হামজা ইউসুফ"),title:"সুস্থ অন্তরই আসল সম্পদ",
+ q:["26:88","26:89"],
+ body:["পিউরিফিকেশন অফ দ্য হার্ট বইয়ে অহংকার, হিংসা, রাগ ও লোভের মতো অন্তরের রোগ এবং তার সংশোধন নিয়ে আলোচনা করা হয়েছে।","রাসুলুল্লাহ (সা.) বলেছেন, শরীরে একটি গোশতের টুকরা আছে, সেটা ঠিক থাকলে পুরো শরীর ঠিক থাকে, আর নষ্ট হলে সব নষ্ট হয়। সেটা হলো অন্তর।","কুরআনও বলে, কিয়ামতের দিন কাজে আসবে একমাত্র সুস্থ অন্তর।"],
+ hd:[["সহিহ বুখারি ৫২",BK+"52","মর্ম: শরীরে একটি গোশতের টুকরা আছে, সেটা ঠিক থাকলে সব ঠিক থাকে। সেটা হলো অন্তর।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e12",cat:"book",src:"বই থেকে",ref:"ইনার ডাইমেনশনস অফ ইসলামিক ওয়ারশিপ · ইমাম গাজ্জালী (সংকলিত)",url:BQ+encodeURIComponent("ইনার ডাইমেনশনস অফ ইসলামিক ওয়ারশিপ ইমাম গাজ্জালী (সংকলিত)"),title:"সালাতে খুশু আনা",
+ q:["23:1","23:2"],
+ body:["এই বইয়ে ইবাদতের বাহ্যিক নিয়মের পাশাপাশি তার ভেতরের দিক, যেমন সালাতে মনোযোগ ও বিনয়, নিয়ে আলোচনা করা হয়েছে।","সালাতে খুশু আনার সহজ কিছু উপায়: ওযু করে ধীরে সুস্থে দাঁড়ানো, যা পড়ছো তার অর্থ ভাবা, আর ফোন দূরে রাখা।","কুরআন সফল মুমিনের প্রথম গুণ হিসেবে বলেছে, যারা তাদের সালাতে বিনয়ী।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e13",cat:"book",src:"বই থেকে",ref:"হৃদয়ের প্রশান্তি · ড. আয়েয আল-কারনী",url:BQ+encodeURIComponent("হৃদয়ের প্রশান্তি ড. আয়েয আল-কারনী"),title:"সুখে শুকর, দুঃখে সবর",
+ body:["আয়েয আল-কারনীর বইগুলোর মূল ভাবনা হলো দুশ্চিন্তা আর কষ্টের মধ্যেও আল্লাহর ওপর ভরসা রাখা।","রাসুলুল্লাহ (সা.) বলেছেন, মুমিনের সব ব্যাপারই কল্যাণকর। সুখ পেলে সে শুকর করে, সেটা তার জন্য কল্যাণ। কষ্ট পেলে সবর করে, সেটাও তার জন্য কল্যাণ।","আজ যে কষ্টটা মনে ভারী লাগছে, সেটাকে একটা সবরের সুযোগ হিসেবে দেখো।"],
+ hd:[["সহিহ মুসলিম ২৯৯৯",MS+"2999","মর্ম: মুমিনের সব ব্যাপার কল্যাণকর, সুখে শুকর ও দুঃখে সবর করলে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e14",cat:"book",src:"বই থেকে",ref:"লা তাহযান · ড. আয়েয আল-কারনী",url:BQ+encodeURIComponent("লা তাহযান ড. আয়েয আল-কারনী"),title:"দুঃখ করো না, আল্লাহ আমাদের সাথে আছেন",
+ q:["9:40"],
+ body:["বইটির নাম লা তাহযান, অর্থ: দুঃখ করো না। এই কথাটি কুরআনেও এসেছে, হিজরতের সময় গুহায় রাসুলুল্লাহ (সা.) আবু বকর (রা.)-কে এ কথা বলেছিলেন।","ভয় বা দুশ্চিন্তার সময় এই আয়াতটি মনে করো। আল্লাহ তোমার সাথে আছেন, এটা জানাই বড় সান্ত্বনা।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e15",cat:"book",src:"বই থেকে",ref:"আল্লাহর ভালোবাসা · শায়খ সালেহ আল-মুনাজ্জিদ",url:BQ+encodeURIComponent("আল্লাহর ভালোবাসা শায়খ সালেহ আল-মুনাজ্জিদ"),title:"বান্দা যেভাবে আল্লাহর প্রিয় হয়",
+ body:["আল্লাহর ভালোবাসা পেতে চাওয়া প্রতিটি মুমিনের স্বাভাবিক চাওয়া। এ বিষয়ে একটি বিখ্যাত হাদিসে আল্লাহ বলেন, ফরজের পর নফল ইবাদতের মাধ্যমে বান্দা আমার এত কাছে আসে যে আমি তাকে ভালোবাসি।","আল্লাহ যাকে ভালোবাসেন তাকে সঠিক পথে চলার তাওফিক দেন। কাজেই ফরজগুলো যত্ন করে আদায় করো, তারপর অল্প অল্প নফল যোগ করো, যেমন দুই রাকাত সালাত বা কিছুটা কুরআন পড়া।"],
+ hd:[["সহিহ বুখারি ৬৫০২",BK+"6502","মর্ম: বান্দা নফল ইবাদতের মাধ্যমে আল্লাহর নিকটবর্তী হয় এবং আল্লাহ তাকে ভালোবাসেন।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e16",cat:"book",src:"বই থেকে",ref:"গুনাহ মাফের উপায় · শায়খ সালেহ আল-মুনাজ্জিদ",url:BQ+encodeURIComponent("গুনাহ মাফের উপায় শায়খ সালেহ আল-মুনাজ্জিদ"),title:"ভালো কাজ মন্দকে মুছে দেয়",
+ q:["11:114"],
+ body:["গুনাহ মাফের উপায় নিয়ে আলোচনায় তওবা ও ইস্তিগফারের পাশাপাশি আসে সৎকাজ। কুরআন বলছে, নিশ্চয় ভালো কাজ মন্দ কাজকে মুছে দেয়।","গুনাহর পর হতাশ হয়ো না। তওবা করো, তারপর অন্তত একটা ভালো কাজ করে নাও, যেমন সালাত, সদকা বা কাউকে সাহায্য।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e17",cat:"book",src:"বই থেকে",ref:"নফসের বিরুদ্ধে জিহাদ · ইমাম ইবনুল কাইয়্যিম (রহ.)",url:BQ+encodeURIComponent("নফসের বিরুদ্ধে জিহাদ ইমাম ইবনুল কাইয়্যিম (রহ.)"),title:"নফসকে কুপ্রবৃত্তি থেকে ফেরানো",
+ q:["79:40","79:41"],
+ body:["নিজের নফস বা কুপ্রবৃত্তির সাথে লড়াই করা দ্বীনের একটি বড় বিষয়, আর বিভিন্ন আলেম একে নিয়ে লিখেছেন। নফস সবসময় সহজ কাজ আর আরামের দিকে টানে।","কুরআন বলে, যে তার রবের সামনে দাঁড়ানোর ভয় করেছে এবং নফসকে কুপ্রবৃত্তি থেকে বিরত রেখেছে, জান্নাতই তার ঠিকানা।","অভ্যাস: যখন একটা খারাপ অভ্যাস টানবে, ১০ মিনিট অপেক্ষা করো এবং অন্য কিছুতে মন দাও।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e18",cat:"book",src:"বই থেকে",ref:"মৃত্যুর ওপারে · শায়খ আহমাদুল্লাহ",url:BQ+encodeURIComponent("মৃত্যুর ওপারে শায়খ আহমাদুল্লাহ"),title:"মৃত্যুকে স্মরণে রাখা",
+ q:["3:185"],
+ body:["আখিরাতমুখী ভাবনার একটা মূল কথা হলো মৃত্যুকে ভোলা যাবে না। কুরআন বলে, প্রত্যেক প্রাণীকে মৃত্যুর স্বাদ নিতে হবে।","রাসুলুল্লাহ (সা.) বলেছেন, স্বাদ বিনষ্টকারী মৃত্যুকে বেশি বেশি স্মরণ করো। এটা মানুষকে দুনিয়ার মোহ থেকে সরিয়ে আখিরাতের কথা ভাবায়।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e19",cat:"book",src:"বই থেকে",ref:"রিক্লেইম ইয়োর হার্ট · ইয়াসমিন মুজাহিদ",url:BQ+encodeURIComponent("রিক্লেইম ইয়োর হার্ট ইয়াসমিন মুজাহিদ"),title:"যা হারিয়েছ তার জন্য ভেঙে পড়ো না",
+ q:["57:23"],
+ body:["রিক্লেইম ইয়োর হার্টের একটি কেন্দ্রীয় ভাবনা হলো, দুনিয়ার কোনো কিছুর সাথে অন্তর এমনভাবে বেঁধে না ফেলা যে সেটা হারালে সবকিছু ভেঙে পড়ে।","কুরআনের এই আয়াতেও একই শিক্ষা আছে: যা তোমরা হারিয়েছ তার জন্য দুঃখ করো না, আর যা তিনি তোমাদের দিয়েছেন তার জন্য উল্লসিত হয়ো না।","কোনো কিছু হারালে নিজেকে বলো: যিনি দিয়েছিলেন, তিনিই নিয়েছেন, আর তাঁর কাছেই আমার ভরসা।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e20",cat:"book",src:"বই থেকে",ref:"দ্য প্রোডাক্টিভ মুসলিম · মোহাম্মদ ফারিস",url:BQ+encodeURIComponent("দ্য প্রোডাক্টিভ মুসলিম মোহাম্মদ ফারিস"),title:"যা উপকারী তাতে মনোযোগ দাও",
+ body:["দ্য প্রোডাক্টিভ মুসলিম বইয়ের একটি কেন্দ্রীয় ভাবনা হলো, ইসলামি মূল্যবোধ নিয়ে সময়কে সুন্দরভাবে ব্যবহার করা।","রাসুলুল্লাহ (সা.) বলেছেন, যা তোমার উপকারী তার প্রতি আগ্রহী হও, আল্লাহর কাছে সাহায্য চাও, আর হতাশ হয়ো না।","আজকের কাজ থেকে একটা সবচেয়ে গুরুত্বপূর্ণ কাজ বেছে সেটা আগে করো।"],
+ hd:[["সহিহ মুসলিম ২৬৬৪",MS+"2664","মর্ম: যা তোমার জন্য উপকারী তার জন্য আগ্রহী হও, আল্লাহর সাহায্য চাও, নিরাশ হয়ো না।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e21",cat:"book",src:"বই থেকে",ref:"অ্যাটমিক হ্যাবিটস · জেমস ক্লিয়ার",url:BQ+encodeURIComponent("অ্যাটমিক হ্যাবিটস জেমস ক্লিয়ার"),title:"ছোট অভ্যাস, বড় পরিবর্তন",
+ body:["অ্যাটমিক হ্যাবিটসের মূল কথা হলো, প্রতিদিন সামান্য এগোলে সময়ের সাথে বড় পরিবর্তন আসে। অভ্যাস গড়তে বইটি চারটি ধাপের কথা বলে: কাজটি স্পষ্ট করো, আকর্ষণীয় করো, সহজ করো ও তৃপ্তিদায়ক করো।","রাসুলুল্লাহ (সা.) বলেছেন, আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প।","১১১ ডেইজ অ্যাপের মূল ভাবনাও একই: প্রতিদিন ছোট ছোট কাজের ধারাবাহিকতা।"],
+ hd:[["সহিহ বুখারি ৬৪৬৪",BK+"6464","মর্ম: আল্লাহর কাছে প্রিয় আমল তা-ই, যা নিয়মিত করা হয়, যদিও অল্প।"],["সহিহ মুসলিম ৭৮৩",MS+"783","মুসলিমেও এই হাদিস আছে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e22",cat:"book",src:"বই থেকে",ref:"ডিপ ওয়ার্ক · ক্যাল নিউপোর্ট",url:BQ+encodeURIComponent("ডিপ ওয়ার্ক ক্যাল নিউপোর্ট"),title:"মনোযোগ ভাঙলে গভীর কাজ হয় না",
+ q:["23:3"],
+ body:["ডিপ ওয়ার্কের মূল ভাবনা হলো, বিক্ষেপমুক্ত গভীর মনোযোগে করা কাজই সবচেয়ে মূল্যবান ফল দেয়। ফোন, নোটিফিকেশন ও বারবার মনোযোগ সরে যাওয়া এর শত্রু।","কুরআনে সফল মুমিনের গুণ হিসেবে বলা হয়েছে, তারা অনর্থক কথা ও কাজ থেকে বিমুখ থাকে।","আজ ৪৫ মিনিট ফোন দূরে রেখে একটাই কাজে মন দাও, তারপর ফলটা দেখো।"],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e23",cat:"book",src:"বই থেকে",ref:"দ্য সেভেন হ্যাবিটস অফ হাইলি ইফেক্টিভ পিপল · স্টিফেন কোভে",url:BQ+encodeURIComponent("দ্য সেভেন হ্যাবিটস অফ হাইলি ইফেক্টিভ পিপল স্টিফেন কোভে"),title:"নিজের দায়িত্ব নিজে নাও",
+ body:["সেভেন হ্যাবিটসের প্রথম অভ্যাস হলো প্রো-অ্যাকটিভ হওয়া, অর্থাৎ পরিস্থিতিকে দোষ না দিয়ে নিজের কাজের দায়িত্ব নিজে নেওয়া।","রাসুলুল্লাহ (সা.) বলেছেন, তোমরা প্রত্যেকেই দায়িত্বশীল, আর প্রত্যেককে তার দায়িত্ব সম্পর্কে জিজ্ঞেস করা হবে।","আজ এমন একটা বিষয় বেছে নাও যার জন্য এতদিন অন্যকে দোষ দিয়েছো, আর সেটা নিজের হাতে ঠিক করতে শুরু করো।"],
+ hd:[["সহিহ বুখারি ৮৯৩",BK+"893","মর্ম: তোমরা প্রত্যেকেই দায়িত্বশীল এবং প্রত্যেককে তার দায়িত্ব সম্পর্কে জিজ্ঞেস করা হবে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e24",cat:"book",src:"বই থেকে",ref:"বেলা ফুরাবার আগে · আরিফ আজাদ",url:BQ+encodeURIComponent("বেলা ফুরাবার আগে আরিফ আজাদ"),title:"সময় থাকতে সময়ের মূল্য",
+ body:["বেলা ফুরাবার আগে বইটির মূল ভাবনা হলো, জীবনের সময় সীমিত, তাই এটা দুনিয়া ও আখিরাতের জন্য কাজে লাগাও।","রাসুলুল্লাহ (সা.) বলেছেন, দুটি নিয়ামত নিয়ে অনেক মানুষ ধোঁকায় পড়ে: সুস্থতা ও অবসর সময়।","আজ তোমার হাতে যে সময়টুকু আছে, তা থেকে ১০ মিনিট একটা ভালো কাজের জন্য আলাদা করো।"],
+ hd:[["সহিহ বুখারি ৬৪১২",BK+"6412","মর্ম: সুস্থতা ও অবসর, এই দুই নিয়ামতে অনেক মানুষ ধোঁকায় পড়ে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e25",cat:"book",src:"বই থেকে",ref:"রাহে বেলায়াত · ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর",url:BQ+encodeURIComponent("রাহে বেলায়াত ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর"),title:"আমল হোক সুন্নাহর আলোয়",
+ body:["রাহে বেলায়াতের মূল ভাবনা হলো আল্লাহর নৈকট্য ও জিকিরের ক্ষেত্রে রাসুলুল্লাহ (সা.)-এর শেখানো পদ্ধতি অনুসরণ করা।","হাদিসে বলা হয়েছে, যে আমাদের এই দ্বীনে এমন কিছু নতুন করে যা তার অংশ নয়, তা প্রত্যাখ্যাত।","কোনো আমল বা জিকির করার আগে জেনে নাও সেটা সহিহ সূত্রে প্রমাণিত কি না।"],
+ hd:[["সহিহ বুখারি ২৬৯৭",BK+"2697","মর্ম: যে দ্বীনে নতুন কিছু আনে যা তার অংশ নয়, তা প্রত্যাখ্যাত।"],["সহিহ মুসলিম ১৭১৮",MS+"1718","মুসলিমেও এই হাদিস আছে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e26",cat:"book",src:"বই থেকে",ref:"আদাবুল মুফরাদ · ইমাম বুখারী (রহ.)",url:BQ+encodeURIComponent("আদাবুল মুফরাদ ইমাম বুখারী (রহ.)"),title:"মায়ের হক সবার আগে",
+ body:["আদাবুল মুফরাদের শুরুর দিকের অধ্যায়গুলোতেই মা-বাবার সাথে সদ্ব্যবহারের হাদিস এসেছে।","এক সাহাবি জিজ্ঞেস করলেন, আমার সদ্ব্যবহার পাওয়ার সবচেয়ে বেশি হকদার কে? রাসুলুল্লাহ (সা.) বললেন: তোমার মা। তিনি তিনবার একই উত্তর দিলেন, চতুর্থবার বললেন: তোমার বাবা।","আজ মা-বাবার সাথে একটু সময় কাটাও, ফোন করো বা কাছে বসে কথা বলো।"],
+ hd:[["সহিহ বুখারি ৫৯৭১",BK+"5971","মর্ম: সদ্ব্যবহারের সবচেয়ে বেশি হকদার মা, তারপর বাবা।"],["সহিহ মুসলিম ২৫৪৮",MS+"2548","মুসলিমেও এই হাদিস আছে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e27",cat:"book",src:"বই থেকে",ref:"আদাবুল মুফরাদ · ইমাম বুখারী (রহ.)",url:BQ+encodeURIComponent("আদাবুল মুফরাদ ইমাম বুখারী (রহ.)"),title:"প্রতিবেশীর হক",
+ body:["সামাজিক আচরণ নিয়ে লেখা আদাবুল মুফরাদে প্রতিবেশীর অধিকার নিয়েও অনেক হাদিস আছে।","রাসুলুল্লাহ (সা.) বলেছেন, যে আল্লাহ ও আখিরাতে বিশ্বাস রাখে সে যেন তার প্রতিবেশীকে কষ্ট না দেয়।","আজ পাশের বাসার কারো খোঁজ নাও, বা ছোট কিছু খাবার পাঠাও।"],
+ hd:[["সহিহ বুখারি ৬০১৮",BK+"6018","মর্ম: আল্লাহ ও আখিরাতে বিশ্বাসী যেন প্রতিবেশীকে কষ্ট না দেয়।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e28",cat:"book",src:"বই থেকে",ref:"রিয়াদুস সালেহীন · ইমাম নববী (রহ.)",url:BQ+encodeURIComponent("রিয়াদুস সালেহীন ইমাম নববী (রহ.)"),title:"নিয়ত ঠিক রাখো",
+ body:["রিয়াদুস সালেহীন শুরুই হয়েছে নিয়তের হাদিস দিয়ে। এর শিক্ষা হলো, আমল গ্রহণযোগ্য হওয়ার প্রথম শর্ত হলো উদ্দেশ্য ঠিক রাখা।","ছোট একটা কাজও আল্লাহর জন্য করলে ইবাদত, আর বড় কাজও লোকদেখানোর জন্য করলে তা নষ্ট হতে পারে।","আজ কাজ শুরুর আগে একবার বলো: এটা আল্লাহর জন্য করছি।"],
+ hd:[["সহিহ বুখারি ১",BK+"1","মর্ম: কাজের ফল নিয়তের ওপর নির্ভর করে।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e29",cat:"book",src:"বই থেকে",ref:"রিয়াদুস সালেহীন · ইমাম নববী (রহ.)",url:BQ+encodeURIComponent("রিয়াদুস সালেহীন ইমাম নববী (রহ.)"),title:"সততার পথ জান্নাতের পথ",
+ body:["রিয়াদুস সালেহীনে সততা নিয়ে আলাদা অধ্যায় আছে। ছোট ছোট কথায় সত্য বলার অভ্যাসই বড় সময়ে সত্যের ওপর টিকে থাকার শক্তি দেয়।","রাসুলুল্লাহ (সা.) বলেছেন, সত্যবাদিতা পুণ্যের দিকে নিয়ে যায় আর পুণ্য জান্নাতের দিকে নিয়ে যায়।","আজ একটা ছোট মিথ্যা, যা তুমি সাধারণত বলে ফেলো, সেটা না বলার চেষ্টা করো।"],
+ hd:[["সহিহ বুখারি ৬০৯৪",BK+"6094","মর্ম: সত্যবাদিতা পুণ্যের দিকে এবং পুণ্য জান্নাতের দিকে নিয়ে যায়।"]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-e30",cat:"book",src:"বই থেকে",ref:"মুনাজাতে মাকবুল · মাওলানা আশরাফ আলী থানভী (রহ.)",url:BQ+encodeURIComponent("মুনাজাতে মাকবুল মাওলানা আশরাফ আলী থানভী (রহ.)"),title:"দুনিয়া ও আখিরাতের কল্যাণ চাও",
+ q:["2:201"],
+ body:["মুনাজাতে মাকবুল দোয়ার একটি পরিচিত সংকলন, যেখানে কুরআন ও হাদিসের অনেক দোয়া আছে। এই দোয়াটি কুরআনের সবচেয়ে ব্যাপক দোয়াগুলোর একটি।","সাহাবি আনাস (রা.) বলেছেন, রাসুলুল্লাহ (সা.) সবচেয়ে বেশি যে দোয়া করতেন তা হলো এটি।","প্রতিদিন নামাজের পর বা ঘুমের আগে এই দোয়াটি অর্থসহ পড়ো।"],
+ hd:[["সহিহ বুখারি ৬৩৮৯",BK+"6389","মর্ম: নবী (সা.) সবচেয়ে বেশি এই দোয়াটি করতেন: রাব্বানা আতিনা ফিদ-দুনিয়া হাসানাহ..."]],
+ note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
+{id:"c-s1",cat:"book",src:"বই থেকে",ref:"রিয়াদুস সালেহীন · সহিহ বুখারি ২২৭২",url:BQ+encodeURIComponent("গুহায় আটকে পড়া তিন ব্যক্তির হাদিস রিয়াদুস সালেহীন"),title:"গুহায় আটকে পড়া তিন ব্যক্তি",
+ body:["আগের যুগে তিনজন লোক পথ চলছিল। বৃষ্টি শুরু হলে তারা একটা গুহায় আশ্রয় নিল। হঠাৎ পাহাড় থেকে এক বিশাল পাথর গড়িয়ে এসে গুহার মুখ বন্ধ করে দিল। তারা বের হতে পারছিল না।","তখন একজন আরেকজনকে বলল, নিজেদের এমন একটা ভালো কাজ মনে করো যা শুধু আল্লাহর জন্য করেছিলে, তারপর সেটার ওসিলায় দোয়া করো।","প্রথম লোকটি বলল: হে আল্লাহ, আমার বৃদ্ধ মা-বাবা ছিলেন। আমি রোজ রাতে তাদের দুধ খাওয়ানোর আগে পরিবার বা দাসদের কাউকে খাওয়াতাম না। একদিন কাজে দূরে গিয়ে ফিরতে দেরি হলো, দেখি তারা ঘুমিয়ে পড়েছেন। আমি দুধ নিয়ে সারা রাত তাদের মাথার কাছে দাঁড়িয়ে রইলাম, তাদের ঘুম ভাঙাতে চাইনি। ছোট বাচ্চারা আমার পায়ের কাছে কাঁদছিল, তবু আগে তাদের না খাইয়ে আমি অপেক্ষা করলাম। ভোর হলে তারা জেগে দুধ পান করলেন। তুমি জানো, এটা আমি কেবল তোমার সন্তুষ্টির জন্য করেছিলাম। তাহলে এই পাথর একটু সরিয়ে দাও। তখন পাথর একটু সরে গেল, কিন্তু বের হওয়ার মতো ফাঁক হলো না।","দ্বিতীয় লোকটি বলল: হে আল্লাহ, আমার এক চাচাতো বোন ছিল, যাকে আমি সবচেয়ে বেশি ভালোবাসতাম। আমি তাকে অবৈধভাবে পেতে চেয়েছিলাম, সে রাজি হয়নি। এক দুর্ভিক্ষের বছরে সে অভাবে আমার কাছে এলে আমি একশো বিশ দিনার দিলাম, এই শর্তে যে সে আমার কথা শুনবে। সে রাজি হলো। যখন আমি তার কাছে পৌঁছালাম, সে বলল: আল্লাহকে ভয় করো, বৈধ উপায় ছাড়া সীলমোহর ভেঙো না। আমি সঙ্গে সঙ্গে সরে এলাম, অথচ সে আমার সবচেয়ে প্রিয় ছিল। আর দিনারগুলোও ফেরত নিলাম না। হে আল্লাহ, এটা যদি তোমার সন্তুষ্টির জন্য করে থাকি, তবে আমাদের বিপদ দূর করো। তখন পাথর আরও একটু সরে গেল, কিন্তু তবু বের হওয়া গেল না।","তৃতীয় লোকটি বলল: হে আল্লাহ, আমি কিছু শ্রমিক কাজে লাগিয়েছিলাম এবং সবাইকে মজুরি দিয়েছিলাম। শুধু একজন তার মজুরি না নিয়েই চলে গেল। আমি তার টাকা ব্যবসায় খাটালাম, তাতে অনেক সম্পদ হলো। অনেক বছর পরে সে এসে বলল: আল্লাহর বান্দা, আমার মজুরি দাও। আমি বললাম: এই যে উট, গরু, ভেড়া আর দাস দেখছো, সবই তোমার। সে বলল: আমার সাথে ঠাট্টা করো না। আমি বললাম: ঠাট্টা করছি না। তখন সে সবকিছু নিয়ে গেল, কিছুই রেখে গেল না। হে আল্লাহ, এটা তোমার সন্তুষ্টির জন্য করে থাকলে আমাদের মুক্ত করো। তখন পাথর পুরোপুরি সরে গেল এবং তারা তিনজনই হেঁটে বেরিয়ে এল।","শিক্ষা: গোপনে, শুধু আল্লাহর জন্য করা ভালো কাজ বিপদের সময় সবচেয়ে বড় সম্বল হয়ে দাঁড়ায়।"],
+ hd:[["সহিহ বুখারি ২২৭২",BK+"2272","মর্ম: গুহায় আটকে পড়া তিন ব্যক্তি নিজেদের ভালো কাজের ওসিলায় দোয়া করে মুক্তি পেয়েছিল।"],["সহিহ মুসলিম ২৭৪৩",MS+"2743","একই ঘটনা মুসলিমেও বর্ণিত আছে।"]],
+ note:"হাদিসের বর্ণনা নিজের ভাষায় সাজানো। মূল পাঠ ও সনদ দেখতে সংশ্লিষ্ট হাদিসগ্রন্থ দেখো।"},
+{id:"c-s2",cat:"book",src:"বই থেকে",ref:"রিয়াদুস সালেহীন · সহিহ বুখারি ৩৪৭০",url:BQ+encodeURIComponent("নিরানব্বই জনকে হত্যাকারীর তওবা হাদিস রিয়াদুস সালেহীন"),title:"নিরানব্বই জনকে হত্যাকারীর তওবা",
+ body:["তোমাদের আগের যুগে এক লোক ছিল, যে নিরানব্বই জন মানুষকে হত্যা করেছিল। একসময় তার মনে অনুতাপ এল। সে খোঁজ নিল, পৃথিবীর সবচেয়ে জ্ঞানী মানুষ কে? তাকে একজন সংসারত্যাগী আবেদের কথা বলা হলো।","সে তার কাছে গিয়ে বলল: আমি নিরানব্বই জনকে হত্যা করেছি, আমার কি তওবার সুযোগ আছে? আবেদ বলল: না। তখন সে তাকেও মেরে ফেলল, আর হত্যা একশো পূর্ণ হলো।","সে আবার খোঁজ করল, এবার তাকে একজন আলেমের কথা বলা হলো। সে গিয়ে বলল: আমি একশো জনকে হত্যা করেছি, আমার কি তওবা হবে? আলেম বললেন: হ্যাঁ। তোমার আর তওবার মাঝে কে দাঁড়াবে? তুমি অমুক এলাকায় যাও, সেখানে কিছু লোক আল্লাহর ইবাদত করে, তুমিও তাদের সাথে ইবাদত করো। আর নিজের দেশে ফিরে যেও না, ওটা খারাপ জায়গা।","লোকটি সেই এলাকার দিকে রওনা হলো। পথের মাঝখানে তার মৃত্যু হয়ে গেল। তখন রহমতের ফেরেশতা আর আযাবের ফেরেশতারা তাকে নিয়ে বিতর্ক করতে লাগল। রহমতের ফেরেশতারা বলল: সে তওবা করে সম্পূর্ণ অন্তর দিয়ে আল্লাহর দিকে এসেছে। আযাবের ফেরেশতারা বলল: সে কখনো ভালো কাজ করেনি।","তখন একজন ফেরেশতা মানুষের রূপে এসে বললেন: তোমরা দুই এলাকার দূরত্ব মেপে দেখো, যেদিকে সে বেশি কাছে হবে তাকে সেদিকের গণ্য করা হবে। মেপে দেখা গেল, সে যেদিকে যাচ্ছিল সেই ভালো এলাকাটাই তার বেশি কাছে। ফলে রহমতের ফেরেশতারা তাকে নিয়ে গেল।","শিক্ষা: আল্লাহর রহমত অনেক বড়। ফিরে আসার সত্যিকার চেষ্টা থাকলে কোনো গুনাহই এত বড় নয় যে তওবার দরজা বন্ধ হয়ে যায়। তবে অন্য এক বর্ণনায় আছে, আল্লাহ ভালো এলাকাকে কাছে আসতে এবং খারাপ এলাকাকে দূরে যেতে আদেশ দিয়েছিলেন।"],
+ hd:[["সহিহ বুখারি ৩৪৭০",BK+"3470","মর্ম: নিরানব্বই জনকে হত্যাকারী লোকটির তওবা কবুল হয়েছিল।"],["সহিহ মুসলিম ২৭৬৬",MS+"2766","একই ঘটনা মুসলিমেও বর্ণিত আছে।"]],
+ note:"হাদিসের বর্ণনা নিজের ভাষায় সাজানো। মূল পাঠ ও সনদ দেখতে সংশ্লিষ্ট হাদিসগ্রন্থ দেখো।"},
+{id:"c-s3",cat:"islam",src:"বই থেকে",ref:"সহিহ বুখারি ৩৩২১, সহিহ মুসলিম ২২৪৫",url:BQ+encodeURIComponent("কুকুরকে পানি পান করানো নারীর হাদিস বুখারি"),title:"তৃষ্ণার্ত কুকুরকে পানি পান করানো",
+ body:["রাসুলুল্লাহ (সা.) বলেছেন, এক নারী, যে সমাজে নিন্দিত জীবনযাপন করত, একদিন গরমের মধ্যে পথ চলছিল। সে দেখল একটা কুয়োর পাশে একটা কুকুর তৃষ্ণায় হাঁপাচ্ছে, মনে হচ্ছিল তৃষ্ণায় সে মরে যাবে।","নারী তার মোজা খুলে ওড়নার সাথে বাঁধল, কুয়ো থেকে পানি তুলে কুকুরটিকে পান করাল। এই কাজের বিনিময়ে আল্লাহ তাকে ক্ষমা করে দিলেন।","সাহাবিরা জিজ্ঞেস করলেন: ইয়া রাসুলাল্লাহ, পশুদের প্রতি দয়া করলেও কি আমরা সওয়াব পাব? তিনি বললেন: প্রতিটি প্রাণধারী প্রাণীর প্রতি দয়া করায় সওয়াব আছে।","শিক্ষা: কোনো ভালো কাজকে ছোট ভেবো না। কে জানে, কোন ছোট কাজ আল্লাহর কাছে কবুল হয়ে যায়।"],
+ hd:[["সহিহ বুখারি ৩৩২১",BK+"3321","মর্ম: কুকুরকে পানি পান করানোর কারণে এক নারীকে ক্ষমা করা হয়েছিল।"],["সহিহ মুসলিম ২২৪৫",MS+"2245","একই বিষয়ে মুসলিমেও হাদিস আছে।"]],
+ note:"হাদিসের বর্ণনা নিজের ভাষায় সাজানো। মূল পাঠ ও সনদ দেখতে সংশ্লিষ্ট হাদিসগ্রন্থ দেখো।"},
+{id:"c-s4",cat:"islam",src:"বই থেকে",ref:"সহিহ বুখারি ৩৪৬৪, সহিহ মুসলিম ২৯৬৪",url:BQ+encodeURIComponent("কুষ্ঠরোগী টাকমাথা ও অন্ধের হাদিস বুখারি"),title:"কুষ্ঠরোগী, টাকমাথা ও অন্ধের পরীক্ষা",
+ body:["বনী ইসরাঈলের মধ্যে তিনজন লোক ছিল: একজন কুষ্ঠরোগী, একজন টাকমাথা, একজন অন্ধ। আল্লাহ তাদের পরীক্ষা করতে চাইলেন, তাই একজন ফেরেশতা পাঠালেন।","ফেরেশতা প্রথমে কুষ্ঠরোগীর কাছে গিয়ে জিজ্ঞেস করলেন: তোমার সবচেয়ে প্রিয় জিনিস কী? সে বলল: সুন্দর রং আর সুন্দর চামড়া, কারণ লোকেরা আমাকে ঘৃণা করে। ফেরেশতা তার গায়ে হাত বুলিয়ে দিলে সে সুস্থ হয়ে গেল। তারপর সে প্রিয় সম্পদ হিসেবে উট চাইল, তাকে একটি গর্ভবতী উটনী দেওয়া হলো।","এরপর টাকমাথার কাছে গিয়ে একই প্রশ্ন করা হলো। সে চাইল সুন্দর চুল, আর সম্পদ হিসেবে গরু। সে সুন্দর চুল পেল, আর একটি গর্ভবতী গাভি পেল।","তারপর অন্ধের কাছে গিয়ে প্রশ্ন করা হলে সে বলল: আমি চাই আল্লাহ আমার দৃষ্টি ফিরিয়ে দিন, যাতে আমি মানুষকে দেখতে পারি। ফেরেশতা তার চোখে হাত বুলালেন, সে দেখতে পেল। সম্পদ হিসেবে সে ভেড়া চাইল, তাকে গর্ভবতী ভেড়া দেওয়া হলো।","সময়ের সাথে তিনজনের সম্পদ অনেক বেড়ে গেল। এরপর ফেরেশতা প্রথম লোকটির কাছে সেই আগের চেহারা, অর্থাৎ কুষ্ঠরোগী ও অভাবী মুসাফিরের রূপে গিয়ে বললেন: আমি সফরে সব হারিয়েছি, যিনি তোমাকে সুন্দর রং ও সম্পদ দিয়েছেন তাঁর নামে একটা উট চাই, যাতে আমি বাড়ি পৌঁছাতে পারি। সে বলল: আমার অনেক দায়িত্ব আছে, দিতে পারব না। ফেরেশতা বললেন: আমি তোমাকে চিনি, তুমি তো কুষ্ঠরোগী ছিলে, লোকেরা তোমাকে ঘৃণা করত, তুমি গরিব ছিলে। সে বলল: এই সম্পদ আমি বংশপরম্পরায় পেয়েছি। ফেরেশতা বললেন: তুমি মিথ্যা বললে আল্লাহ তোমাকে আগের অবস্থায় ফিরিয়ে দিন।","টাকমাথার কাছেও তিনি একই রূপে গিয়ে একই কথা বললেন। সেও একই জবাব দিল, আর একই দোয়া হলো।","শেষে তিনি অন্ধের কাছে গিয়ে বললেন: আমি অভাবী মুসাফির, আল্লাহর নামে চাইছি আমাকে একটি ভেড়া দাও। অন্ধ লোকটি বলল: আমি অন্ধ ছিলাম, আল্লাহ আমার দৃষ্টি ফিরিয়ে দিয়েছেন। তুমি যা ইচ্ছা নিয়ে যাও, আল্লাহর নামে তুমি যা নেবে, আমি তাতে বাধা দেব না। ফেরেশতা বললেন: তোমার সম্পদ তোমার কাছেই থাকুক। তোমাদের সবাইকে পরীক্ষা করা হয়েছে। আল্লাহ তোমার ওপর সন্তুষ্ট হয়েছেন, আর তোমার দুই সঙ্গীর ওপর অসন্তুষ্ট হয়েছেন।","শিক্ষা: নিয়ামত পেলে কৃতজ্ঞ হতে হয়, আর সেই নিয়ামতে অন্যের হকও আছে, এটা ভুলে গেলে সম্পদ পরীক্ষা থেকে আযাবে পরিণত হতে পারে।"],
+ hd:[["সহিহ বুখারি ৩৪৬৪",BK+"3464","মর্ম: তিনজনকে সম্পদ দিয়ে পরীক্ষা করা হলো, শুধু অন্ধ ব্যক্তি কৃতজ্ঞ থাকল।"],["সহিহ মুসলিম ২৯৬৪",MS+"2964","একই ঘটনা মুসলিমেও বর্ণিত আছে।"]],
+ note:"হাদিসের বর্ণনা নিজের ভাষায় সাজানো। মূল পাঠ ও সনদ দেখতে সংশ্লিষ্ট হাদিসগ্রন্থ দেখো।"},
+{id:"c-s5",cat:"islam",src:"বই থেকে",ref:"সহিহ বুখারি ১৪২১, সহিহ মুসলিম ১০২২",url:BQ+encodeURIComponent("তিন দানের হাদিস চোর বেশ্যা ধনী সদকা বুখারি"),title:"ভুল জায়গায় দান করেও যে দান কবুল হলো",
+ body:["বনী ইসরাঈলের এক লোক সংকল্প করল, আজ রাতে সদকা করব। সে বের হয়ে অন্ধকারে একজনের হাতে টাকা দিয়ে এল। সকালে লোকেরা বলাবলি করছিল: আজ রাতে এক চোরকে দান করা হয়েছে!","লোকটি বলল: হে আল্লাহ, সব প্রশংসা তোমার, আমি আবার সদকা করব। রাতে বের হয়ে একজন নারীকে দান করল। সকালে লোকেরা বলল: আজ রাতে এক ব্যভিচারিণীকে দান করা হয়েছে! সে বলল: হে আল্লাহ, সব প্রশংসা তোমার, আরেকবার করব। সে তৃতীয়বার একজন ধনী লোককে দান করে এল। লোকেরা বলল: আজ রাতে এক ধনী ব্যক্তিকে দান করা হয়েছে!","সে বলল: হে আল্লাহ, সব প্রশংসা তোমার, আমার দান গিয়ে পড়েছে চোর, ব্যভিচারিণী আর ধনীর হাতে!","তাকে স্বপ্নে বা কোনোভাবে জানানো হলো: তোমার দান কবুল হয়েছে। চোর হয়তো এই দানের কারণে চুরি ছেড়ে দেবে। ব্যভিচারিণী হয়তো তার পাপ ছেড়ে দেবে। আর ধনী ব্যক্তি হয়তো শিক্ষা নেবে এবং আল্লাহর দেওয়া সম্পদ থেকে খরচ করবে।","শিক্ষা: আন্তরিকতার সাথে করা দান আল্লাহর কাছে কবুল হয়, আর কোন দানের মাধ্যমে কার জীবন বদলে যায়, তা কেবল আল্লাহই জানেন।"],
+ hd:[["সহিহ বুখারি ১৪২১",BK+"1421","মর্ম: ভুল জায়গায় পড়ে যাওয়া সদকাও আন্তরিকতার কারণে কবুল হয়েছিল।"],["সহিহ মুসলিম ১০২২",MS+"1022","একই ঘটনা মুসলিমেও বর্ণিত আছে।"]],
+ note:"হাদিসের বর্ণনা নিজের ভাষায় সাজানো। মূল পাঠ ও সনদ দেখতে সংশ্লিষ্ট হাদিসগ্রন্থ দেখো।"},
+{id:"c-d1",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ৬৩০৬",url:BQ+encodeURIComponent("সাইয়্যিদুল ইস্তিগফার হিসনুল মুসলিম"),title:"সাইয়্যিদুল ইস্তিগফার",ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+ body:["অর্থ: হে আল্লাহ, তুমি আমার রব, তুমি ছাড়া কোনো ইলাহ নেই। তুমি আমাকে সৃষ্টি করেছো, আমি তোমার বান্দা। আমি যথাসাধ্য তোমার অঙ্গীকার ও প্রতিশ্রুতির ওপর আছি। আমি যা করেছি তার অনিষ্ট থেকে তোমার আশ্রয় চাই। আমার ওপর তোমার নিয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি। তাই আমাকে ক্ষমা করো, কারণ তুমি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না।","ফজিলত: হাদিসে একে ইস্তিগফারের সর্দার বলা হয়েছে। যে ব্যক্তি দিনে দৃঢ় বিশ্বাসের সাথে এটা পড়ে সন্ধ্যার আগে মারা যায়, সে জান্নাতিদের অন্তর্ভুক্ত। রাতে পড়ে সকালের আগে মারা গেলেও একই কথা।"],
+ hd:[["সহিহ বুখারি ৬৩০৬",BK+"6306","মর্ম: এটি ইস্তিগফারের সর্দার, আর এর ফজিলতের কথা হাদিসে এসেছে।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d2",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ৬৩১২",url:BQ+encodeURIComponent("ঘুমানোর দোয়া হিসনুল মুসলিম"),title:"ঘুমানোর দোয়া",ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+ body:["অর্থ: হে আল্লাহ, তোমার নামেই আমি মরি (ঘুমাই) এবং বাঁচি (জাগি)।","কখন: বিছানায় শুয়ে ঘুমানোর আগে। এটা রাসুলুল্লাহ (সা.)-এর নিয়মিত আমল ছিল।"],
+ hd:[["সহিহ বুখারি ৬৩১২",BK+"6312","মর্ম: ঘুমানোর আগে এই দোয়া পড়ার কথা এসেছে।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d3",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ৬৩১২",url:BQ+encodeURIComponent("ঘুম থেকে জেগে ওঠার দোয়া হিসনুল মুসলিম"),title:"ঘুম থেকে জেগে ওঠার দোয়া",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+ body:["অর্থ: সব প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করেছেন, আর তাঁর কাছেই আমাদের পুনরুত্থান।","কখন: ঘুম ভাঙার সাথে সাথে। দিনটা আল্লাহর শুকরিয়া দিয়ে শুরু করার সবচেয়ে সহজ উপায়।"],
+ hd:[["সহিহ বুখারি ৬৩১২",BK+"6312","মর্ম: ঘুম থেকে উঠে এই দোয়া পড়ার কথা এসেছে।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d4",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · আবু দাউদ ৫০৯৫",url:BQ+encodeURIComponent("ঘর থেকে বের হওয়ার দোয়া হিসনুল মুসলিম"),title:"ঘর থেকে বের হওয়ার দোয়া",ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+ body:["অর্থ: আল্লাহর নামে (বের হলাম), আল্লাহর ওপর ভরসা করলাম। আল্লাহর সাহায্য ছাড়া কোনো উপায় ও শক্তি নেই।","ফজিলত: হাদিসে আছে, যে এটা পড়ে বের হয় তাকে বলা হয়: তোমার জন্য যথেষ্ট করা হলো, তুমি সঠিক পথ পেলে ও রক্ষা পেলে। শয়তান তার থেকে সরে যায়।"],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d5",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ১৪২",url:BQ+encodeURIComponent("টয়লেটে ঢোকার দোয়া হিসনুল মুসলিম"),title:"টয়লেটে ঢোকার দোয়া",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+ body:["অর্থ: হে আল্লাহ, আমি তোমার আশ্রয় চাই সব ধরনের অপবিত্র পুরুষ ও নারী শয়তান থেকে।","কখন: টয়লেটে ঢোকার আগে, সাথে বিসমিল্লাহ বলা যায়। ছোট একটা অভ্যাস, কিন্তু অনেক সময় মনে থাকে না।"],
+ hd:[["সহিহ বুখারি ১৪২",BK+"142","মর্ম: টয়লেটে ঢোকার সময় আশ্রয় চাওয়ার দোয়া।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d6",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · আবু দাউদ ৪০২৩, তিরমিযী ৩৪৫৮",url:BQ+encodeURIComponent("খাওয়ার পর দোয়া হিসনুল মুসলিম"),title:"খাওয়ার পর দোয়া",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+ body:["অর্থ: সব প্রশংসা আল্লাহর, যিনি আমাকে এই খাবার খাইয়েছেন এবং আমার কোনো শক্তি ও সামর্থ্য ছাড়াই তা দান করেছেন।","ফজিলত: হাদিসে আছে, যে খাওয়ার পর এটা বলবে তার পূর্বের গুনাহ মাফ করে দেওয়া হবে।"],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d7",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ মুসলিম ২৩৪",url:BQ+encodeURIComponent("ওযুর পরের দোয়া হিসনুল মুসলিম"),title:"ওযুর পরের দোয়া",ar:"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+ body:["অর্থ: আমি সাক্ষ্য দিচ্ছি আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই। আর আমি সাক্ষ্য দিচ্ছি, মুহাম্মাদ (সা.) তাঁর বান্দা ও রাসুল।","ফজিলত: হাদিসে আছে, যে ভালোভাবে ওযু করে এই দোয়া পড়বে, তার জন্য জান্নাতের আটটি দরজাই খুলে দেওয়া হবে, সে যেটা দিয়ে ইচ্ছা প্রবেশ করবে।"],
+ hd:[["সহিহ মুসলিম ২৩৪",MS+"234","মর্ম: ওযুর পর এই কালিমা পড়ার ফজিলত।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d8",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ৬৩৮৪",url:BQ+encodeURIComponent("লা হাওলা ওয়ালা কুওয়্যাতা ইল্লা বিল্লাহ হিসনুল মুসলিম"),title:"লা হাওলা ওয়ালা কুওয়্যাতা ইল্লা বিল্লাহ",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+ body:["অর্থ: আল্লাহর সাহায্য ছাড়া কোনো উপায় ও শক্তি নেই।","ফজিলত: রাসুলুল্লাহ (সা.) এটাকে জান্নাতের ভান্ডারগুলোর একটি ভান্ডার বলেছেন। কঠিন সময়ে, কাজের চাপে বা ভয়ে মনে মনে বলা যায়।"],
+ hd:[["সহিহ বুখারি ৬৩৮৪",BK+"6384","মর্ম: এটি জান্নাতের ভান্ডারগুলোর একটি।"],["সহিহ মুসলিম ২৭০৪",MS+"2704","মুসলিমেও এই হাদিস আছে।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-d9",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ৬৪০৫",url:BQ+encodeURIComponent("দিনে একশোবার সুবহানাল্লাহি ওয়া বিহামদিহি হিসনুল মুসলিম"),title:"দিনে একশোবার সুবহানাল্লাহি ওয়া বিহামদিহি",ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+ body:["অর্থ: আল্লাহ পবিত্র, আর তাঁর প্রশংসা সহ।","ফজিলত: হাদিসে আছে, যে দিনে একশোবার এটা বলবে, তার গুনাহ সমুদ্রের ফেনার সমান হলেও মাফ করে দেওয়া হবে। এক মিনিটেরও কম সময়ে বলা যায়।"],
+ hd:[["সহিহ বুখারি ৬৪০৫",BK+"6405","মর্ম: দিনে একশোবার বললে গুনাহ মাফের সুসংবাদ।"],["সহিহ মুসলিম ২৬৯১",MS+"2691","মুসলিমেও আছে।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-q1",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ২৩১১",url:BQ+encodeURIComponent("ঘুমের আগে আয়াতুল কুরসি হিসনুল মুসলিম"),title:"ঘুমের আগে আয়াতুল কুরসি",
+ q:["2:255"],
+ body:["রাসুলুল্লাহ (সা.)-এর সাহাবি আবু হুরায়রা (রা.) একটি ঘটনা বর্ণনা করেছেন। যাকাতের মাল পাহারা দেওয়ার সময় একজন (শয়তান) এসে মাল নিতে চাইলে তিনি তাকে ধরলেন। সে বলল: আমাকে ছেড়ে দিন, আমি আপনাকে এমন কিছু শিখিয়ে দেব যা আল্লাহ আপনার উপকার করবেন। যখন বিছানায় শুতে যাবেন, আয়াতুল কুরসি পড়ে নেবেন। তাহলে আল্লাহর পক্ষ থেকে একজন রক্ষক সারা রাত আপনার সাথে থাকবে, আর সকাল পর্যন্ত শয়তান আপনার কাছে আসতে পারবে না।","রাসুলুল্লাহ (সা.) এ কথা শুনে বললেন: সে মিথ্যাবাদী হলেও তোমাকে সত্য বলেছে।","আমল: আজ রাতে ঘুমানোর আগে আয়াতুল কুরসি পড়ো। নিচে আয়াতটি আছে।"],
+ hd:[["সহিহ বুখারি ২৩১১",BK+"2311","মর্ম: ঘুমানোর আগে আয়াতুল কুরসি পড়লে আল্লাহর পক্ষ থেকে রক্ষক থাকে।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
+{id:"c-q2",cat:"book",src:"বই থেকে",ref:"হিসনুল মুসলিম · সহিহ বুখারি ৫০০৯",url:BQ+encodeURIComponent("রাতে সূরা বাকারার শেষ দুই আয়াত হিসনুল মুসলিম"),title:"রাতে সূরা বাকারার শেষ দুই আয়াত",
+ q:["2:285","2:286"],
+ body:["রাসুলুল্লাহ (সা.) বলেছেন: যে ব্যক্তি রাতে সূরা বাকারার শেষ দুই আয়াত পড়ে, এই দুটি তার জন্য যথেষ্ট হবে।","আলেমগণ এর অর্থে বলেছেন, এটা রাতের অনিষ্ট থেকে রক্ষার জন্য যথেষ্ট, কেউ কেউ বলেছেন রাতের ইবাদতের জন্যও যথেষ্ট। দুই আয়াতের প্রতিটা শব্দেই ঈমান, ক্ষমা চাওয়া আর আল্লাহর ওপর ভরসার কথা আছে।","আমল: আজ রাতে ঘুমানোর আগে এই দুই আয়াত পড়ো।"],
+ hd:[["সহিহ বুখারি ৫০০৯",BK+"5009","মর্ম: রাতে সূরা বাকারার শেষ দুই আয়াত পড়লে তা যথেষ্ট হবে।"],["সহিহ মুসলিম ৮০৭",MS+"807","মুসলিমেও এই হাদিস আছে।"]],
+ note:"দোয়ার অর্থ নিজের ভাষায় লেখা। আরবি পাঠ ঠিকমতো শিখতে কোনো আলেম বা নির্ভরযোগ্য বই দেখে নাও।"},
 {id:"c-i1",cat:"islam",src:"ইসলামি জ্ঞান",ref:"সহিহ বুখারি ৮, সহিহ মুসলিম ১৬",url:BK+"8",title:"ইসলামের পাঁচ স্তম্ভ",
  body:["হাদিসে বলা হয়েছে, ইসলাম পাঁচটি স্তম্ভের ওপর দাঁড়িয়ে আছে: আল্লাহ ছাড়া কোনো ইলাহ নেই এবং মুহাম্মাদ (সা.) আল্লাহর রাসুল, এই সাক্ষ্য দেওয়া; সালাত কায়েম করা; যাকাত দেওয়া; সামর্থ্য থাকলে হজ করা; এবং রমজানের সিয়াম পালন করা।","সাক্ষ্য বিশ্বাসের ভিত্তি, সালাত আল্লাহর সাথে নিয়মিত সম্পর্ক, যাকাত সমাজের প্রতি দায়িত্ব, আর সিয়াম আত্মনিয়ন্ত্রণের অনুশীলন।","একসাথে সব পারা না গেলে হতাশ হওয়ার কিছু নেই। প্রতিটি স্তম্ভ বুঝে ধীরে ধীরে নিয়মিত করার চেষ্টাই পথ।"],
  hd:[["সহিহ বুখারি ৮",BK+"8","মর্ম: ইসলাম পাঁচটি বিষয়ের ওপর প্রতিষ্ঠিত: শাহাদাত, সালাত কায়েম, যাকাত প্রদান, হজ এবং রমজানের সিয়াম।"]]},
@@ -1529,7 +1731,7 @@ function lCur(cat){var k=cat||"*";if(!LD[k]){LD[k]=CURATED.filter(function(p){re
  while(LD[k].length){var pick=LD[k].pop();if(LSEEN[pick.id])continue;LSEEN[pick.id]=1;return pick}return null}
 function learnFetch(offset,kind,count){var jobs=[],kinds=[],i,r;
  for(i=0;i<count;i++){var k=kind;if(kind==="all"){r=Math.random();k=r<.3?"ayah":r<.55?"hadith":"cur"}
-  kinds.push(k);jobs.push(k==="ayah"?lAyah().catch(function(){return null}):k==="hadith"?lHadith().catch(function(){return null}):Promise.resolve(lCur(k==="cur"?null:k)))}
+  kinds.push(k);jobs.push(k==="ayah"?lAyah().catch(function(){return null}):k==="hadith"?lHadith().catch(function(){return null}):Promise.resolve(lCur(k==="cur"?null:k)).then(function(c){if(c)return c;return(Math.random()<.5?lAyah():lHadith()).catch(function(){return null})}))}
  return Promise.all(jobs).then(function(res){var out=[];out.fb=false;
   out.none=0;
   res.forEach(function(p,j){if(p){out.push(p);return}var kk=kinds[j],pool=[];
@@ -1539,7 +1741,7 @@ function learnFetch(offset,kind,count){var jobs=[],kinds=[],i,r;
   return out})}
 
 function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit.done=1;
- var lk="111ll:"+KEY,sk="111lw:"+KEY,liked={},saved=[],PM={},seen={},F="all",offset=0,loading=false,view="feed",miss=0,warned=false,ended=false;
+ var lk="111ll:"+KEY,sk="111lw:"+KEY,liked={},saved=[],PM={},seen={},F="all",offset=0,loading=false,view="feed",miss=0,warned=false,ended=false,cyc=false;
  try{liked=JSON.parse(localStorage.getItem(lk)||"{}")||{}}catch(e){liked={}}
  try{saved=JSON.parse(localStorage.getItem(sk)||"[]")||[]}catch(e){saved=[]}
  var persist=function(){try{localStorage.setItem(lk,JSON.stringify(liked));localStorage.setItem(sk,JSON.stringify(saved))}catch(e){}};
@@ -1560,15 +1762,16 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
   career:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v11H3zM8 8V5h8v3M3 13h18"/></svg>',
   health:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.1 1.8-2 3.5-3.1 5.5-3.1 3.7 0 5.6 3.8 4.1 7.3C19.5 16.4 12 21 12 21zM12 9v5M9.5 11.5h5"/></svg>',
   life:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
- article:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg>'};
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a2 2 0 012-2h11v17H7a2 2 0 00-2 2zM5 21a2 2 0 002 0h11v-2M9 7h6M9 11h4"/></svg>',
+  article:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg>'};
  var count=function(p){var n=(p.likes||0)+(liked[p.id]?1:0);return n>0?bn(n):""};
  var card=function(p){var kk=p.cat||p.t,k=LKIND[kk]||LKIND.article,long=p.body&&p.body.join("").length>230,on=!!liked[p.id],sv=isSaved(p.id),h="";PM[p.id]=p;
-  h+='<article class="lpst bnf" style="--c:'+k[1]+'" data-pid="'+esc(p.id)+'"><div class="lph"><div class="lpnm"><b>Anonymous'+IC.ok+'</b><small>'+esc(p.ref)+'</small></div><span class="lptg">'+k[0]+'</span></div><div class="lpbd">';
+  h+='<article class="lpst bnf" style="--c:'+k[1]+'" data-pid="'+esc(p.id)+'"><div class="lph"><span class="lpav lpl"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z" fill="var(--em)"/><path d="M17 47 35 29" fill="none" stroke="var(--card)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="lpnm"><b>Anonymous</b></div><div class="lprt"><span class="lptg">'+k[0]+'</span><small class="lpref" role="button" tabindex="0" onclick="this.classList.toggle(\'open\')" onkeydown="if(event.key===\'Enter\')this.classList.toggle(\'open\')">'+esc(p.ref)+'</small></div></div><div class="lpbd">';
   if(p.ar&&p.t!=="ayah")h+='<p class="lpa'+(p.t==="word"?" big":"")+'" lang="ar" dir="rtl">'+esc(p.ar)+'</p>';
   if(p.tr)h+='<p class="lptr">'+esc(p.tr)+'</p>';
   if(p.title)h+='<h3 class="lpt">'+esc(p.title)+'</h3>';
   if(p.text)h+='<p class="lpq">'+esc(p.text)+'</p>';
-  if(p.body)h+='<div class="'+(long?"lpcl":"")+'" data-bd>'+p.body.map(function(x){return'<p class="lpp">'+esc(x)+'</p>'}).join("")+'</div>'+(long?'<button type="button" class="lpmore" data-more>আরও পড়ুন</button>':"");
+  if(p.body)h+='<div class="'+(long?"lpcl":"")+'" data-bd>'+p.body.map(function(x){return'<p class="lpp">'+esc(x)+'</p>'}).join("")+'</div>'+(long?'<button type="button" class="lpmore" data-more><span>আরও পড়ুন</span><i class="lpch"></i></button>':"");
   var xbox=function(label,cnt,inner){return'<div class="lpxw"><button type="button" class="lpxb" data-x aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg><span>'+label+'</span>'+(cnt?'<em>'+cnt+'</em>':"")+'<i aria-hidden="true">›</i></button><div class="lpx" hidden>'+inner+'</div></div>'};
   var nq=(p.q||[]).length,nh=(p.hd||[]).length;
   if(nq+nh){h+='<div class="lpxw"><button type="button" class="lpxb" data-x aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2.5-8-2v14c3-.5 6 0 8 2 2-2 5-2.5 8-2V4c-3-.5-6 0-8 2zM12 6v14"/></svg><span>'+(nq?"আয়াত":"")+(nq&&nh?" ও ":"")+(nh?"হাদিস":"")+' দেখুন</span><em>'+bn(nq+nh)+'</em><i aria-hidden="true">›</i></button><div class="lpx" hidden>';
@@ -1580,7 +1783,7 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
   if(p.ex&&p.ex.length)h+=xbox("হাদিসের ব্যাখ্যা দেখুন","",'<div class="lpts">'+p.ex.map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'<small class="lpsm">আলেমগণের সাধারণ ব্যাখ্যার সারসংক্ষেপ। বিস্তারিত জানতে হাদিসের শরাহ বা কোনো আলেমের কাছ থেকে জেনে নাও।</small></div>');
   if(p.refs&&p.refs.length)h+='<p class="lpr">উৎস: '+p.refs.map(function(x){return'<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>'}).join(" · ")+'</p>';
   if(p.note)h+='<p class="lpn">'+esc(p.note)+'</p>';
-  h+='</div><div class="lpf"><button type="button" class="lpb lpk'+(on?" on":"")+'" data-lk aria-pressed="'+on+'" aria-label="লাইক">'+IC.heart+'<span>'+count(p)+'</span></button><button type="button" class="lpb lpv'+(sv?" on":"")+'" data-sv aria-pressed="'+sv+'" aria-label="সেভ করো">'+IC.mark+'</button><button type="button" class="lpb" data-sh aria-label="শেয়ার">'+IC.share+'</button><a class="lpb src" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener noreferrer">উৎস'+IC.link+'</a></div></article>';
+  h+='</div><div class="lpf"><button type="button" class="lpb lpk'+(on?" on":"")+'" data-lk aria-pressed="'+on+'" aria-label="লাইক">'+IC.heart+'<span>'+count(p)+'</span></button><button type="button" class="lpb lpv'+(sv?" on":"")+'" data-sv aria-pressed="'+sv+'" aria-label="সেভ করো">'+IC.mark+'</button><button type="button" class="lpb" data-sh aria-label="শেয়ার">'+IC.share+'</button><a class="lpb src" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener noreferrer">'+(kk==="book"?"বই খুঁজুন":"উৎস")+IC.link+'</a></div></article>';
   return h};
  var tfFill=function(){[].forEach.call(fd.querySelectorAll("[data-tfk]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
   el.innerHTML='<p class="lpld">তাফসীর লোড হচ্ছে…</p>';var keys=el.dataset.tfk.split(",");
@@ -1593,8 +1796,8 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
   var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(el.dataset.q);if(!m){el.remove();return}var ch=+m[1],a=+m[2],b=+(m[3]||m[2]);
   lChapter(ch).then(function(c){var vs=(c.verses||[]).filter(function(v){return v.id>=a&&v.id<=b});if(!vs.length)throw 0;
    el.innerHTML='<small>কুরআন · সূরা '+esc(SURA[ch-1])+' '+bn(ch)+':'+bn(a)+(b>a?"-"+bn(b):"")+'</small><p>'+esc(vs.map(function(v){return(b>a?bn(v.id)+"। ":"")+v.translation}).join(" "))+'</p>'}).catch(function(){el.remove()})})};
- var chipsHTML=function(){var col={all:"var(--em)",ayah:LKIND.ayah[1],hadith:LKIND.hadith[1],islam:LKIND.islam[1],career:LKIND.career[1],health:LKIND.health[1],life:LKIND.life[1],sv:"#a78bfa"};
-  return[["all","সব"],["ayah","আয়াত"],["hadith","হাদিস"],["islam","ইসলাম"],["career","ক্যারিয়ার"],["health","স্বাস্থ্য"],["life","জীবন"]].map(function(f){var on=f[0]==="sv"?view==="saved":(view==="feed"&&F===f[0]);
+ var chipsHTML=function(){var col={all:"var(--em)",ayah:LKIND.ayah[1],hadith:LKIND.hadith[1],islam:LKIND.islam[1],career:LKIND.career[1],health:LKIND.health[1],life:LKIND.life[1],book:LKIND.book[1],sv:"#a78bfa"};
+  return[["all","সব"],["ayah","আয়াত"],["hadith","হাদিস"],["islam","ইসলাম"],["career","ক্যারিয়ার"],["health","স্বাস্থ্য"],["life","জীবন"],["book","বই"]].map(function(f){var on=f[0]==="sv"?view==="saved":(view==="feed"&&F===f[0]);
    return'<button type="button" data-f="'+f[0]+'" class="lct'+(on?" on":"")+'" style="--c:'+col[f[0]]+'" aria-pressed="'+on+'" aria-label="'+f[1]+'"><i>'+IC[f[0]==="sv"?"sv":f[0]]+'</i><span>'+f[1]+'</span>'+(f[0]==="sv"?'<b'+(saved.length?'':' hidden')+'>'+bn(saved.length)+'</b>':"")+'</button>'}).join("")};
  root.innerHTML='<div class="lh"><b class="bnf">জ্ঞানের আলো</b><button type="button" class="lsvb" id="lsvb" aria-label="সেভ করা পোস্ট" aria-pressed="false">'+IC.sv+'<em class="bnf" hidden></em></button></div><div class="lch bnf" id="lfl"></div><div id="lfd"></div><div id="lsn"></div>';
  var fd=$("lfd"),sn=$("lsn"),skel1='<div class="lpsk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>',skelN=function(n){var h="";while(n--)h+=skel1;return h};
@@ -1607,7 +1810,7 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
   learnFetch(offset,F,4).then(function(list){[].forEach.call(fd.querySelectorAll(".lpsk"),function(x){x.remove()});if(ft!==F||view!=="feed"){loading=false;return}
    offset+=list.length;var fresh=list.filter(function(p){if(seen[p.id])return false;seen[p.id]=1;return true}),note="";
    if(list.fb&&!warned){warned=true;note='<p class="lend bnf">ইন্টারনেট পাওয়া যায়নি, সংরক্ষিত পোস্ট দেখানো হচ্ছে।</p>'}
-   miss=fresh.length?0:miss+1;if(!fresh.length&&(!list.length||miss>=3)&&!ended){ended=true;note+='<p class="lend bnf">'+(list.fb?"ইন্টারনেট ছাড়া আর নতুন পোস্ট নেই। নেট চালু করে রিফ্রেশ করো।":"এই বিভাগের সব পোস্ট দেখা হয়েছে। রিফ্রেশ করলে নতুন করে সাজানো হবে।")+'</p>'}
+   miss=fresh.length?0:miss+1;if(fresh.length)cyc=false;if(!fresh.length&&(!list.length||miss>=3)&&!cyc&&!ended){cyc=true;lReset();seen={};miss=0}else if(!fresh.length&&(!list.length||miss>=3)&&!ended){ended=true;note+='<p class="lend bnf">'+(list.fb?"ইন্টারনেট ছাড়া আর নতুন পোস্ট নেই। নেট চালু করে রিফ্রেশ করো।":"এই বিভাগের সব পোস্ট দেখা হয়েছে। রিফ্রেশ করলে নতুন করে সাজানো হবে।")+'</p>'}
    fd.insertAdjacentHTML("beforeend",fresh.map(card).join("")+note);hydrate();loading=false;
    if(!fresh.length&&miss<4)setTimeout(check,200);else check()})};
  var check=function(){if(view!=="feed"||loading)return;var r=sn.getBoundingClientRect();if(r.top>0&&r.top<innerHeight+600&&sn.offsetParent!==null)more()};
@@ -1635,7 +1838,7 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
    all().forEach(function(el){var b=el.querySelector("[data-sv]");b.classList.toggle("on",isSaved(id));b.setAttribute("aria-pressed",isSaved(id))});
    if(view==="saved")showSaved();else chips();return}
   var xb=e.target.closest("[data-x]");if(xb){var bxx=xb.nextElementSibling,op=bxx.hidden;bxx.hidden=!op;xb.setAttribute("aria-expanded",op);xb.classList.toggle("on",op);if(op)hydrate();return}
-  if(e.target.closest("[data-more]")){var bd=c.querySelector("[data-bd]"),m=c.querySelector("[data-more]"),open=bd.classList.toggle("lpcl");m.textContent=open?"আরও পড়ুন":"কম দেখাও";return}
+  if(e.target.closest("[data-more]")){var bd=c.querySelector("[data-bd]"),m=c.querySelector("[data-more]"),open=bd.classList.toggle("lpcl");m.firstChild.textContent=open?"আরও পড়ুন":"কম দেখাও";m.classList.toggle("op",!open);return}
   if(e.target.closest("[data-sh]")){var txt=(p.title?p.title+"\n":"")+(p.text||(p.body||[]).join("\n"))+"\n"+p.src+", "+p.ref+(p.url?"\n"+p.url:"");
    if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){buzz(8)}).catch(function(){})}};
  if("IntersectionObserver"in window)new IntersectionObserver(function(en){if(en[0].isIntersecting)more()},{rootMargin:"600px 0px"}).observe(sn);
