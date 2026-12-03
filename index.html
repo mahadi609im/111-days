@@ -781,10 +781,8 @@ main:has(section[data-p="learn"]:not([hidden])) > p.tiny{display:none}
 .lsvb.on{background:color-mix(in srgb,#a78bfa 18%,var(--card));border-color:#a78bfa}.lsvb.on svg{fill:currentColor}
 .lsvb em{position:absolute;top:-6px;right:-5px;min-width:18px;padding:0 5px;font-style:normal;font-size:10.5px;font-weight:700;line-height:18px;text-align:center;color:#06150f;background:#a78bfa;border-radius:9px}.lsvb em[hidden]{display:none}
 /* loading placeholders fill the page */
-.lpsk{position:relative;margin:0 0 14px;padding:62px 16px 18px}
-.lpsk::before{content:"";position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--tile);animation:lsh 1.2s ease-in-out infinite alternate}
+.lpsk{position:relative;margin:0 0 14px;padding:18px 16px}
 .lpsk i{height:12px;margin:14px 0 0}.lpsk i:nth-child(1){width:46%;height:16px;margin:0}.lpsk i:nth-child(3){width:90%}.lpsk i:nth-child(4){width:78%}.lpsk i:nth-child(5){width:56%}
-@media (prefers-reduced-motion:reduce){.lpsk::before{animation:none}}
 /* pull-to-refresh spinner */
 #lptr{position:fixed;left:50%;top:92px;z-index:30;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translate(-50%,-46px);transition:transform .25s,opacity .2s}
 #lptr svg{width:26px;height:26px;fill:none;stroke:var(--em);stroke-width:3.5;stroke-linecap:round}
@@ -822,6 +820,14 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 .lct.on{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
 .lct.on span{max-width:none;margin-left:0}
 .lpav.lpl{background:none;overflow:hidden;padding:0}.lpav.lpl svg{width:100%;height:100%;display:block}
+/* tafsir and explanation inside the same collapse box */
+.lpts{padding:6px 0 4px}.lpts>p{margin:0 0 8px;font-size:14px;line-height:1.9}
+.lptf{padding:8px 0;border-top:1px dashed var(--line)}.lptf:first-child{border-top:0}
+.lptf small{display:block;margin-bottom:4px;font-size:11px;color:var(--mute)}.lptf p{margin:0 0 8px;font-size:14px;line-height:1.9}
+.lptf em{display:block;margin-top:3px;font-size:11px;font-style:normal;color:var(--mute)}
+.lptf a,.lpld a{color:var(--em);font-size:12.5px;font-weight:600;text-decoration:none}
+.lpld{margin:8px 0;font-size:13px;color:var(--mute)}
+.lpsm{display:block;margin-top:2px;font-size:11px;line-height:1.6;color:var(--mute)}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1461,13 +1467,48 @@ var CURATED=[
  body:["পোশাক, চেহারা বা পরিচয় নয়, মানুষের আসল সৌন্দর্য তার আচরণে ফুটে ওঠে।","আজ নিজের জন্য একটি ছোট লক্ষ্য ঠিক করো: কারো সাথে কথা বলার সময় ধৈর্য ধরব, বা কাউকে একটি ভালো কথা বলব।"],
  hd:[["সহিহ মুসলিম ২৫৫৩",MS+"2553","মর্ম: সৎকর্ম হলো উত্তম চরিত্র।"]]}
 ];
+/* Hadith explanations (curated posts only): a short summary of what scholars commonly explain about each hadith. */
+var EX={
+"c-i1":["এই হাদিসে ইসলামকে একটি ঘরের মতো তুলনা করা হয়েছে, যার পাঁচটি খুঁটি আছে। খুঁটি ছাড়া ঘর দাঁড়ায় না, তাই এই পাঁচটি বিষয় ইসলামের মৌলিক ভিত্তি।","এগুলোর পাশাপাশি ঈমান ও উত্তম আচরণও ইসলামি জীবনের অংশ।"],
+"c-i2":["অনেক আলেম এই হাদিসকে দ্বীনের সারসংক্ষেপ বলেছেন, কারণ এতে ঈমান (বিশ্বাস), ইসলাম (আমল) ও ইহসান (ইবাদতে নিষ্ঠা ও মনোযোগ) তিনটিই এসেছে।","ইহসানের দুটি স্তর: আল্লাহকে দেখছ এমন অনুভূতি নিয়ে ইবাদত করা, আর অন্তত এই বিশ্বাস রাখা যে তিনি তোমাকে দেখছেন।"],
+"c-c1":["এখানে নিজের শ্রমে হালাল উপার্জনের মর্যাদা বোঝানো হয়েছে। দাউদ (আ.) নবী ও শাসক হয়েও নিজের হাতের কাজ থেকে খেতেন, যা দেখায় যে কাজকে ছোট মনে করার কিছু নেই।","অন্যের ওপর নির্ভরশীল না হয়ে সৎভাবে নিজের জীবিকা খোঁজাকে এখানে উৎসাহ দেওয়া হয়েছে।"],
+"c-c3":["ক্রয়-বিক্রয়ে উদারতা মানে ছাড় দেওয়া, বেশি কড়াকড়ি না করা এবং নিজের পাওনা চাওয়ার সময়ও নম্র থাকা।","আর ধোঁকা দেওয়া, যেমন পণ্যের দোষ লুকিয়ে বিক্রি করা, হাদিসে কঠোরভাবে নিষিদ্ধ। সততা ব্যবসায় বিশ্বাস তৈরি করে।"],
+"c-c5":["ইলমের পথে চলার মধ্যে ইলমের জন্য সফর করা, শিক্ষকের কাছে বসা এবং নিজে পড়ে শেখা সবই পড়ে। আলেমগণ বলেন, এখানে মূল উদ্দেশ্য দ্বীনি জ্ঞান।","প্রতিদান হিসেবে বলা হয়েছে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।"],
+"c-c6":["আলেমগণ বলেন, অনেক মানুষ সুস্থতা ও অবসরের কদর না বুঝে অকাজে নষ্ট করে, পরে ক্ষতি টের পায়।","সুস্থ ও ফাঁকা থাকার সময়টাই ভালো কাজের সবচেয়ে বড় সুযোগ, তাই এই সময় কাজে লাগানোর তাগিদ আছে।"],
+"c-h1":["ইসলামে ইবাদত করতে গিয়ে শরীরকে কষ্ট দেওয়া বা পরিবারের হক নষ্ট করাকে উৎসাহ দেওয়া হয়নি।","প্রতিটি হকের মধ্যে ভারসাম্য রাখাই শিক্ষা: ইবাদত, বিশ্রাম ও খাবার, এবং পরিবারকে সময় দেওয়া।"],
+"c-h2":["হাদিসে পেটের চেয়ে খারাপ পাত্র বলে অতিরিক্ত খাওয়ার ক্ষতির প্রতি সতর্ক করা হয়েছে। দরকারের বেশি খাওয়া শরীর ও ইবাদত, দুটির জন্যই ভারী হয়ে যায়।","এক-তৃতীয়াংশের কথাটি একটি সহজ নির্দেশনা, যার উদ্দেশ্য পেট পুরোপুরি না ভরা।"],
+"c-h4":["অজু ও গোসলের মতো পবিত্রতা ইবাদতের জন্য জরুরি, আর হাদিসে একে ঈমানের অংশ বলে গুরুত্ব দেওয়া হয়েছে।","মিসওয়াক মুখের পরিচ্ছন্নতার একটি সুন্নত অভ্যাস, বিশেষ করে সালাতের আগে।"],
+"c-h5":["এই হাদিসে রোগ হলে চিকিৎসা নেওয়ার উৎসাহ আছে। আলেমগণ বলেন, চিকিৎসা নেওয়া তাওয়াক্কুলের বিরোধী নয়, বরং আল্লাহর দেওয়া উপায় ব্যবহার করা।"],
+"c-l1":["সত্য বলা অভ্যাসে পরিণত হলে মানুষ ধীরে ধীরে সৎকর্মের দিকে এগোয়। একইভাবে মিথ্যা বলার অভ্যাস মানুষকে পাপের দিকে টানে।","অভ্যাসই চরিত্র তৈরি করে, এটাই এখানকার শিক্ষা।"],
+"c-l2":["হাদিসটি মনে করিয়ে দেয়, কথা বলার আগে ভাবা উচিত। কথাটি ভালো না হলে চুপ থাকাই উত্তম।","মুখের কথা মানুষের আমলের একটি বড় অংশ, তাই এর হিসাব রাখা জরুরি।"],
+"c-l3":["এখানে শক্তির সংজ্ঞা বদলে দেওয়া হয়েছে: অন্যকে হারানোর নয়, নিজেকে সামলানোর শক্তিই প্রকৃত শক্তি।","রাগের মুহূর্তে সংযম দেখানো কঠিন, তাই এটিকেই বড় বীরত্ব বলা হয়েছে।"],
+"c-l4":["আত্মীয়তার বন্ধন রক্ষা মানে দেখা করা, খোঁজ নেওয়া এবং প্রয়োজনে সাহায্য করা।","হাদিসে এর প্রতিদান হিসেবে রিজিকে প্রশস্ততা ও আয়ুতে বরকতের কথা এসেছে।"],
+"c-l5":["প্রতিবেশীর হক এত গুরুত্বপূর্ণ যে এ বিষয়ে বারবার তাগিদ দেওয়া হচ্ছিল। এর মধ্যে আছে ক্ষতি না করা, বিপদে সাহায্য করা এবং সদাচরণ করা।"],
+"c-l6":["কোমলতা মানে নম্রতা ও ধীরস্থিরতা। যে কাজে কোমলতা থাকে, তা সুন্দর হয়, আর কঠোরতা প্রায়ই সম্পর্ক নষ্ট করে।","এখানে আল্লাহর একটি গুণের উল্লেখ করে আমাদেরও নম্র হতে উৎসাহ দেওয়া হয়েছে।"],
+"c-l8":["এই হাদিসে দ্বীনি আমলের একটি বড় অংশ হিসেবে উত্তম চরিত্রকে চিহ্নিত করা হয়েছে।","সত্য বলা, ক্ষমা করা, নম্র হওয়া ও মানুষের উপকার করা, এসবই উত্তম চরিত্রের অংশ।"]};
+CURATED.forEach(function(p){if(EX[p.id])p.ex=EX[p.id]});
+
+/* Tafsir (explanation of Quran verses), loaded when the box is opened. Source: Bengali tafsir editions in the open tafsir_api dataset (jsDelivr),
+   first Tafsir Abu Bakr Zakaria (King Fahd Quran Printing Complex), then Tafsir Ahsanul Bayaan (Bayaan Foundation). */
+var TF=[{id:166,slug:"bn-tafsir-abu-bakr-zakaria",n:"তাফসীর আবু বকর জাকারিয়া · বাদশাহ ফাহাদ কুরআন প্রিন্টিং কমপ্লেক্স"},{id:165,slug:"bn-tafsir-ahsanul-bayaan",n:"তাফসীর আহসানুল বায়ান · বায়ান ফাউন্ডেশন"},{id:164,slug:"bn-tafseer-ibn-e-kaseer",n:"তাফসীর ইবনে কাসীর · তাওহীদ পাবলিকেশন্স"}],LT={};
+function tfKeys(k){var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(k),out=[],i;if(!m)return out;for(i=+m[2];i<=+(m[3]||m[2])&&out.length<4;i++)out.push(m[1]+":"+i);return out}
+function tfClean(t){return String(t).replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|h\d|li)>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/[ \t]+/g," ").replace(/\s*\n\s*/g,"\n").trim()}
+function tfCut(t){if(t.length<=760)return t;var c=t.slice(0,760),k=Math.max(c.lastIndexOf("।"),c.lastIndexOf("\n"));return(k>380?c.slice(0,k+1):c)+" …"}
+function tfText(j){return j&&((j.tafsir&&j.tafsir.text)||(j.tafsirs&&j.tafsirs[0]&&j.tafsirs[0].text)||j.text||(j.ayahs&&j.ayahs[0]&&j.ayahs[0].text))||""}
+/* official Quran.com API first, then the open tafsir_api copy on GitHub */
+function lTafsir(key){if(LT[key])return LT[key];var a=key.split(":");
+ var tryUrl=function(ed,urls,u){u=u||0;if(u>=urls.length)return Promise.reject(0);
+  return lGet(urls[u]).then(function(j){var t=tfClean(tfText(j));if(t.length<20)throw 0;return{t:t,n:ed.n,slug:ed.slug}}).catch(function(){return tryUrl(ed,urls,u+1)})};
+ var tryEd=function(i){if(i>=TF.length)return Promise.resolve(null);var ed=TF[i];
+  return tryUrl(ed,["https://api.quran.com/api/v4/tafsirs/"+ed.id+"/by_ayah/"+key,"https://api.quran.com/api/v4/quran/tafsirs/"+ed.id+"?verse_key="+key,"https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/"+ed.slug+"/"+a[0]+"/"+a[1]+".json"]).catch(function(){return tryEd(i+1)})};
+ return LT[key]=tryEd(0)}
 var LQ={};
 function lGet(url,alt){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){if(alt)return lGet(alt);throw 0})}
 function lChapter(n){return LQ[n]||(LQ[n]=lGet("https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/bn/"+n+".json").catch(function(e){delete LQ[n];throw e}))}
 function lAyah(){var ch=1+Math.floor(Math.random()*114);
  return lChapter(ch).then(function(c){var vs=c.verses||[],tot=vs.length;if(!tot)throw 0;
   var r=Math.random(),len=r<.55?1:r<.82?2:3,from=Math.floor(Math.random()*tot),part=vs.slice(from,from+len),a=part[0].id,b=part[part.length-1].id,span=b>a?a+"-"+b:""+a,bspan=b>a?bn(a)+"-"+bn(b):bn(a);
-  var p={live:1,id:"q:"+ch+":"+span,t:"ayah",src:"কুরআন",ref:"সূরা "+(SURA[ch-1]||c.transliteration)+" "+bn(ch)+":"+bspan,url:"https://quran.com/"+ch+"/"+span,
+  var p={live:1,tf:part.map(function(v){return ch+":"+v.id}),id:"q:"+ch+":"+span,t:"ayah",src:"কুরআন",ref:"সূরা "+(SURA[ch-1]||c.transliteration)+" "+bn(ch)+":"+bspan,url:"https://quran.com/"+ch+"/"+span,
    note:"অনুবাদ: মুহিউদ্দীন খান"};
   if(part.length===1)p.text=part[0].translation;else p.body=part.map(function(v){return bn(v.id)+"। "+v.translation});
   return p})}
@@ -1503,7 +1544,6 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
  try{saved=JSON.parse(localStorage.getItem(sk)||"[]")||[]}catch(e){saved=[]}
  var persist=function(){try{localStorage.setItem(lk,JSON.stringify(liked));localStorage.setItem(sk,JSON.stringify(saved))}catch(e){}};
  var isSaved=function(id){return saved.some(function(x){return x.id===id})};
- var LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f131a"/><path d="M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z" style="fill:var(--em)"/><path d="M17 47 35 29" fill="none" stroke="#0f131a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  var IC={
   heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.1 1.8-2 3.5-3.1 5.5-3.1 3.7 0 5.6 3.8 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg>',
   mark:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
@@ -1523,22 +1563,33 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
  article:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg>'};
  var count=function(p){var n=(p.likes||0)+(liked[p.id]?1:0);return n>0?bn(n):""};
  var card=function(p){var kk=p.cat||p.t,k=LKIND[kk]||LKIND.article,long=p.body&&p.body.join("").length>230,on=!!liked[p.id],sv=isSaved(p.id),h="";PM[p.id]=p;
-  h+='<article class="lpst bnf" style="--c:'+k[1]+'" data-pid="'+esc(p.id)+'"><div class="lph"><span class="lpav lpl">'+LOGO+'</span><div class="lpnm"><b>Anonymous'+IC.ok+'</b><small>'+esc(p.ref)+'</small></div><span class="lptg">'+k[0]+'</span></div><div class="lpbd">';
+  h+='<article class="lpst bnf" style="--c:'+k[1]+'" data-pid="'+esc(p.id)+'"><div class="lph"><div class="lpnm"><b>Anonymous'+IC.ok+'</b><small>'+esc(p.ref)+'</small></div><span class="lptg">'+k[0]+'</span></div><div class="lpbd">';
   if(p.ar&&p.t!=="ayah")h+='<p class="lpa'+(p.t==="word"?" big":"")+'" lang="ar" dir="rtl">'+esc(p.ar)+'</p>';
   if(p.tr)h+='<p class="lptr">'+esc(p.tr)+'</p>';
   if(p.title)h+='<h3 class="lpt">'+esc(p.title)+'</h3>';
   if(p.text)h+='<p class="lpq">'+esc(p.text)+'</p>';
   if(p.body)h+='<div class="'+(long?"lpcl":"")+'" data-bd>'+p.body.map(function(x){return'<p class="lpp">'+esc(x)+'</p>'}).join("")+'</div>'+(long?'<button type="button" class="lpmore" data-more>আরও পড়ুন</button>':"");
+  var xbox=function(label,cnt,inner){return'<div class="lpxw"><button type="button" class="lpxb" data-x aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg><span>'+label+'</span>'+(cnt?'<em>'+cnt+'</em>':"")+'<i aria-hidden="true">›</i></button><div class="lpx" hidden>'+inner+'</div></div>'};
   var nq=(p.q||[]).length,nh=(p.hd||[]).length;
   if(nq+nh){h+='<div class="lpxw"><button type="button" class="lpxb" data-x aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2.5-8-2v14c3-.5 6 0 8 2 2-2 5-2.5 8-2V4c-3-.5-6 0-8 2zM12 6v14"/></svg><span>'+(nq?"আয়াত":"")+(nq&&nh?" ও ":"")+(nh?"হাদিস":"")+' দেখুন</span><em>'+bn(nq+nh)+'</em><i aria-hidden="true">›</i></button><div class="lpx" hidden>';
    (p.q||[]).forEach(function(q){h+='<div class="lpqt" data-q="'+esc(q)+'"></div>'});
    (p.hd||[]).forEach(function(x){h+='<div class="lpqt"><small>হাদিসের মর্ম · <a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a></small><p>'+esc(x[2])+'</p></div>'});
    h+='</div></div>'}
+  var tfk=(p.tf||[]).slice();if(!tfk.length)(p.q||[]).forEach(function(q){tfk=tfk.concat(tfKeys(q))});tfk=tfk.slice(0,4);
+  if(tfk.length)h+=xbox("তাফসীর দেখুন",tfk.length>1?bn(tfk.length):"",'<div class="lpts" data-tfk="'+tfk.join(",")+'"></div>');
+  if(p.ex&&p.ex.length)h+=xbox("হাদিসের ব্যাখ্যা দেখুন","",'<div class="lpts">'+p.ex.map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'<small class="lpsm">আলেমগণের সাধারণ ব্যাখ্যার সারসংক্ষেপ। বিস্তারিত জানতে হাদিসের শরাহ বা কোনো আলেমের কাছ থেকে জেনে নাও।</small></div>');
   if(p.refs&&p.refs.length)h+='<p class="lpr">উৎস: '+p.refs.map(function(x){return'<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>'}).join(" · ")+'</p>';
   if(p.note)h+='<p class="lpn">'+esc(p.note)+'</p>';
   h+='</div><div class="lpf"><button type="button" class="lpb lpk'+(on?" on":"")+'" data-lk aria-pressed="'+on+'" aria-label="লাইক">'+IC.heart+'<span>'+count(p)+'</span></button><button type="button" class="lpb lpv'+(sv?" on":"")+'" data-sv aria-pressed="'+sv+'" aria-label="সেভ করো">'+IC.mark+'</button><button type="button" class="lpb" data-sh aria-label="শেয়ার">'+IC.share+'</button><a class="lpb src" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener noreferrer">উৎস'+IC.link+'</a></div></article>';
   return h};
- var hydrate=function(){[].forEach.call(fd.querySelectorAll("[data-q]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
+ var tfFill=function(){[].forEach.call(fd.querySelectorAll("[data-tfk]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
+  el.innerHTML='<p class="lpld">তাফসীর লোড হচ্ছে…</p>';var keys=el.dataset.tfk.split(",");
+  Promise.all(keys.map(lTafsir)).then(function(res){var h="";
+   var prev="";res.forEach(function(r,i){if(!r||r.t===prev)return;prev=r.t;var a=keys[i].split(":");
+    h+='<div class="lptf"><small>সূরা '+esc(SURA[+a[0]-1])+' '+bn(a[0])+':'+bn(a[1])+'</small>'+tfCut(r.t).split("\n").map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'<a href="https://quran.com/'+a[0]+':'+a[1]+'/tafsirs/'+r.slug+'" target="_blank" rel="noopener noreferrer">পুরো তাফসীর ↗</a><em>'+esc(r.n)+'</em></div>'});
+   var k0=keys[0].split(":");
+   el.innerHTML=h||'<p class="lpld">এই আয়াতের তাফসীর এখন পাওয়া যায়নি। <a href="https://quran.com/'+k0[0]+':'+k0[1]+'/tafsirs/'+TF[0]+'" target="_blank" rel="noopener noreferrer">Quran.com এ দেখো ↗</a></p>'})})};
+ var hydrate=function(){tfFill();[].forEach.call(fd.querySelectorAll("[data-q]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
   var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(el.dataset.q);if(!m){el.remove();return}var ch=+m[1],a=+m[2],b=+(m[3]||m[2]);
   lChapter(ch).then(function(c){var vs=(c.verses||[]).filter(function(v){return v.id>=a&&v.id<=b});if(!vs.length)throw 0;
    el.innerHTML='<small>কুরআন · সূরা '+esc(SURA[ch-1])+' '+bn(ch)+':'+bn(a)+(b>a?"-"+bn(b):"")+'</small><p>'+esc(vs.map(function(v){return(b>a?bn(v.id)+"। ":"")+v.translation}).join(" "))+'</p>'}).catch(function(){el.remove()})})};
