@@ -2260,14 +2260,15 @@ var PHCAP={
  hadith:["রাসূলুল্লাহ (সা.)-এর একটা সুন্নাহ আজ মেনে চলার চেষ্টা করো।","নিয়মিত ছোট আমলই আল্লাহর কাছে প্রিয়।","আজ কোনো একটা হাদিসের অর্থ জেনে নাও।"]};
 function lPhoto(topic){
  if(PHT.indexOf(topic)<0)topic=PHT[Math.floor(Math.random()*PHT.length)];
- var st=LPH[topic]||(LPH[topic]={list:null,n:Math.floor(Math.random()*5)});
+ /* the caption is chosen first; the photo is searched for that same caption (same position in the server's list) */
+ var cp=PHCAP[topic],ci=Math.floor(Math.random()*cp.length),st=LPH[topic+ci]||(LPH[topic+ci]={list:null,n:ci});
  /* the photo request keeps running in the background; a post waits for it only 3.5 seconds, so a slow answer never slows the whole feed */
  var get=st.list&&st.list.length?Promise.resolve(st.list):st.p||(st.p=lGet("/api/photos?topic="+topic+"&n="+st.n).then(function(j){var l=(j&&j.photos||[]).slice(),i,k,t;
-  for(i=l.length-1;i>0;i--){k=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[k];l[k]=t}st.list=l;st.n++;st.p=null;return l},function(e){st.p=null;throw e}));
+  for(i=l.length-1;i>0;i--){k=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[k];l[k]=t}st.list=l;st.n+=cp.length;st.p=null;return l},function(e){st.p=null;throw e}));
  var wait=new Promise(function(done,fail){setTimeout(function(){fail(0)},3500)});
  return Promise.race([get,wait]).then(function(l){var ph=null;while(l.length){ph=l.pop();if(!LSEEN["ph"+ph.id])break;ph=null}
-  if(!ph)throw 0;LSEEN["ph"+ph.id]=1;var cp=PHCAP[topic];
-  return{id:"ph"+ph.id,cat:topic,src:"ছবি",ref:"ফটো: "+ph.photographer,url:ph.url,text:cp[Math.floor(Math.random()*cp.length)],
+  if(!ph)throw 0;LSEEN["ph"+ph.id]=1;
+  return{id:"ph"+ph.id,cat:topic,src:"ছবি",ref:"ফটো: "+ph.photographer,url:ph.url,text:cp[ci],
    refs:[[ph.photographer+" · Pixabay",ph.url]],img:{u:ph.src,w:ph.w,h:ph.h,c:ph.c,alt:ph.alt}}})}
 function imgSrc(p){return p.img.u||""}
 function imgBlock(p){var w=p.img.w||1200,h=p.img.h||800;return'<figure class="lpim" data-zoom style="aspect-ratio:'+w+'/'+h+(p.img.c?';background:'+esc(p.img.c):'')+'"><img src="'+esc(imgSrc(p))+'" alt="'+esc(p.img.alt||"")+'" loading="lazy" decoding="async"></figure>'}
