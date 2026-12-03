@@ -2270,12 +2270,12 @@ function lPhoto(topic){
   return{id:"ph"+ph.id,cat:topic,src:"ছবি",ref:"ফটো: "+ph.photographer,url:ph.url,text:cp[Math.floor(Math.random()*cp.length)],
    refs:[[ph.photographer+" · Pixabay",ph.url]],img:{u:ph.src,w:ph.w,h:ph.h,c:ph.c,alt:ph.alt}}})}
 function imgSrc(p){return p.img.u||""}
-function imgBlock(p){var w=p.img.w||1200,h=p.img.h||800;return'<figure class="lpim" data-zoom style="aspect-ratio:'+w+'/'+h+(p.img.c?';background:'+esc(p.img.c):'')+'"><img src="'+esc(imgSrc(p))+'" alt="'+esc(p.img.alt||"")+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>'}
+function imgBlock(p){var w=p.img.w||1200,h=p.img.h||800;return'<figure class="lpim" data-zoom style="aspect-ratio:'+w+'/'+h+(p.img.c?';background:'+esc(p.img.c):'')+'"><img src="'+esc(imgSrc(p))+'" alt="'+esc(p.img.alt||"")+'" loading="lazy" decoding="async"></figure>'}
 function imgBlob(p){return fetch(imgSrc(p)).then(function(r){if(!r.ok)throw 0;return r.blob()})}
 function imgSave(p){imgBlob(p).then(function(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="111days-"+p.id+".jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);buzz(8)}).catch(function(){window.open(imgSrc(p),"_blank","noopener")})}
 function imgShare(p){imgBlob(p).then(function(b){var f=new File([b],"111days-"+p.id+".jpg",{type:b.type||"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else imgSave(p)}).catch(function(){var t=(p.text||"")+"\n"+(p.url||imgSrc(p));if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){})})}
 function imgZoom(p){var o=document.createElement("div"),kd;
- o.className="lbx";o.setAttribute("role","dialog");o.setAttribute("aria-label","ছবি");o.innerHTML='<button type="button" class="lbc" aria-label="বন্ধ করো">\u00D7</button><img alt="" referrerpolicy="no-referrer">';
+ o.className="lbx";o.setAttribute("role","dialog");o.setAttribute("aria-label","ছবি");o.innerHTML='<button type="button" class="lbc" aria-label="বন্ধ করো">\u00D7</button><img alt="">';
  var im=o.querySelector("img");im.src=imgSrc(p);im.alt=p.img.alt||"";
  var cl=function(){o.remove();document.removeEventListener("keydown",kd)};kd=function(e){if(e.key==="Escape")cl()};o.onclick=cl;document.addEventListener("keydown",kd);document.body.appendChild(o)}
 function imgHydrate(root){root=root||document;
