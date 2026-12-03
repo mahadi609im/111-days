@@ -2261,9 +2261,11 @@ var PHCAP={
 function lPhoto(topic){
  if(PHT.indexOf(topic)<0)topic=PHT[Math.floor(Math.random()*PHT.length)];
  var st=LPH[topic]||(LPH[topic]={list:null,n:Math.floor(Math.random()*5)});
- var get=st.list&&st.list.length?Promise.resolve(st.list):lGet("/api/photos?topic="+topic+"&n="+st.n).then(function(j){var l=(j&&j.photos||[]).slice(),i,k,t;
-  for(i=l.length-1;i>0;i--){k=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[k];l[k]=t}st.list=l;st.n++;return l});
- return get.then(function(l){var ph=null;while(l.length){ph=l.pop();if(!LSEEN["ph"+ph.id])break;ph=null}
+ /* the photo request keeps running in the background; a post waits for it only 3.5 seconds, so a slow answer never slows the whole feed */
+ var get=st.list&&st.list.length?Promise.resolve(st.list):st.p||(st.p=lGet("/api/photos?topic="+topic+"&n="+st.n).then(function(j){var l=(j&&j.photos||[]).slice(),i,k,t;
+  for(i=l.length-1;i>0;i--){k=Math.floor(Math.random()*(i+1));t=l[i];l[i]=l[k];l[k]=t}st.list=l;st.n++;st.p=null;return l},function(e){st.p=null;throw e}));
+ var wait=new Promise(function(done,fail){setTimeout(function(){fail(0)},3500)});
+ return Promise.race([get,wait]).then(function(l){var ph=null;while(l.length){ph=l.pop();if(!LSEEN["ph"+ph.id])break;ph=null}
   if(!ph)throw 0;LSEEN["ph"+ph.id]=1;var cp=PHCAP[topic];
   return{id:"ph"+ph.id,cat:topic,src:"ছবি",ref:"ফটো: "+ph.photographer,url:ph.url,text:cp[Math.floor(Math.random()*cp.length)],
    refs:[[ph.photographer+" · Pixabay",ph.url]],img:{u:ph.src,w:ph.w,h:ph.h,c:ph.c,alt:ph.alt}}})}
