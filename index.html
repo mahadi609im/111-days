@@ -369,6 +369,15 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 @media (max-width:359px){.xms{gap:6px}.xms small{font-size:9.5px}}
 .xms .got{color:var(--ink);border:1px solid rgba(var(--mR),.5);background:none}
 .xms li:not(.got) svg{stroke:var(--mute)}
+/* same light as the mission path: a soft sweep over reached ones, a ring around the next one */
+.xms li{position:relative}
+.xms .got{overflow:hidden}
+.xms .got::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-120%) skewX(-18deg);animation:xsw 3.4s ease-in-out infinite}
+.xms .got:nth-child(2n)::after{animation-delay:.8s}.xms .got:nth-child(3n)::after{animation-delay:1.6s}
+@keyframes xsw{0%{transform:translateX(-120%) skewX(-18deg)}45%,100%{transform:translateX(330%) skewX(-18deg)}}
+.xms .nx::before{content:"";position:absolute;inset:-1px;border:2px solid var(--mM);border-radius:inherit;pointer-events:none;animation:xnx 2s ease-out infinite}
+@keyframes xnx{0%{opacity:.95;transform:scale(1)}75%,100%{opacity:0;transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.xms .got::after,.xms .nx::before{animation:none;display:none}}
 .xms .got svg{opacity:1;stroke-width:2.2;fill:color-mix(in srgb,var(--ic) 10%,transparent);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ic) 55%,transparent))}
 
 /* popups */
@@ -834,15 +843,21 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 .lptf a,.lpld a{color:var(--em);font-size:12.5px;font-weight:600;text-decoration:none}
 .lpld{margin:8px 0;font-size:13px;color:var(--mute)}
 .lpsm{display:block;margin-top:2px;font-size:11px;line-height:1.6;color:var(--mute)}
-/* mission path: milestone tiles are glossy purple, no ring, no star */
-.nd.ms .mr1,.nd.ms .spk{display:none}
-.nd.ms:not(.lock) .dp{fill:#581c87!important}
-.nd.ms:not(.lock) .lv{fill:url(#gPur)!important;stroke:none}
-.nd.ms:not(.lock) .sh{opacity:.55!important;stroke:#fff;stroke-opacity:.6}
-.nd.ms:not(.lock) .mi{stroke:#fff;stroke-width:2.2;fill:rgba(255,255,255,.22);filter:drop-shadow(0 1px 2px rgba(60,10,100,.55))}
-.nd.ms.lock .dp{fill:#2e1065!important;fill-opacity:.8}
-.nd.ms.lock .lv{fill:#3b1a63!important;stroke:none}
-.nd.ms.lock .mi{stroke:rgba(216,180,254,.75);fill:none;opacity:.8}
+/* mission path: milestone = a bigger version of the normal tile (one glossy colour, own colour per milestone, plain icon); locked = the normal lock */
+.nd.ms .mr1,.nd.ms .spk,.nd.ms .mc{display:none}
+.nd.ms:not(.lock) .dp{fill:var(--gd)!important}
+.nd.ms:not(.lock) .lv{fill:var(--g)!important;stroke:none}
+.nd.ms:not(.lock) .sh{opacity:.4!important;stroke:#fff;stroke-opacity:1}
+.nd.ms:not(.lock) .mi{stroke:var(--ico);stroke-width:2.3;fill:color-mix(in srgb,var(--ico) 18%,transparent);filter:none;animation:none}
+.nd.ms.lock .dp{fill:var(--lkd)!important;fill-opacity:1}
+.nd.ms.lock .lv{fill:var(--lkf)!important;stroke:none}
+.nd.ms.sel.lock .lv{stroke:none}
+/* milestones: a soft light passes over reached ones now and then, the next one breathes quietly */
+.nd .gl{pointer-events:none;animation:glint 3.4s ease-in-out infinite}
+@keyframes glint{0%{transform:translateX(0)}45%,100%{transform:translateX(72px)}}
+.nd .nxr{fill:none;stroke:var(--mM);stroke-width:2.6;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:nxr 2s ease-out infinite}
+@keyframes nxr{0%{opacity:.95;transform:scale(.95)}75%,100%{opacity:0;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.nd .gl{animation:none;display:none}.nd .nxr{animation:none;display:none}}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1878,6 +1893,8 @@ function nodeArt(w){var d=tileD(w),h=w/2;return'<path class="dp" d="'+d+'" trans
 function drawNext(n){var nx=0;for(var i=0;i<MSJ.length;i++)if(MSJ[i]>n){nx=MSJ[i];break}
  var left=nx-n;$("nxt").innerHTML=nx?'<div><span>Next achievement <b>'+nx+' days</b></span><span>'+left+' to go</span></div><span class="bar"><i style="width:'+Math.round(n/nx*100)+'%"></i></span>':'<div><span><b>All achievements reached</b>, Alhamdulillah</span></div>'}
 var PTIP="Tap a step to see its day.";
+function msTone(hex){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,mix=function(k,t){return"#"+[r,g,b].map(function(v){return("0"+Math.round(v+(t-v)*k).toString(16)).slice(-2)}).join("")};
+ return{t:mix(.14,255),b:mix(.16,0),d:mix(.46,0),ico:(.2126*r+.7152*g+.0722*b)/255>.74?"#2b1800":"#fff"}}
 function drawPath(){$("ptip").textContent=PTIP;var tn=dayNo(today),last=0,k,STEP=52,X0=30,MY=34,AM=7,W=X0*2+(T-1)*STEP,an=!drawPath.d;
  for(var q=1;q<=tn;q++){if(brk(add(D.start,q-1)))last=q}
  var reset=last===tn,startNo=reset?tn+1:last+1,S=reset?0:tn-startNo,tdone=state(today)==="ok";
@@ -1888,13 +1905,14 @@ function drawPath(){$("ptip").textContent=PTIP;var tn=dayNo(today),last=0,k,STEP
  for(j=2;j<=T;j++)all+=seg(j-1,j);
  if(S>=1){prog="M"+xs(1)+" "+ys(1);for(j=2;j<=S+1;j++)prog+=seg(j-1,j)}
  var h='<svg width="'+W+'" height="76" viewBox="0 0 '+W+' 76" class="'+(an?"anim":"")+'" role="img" aria-label="Streak path"><path class="stem" d="'+all+'"/>'+(prog?'<path class="stem2" pathLength="1" d="'+prog+'"/><path class="stem3" pathLength="1" d="'+prog+'"/>':'');
+ var n0=S+(tdone?1:0),nxm=0;for(j=0;j<MSJ.length;j++)if(MSJ[j]>n0){nxm=MSJ[j];break}
  for(j=1;j<=T;j++){var s,txt=String(j),dk="";
   if(j<=S){dk=add(D.start,startNo+j-2);s=ds(dk)}
   else if(j===S+1){s=(!reset&&tdone)?"ok":"cur";dk=reset?add(today,1):today}
   else s="lock";
   if(s==="lock")txt="";var ico=s==="ok"?"M6 12.5l4 4L18 8":s==="part"?"M12 5.5v8M12 18.5h.01":"";
-  var ms=MSJ.indexOf(j)>-1,w=s==="cur"?34:30,cap=s==="cur"?"TODAY":"";
-  h+='<g class="nd '+s+(ms?" ms":"")+'" data-j="'+j+'" data-s="'+s+'" data-k="'+dk+'" transform="translate('+xs(j)+' '+ys(j)+')"><g class="pop" style="animation-delay:'+(an?Math.min(j,45)*14:0)+'ms"><g class="zm"><circle r="24" fill="transparent"/>'+(ms?'<path class="mr1" d="'+tileD(w+9)+'" transform="translate(0 1.5)"/>':'')+(s==="cur"?'<path class="halo" d="'+tileD(w+8)+'"/>':'')+nodeArt(w)+(ms?'<circle class="mc" r="'+(w*.36).toFixed(1)+'"/><g class="mi" style="--ic:'+MSC[j]+'" transform="scale('+(w/27).toFixed(2)+') translate(-12 -12)">'+MSI[j][1]+'</g>':s==="lock"?'<g class="lk"><path class="ar" d="M-3.6-1V-2.6a3.6 3.6 0 017.2 0V-1"/><path class="bd" d="M-3-1.5H5.4Q7-1.5 7 .1V3Q7 7 3 7H-5.4Q-7 7-7 5.4V2.5Q-7-1.5-3-1.5Z"/><circle cx="0" cy="2.7" r="1.5"/></g>':(ico?'<g class="ic" transform="scale('+(s==="part"?.85:.62)+') translate(-12 -12)"><path d="'+ico+'"/></g>':'<text y="0">'+txt+'</text>'))+''+(ms&&j<=S+(tdone?1:0)?'<path class="spk" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform="translate('+(w/2+1)+' '+(-w/2-1)+')"/>':'')+'</g>'+(cap?'<text class="cap" y="'+(w/2+15)+'">'+cap+'</text>':'')+'</g></g>'}
+  var ms=MSJ.indexOf(j)>-1,w=ms?(s==="cur"?36:38):(s==="cur"?34:30),cap=s==="cur"?"TODAY":"",msx=ms&&s!=="lock"?msTone(MSC[j]):null;
+  h+='<g class="nd '+s+(ms?" ms":"")+'" data-j="'+j+'" data-s="'+s+'" data-k="'+dk+'"'+(msx?' style="--g:url(#gm'+j+');--gd:'+msx.d+';--ico:'+msx.ico+'"':'')+' transform="translate('+xs(j)+' '+ys(j)+')">'+(msx?'<defs><linearGradient id="gm'+j+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+msx.t+'"/><stop offset="1" stop-color="'+msx.b+'"/></linearGradient><clipPath id="cg'+j+'"><path d="'+tileD(w)+'"/></clipPath><linearGradient id="gg'+j+'"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>':'')+'<g class="pop" style="animation-delay:'+(an?Math.min(j,45)*14:0)+'ms"><g class="zm"><circle r="24" fill="transparent"/>'+(ms?'<path class="mr1" d="'+tileD(w+9)+'" transform="translate(0 1.5)"/>':'')+(s==="cur"?'<path class="halo" d="'+tileD(w+8)+'"/>':'')+(ms&&s==="lock"&&j===nxm?'<path class="nxr" d="'+tileD(w+8)+'"/>':'')+nodeArt(w)+(msx?'<g clip-path="url(#cg'+j+')"><g transform="rotate(18)"><rect class="gl" x="'+(-w*.9).toFixed(1)+'" y="'+(-w).toFixed(1)+'" width="'+(w*.5).toFixed(1)+'" height="'+(w*2).toFixed(1)+'" fill="url(#gg'+j+')" style="animation-delay:'+((j*37)%45/10).toFixed(1)+'s"/></g></g>':'')+(ms&&s!=="lock"?'<g class="mi" style="--ic:'+MSC[j]+'" transform="scale('+(w*.62/24).toFixed(3)+') translate(-12 -12)">'+MSI[j][1]+'</g>':s==="lock"?'<g class="lk"'+(ms?' transform="scale('+(w/30).toFixed(2)+')"':'')+'><path class="ar" d="M-3.6-1V-2.6a3.6 3.6 0 017.2 0V-1"/><path class="bd" d="M-3-1.5H5.4Q7-1.5 7 .1V3Q7 7 3 7H-5.4Q-7 7-7 5.4V2.5Q-7-1.5-3-1.5Z"/><circle cx="0" cy="2.7" r="1.5"/></g>':(ico?'<g class="ic" transform="scale('+(s==="part"?.85:.62)+') translate(-12 -12)"><path d="'+ico+'"/></g>':'<text y="0">'+txt+'</text>'))+''+(ms&&j<=S+(tdone?1:0)?'<path class="spk" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform="translate('+(w/2+1)+' '+(-w/2-1)+')"/>':'')+'</g>'+(cap?'<text class="cap" y="'+(w/2+15)+'">'+cap+'</text>':'')+'</g></g>'}
  h+='</svg>';
  var p=$("path"),sl=p.scrollLeft;p.innerHTML=h;
  if(an){drawPath.d=1;p.scrollLeft=Math.max(0,xs(S+1)-p.clientWidth/2)}else p.scrollLeft=sl}
@@ -2402,12 +2420,13 @@ clock();setInterval(clock,1000);
 
   /* ---------- 5. milestones (Journal tab) ---------- */
   function drawMilestones() {
-    var h = streakHistory(), got = 0;
+    var h = streakHistory(), got = 0, nxt = 0;
     $("xms").innerHTML = MSJ.map(function (m) {
       var done = h.best >= m;
       if (done) got++;
-      var name = MSI[m][0], label = name + ": " + m + "-day streak, " + (done ? "achieved" : "not achieved yet");
-      return '<li class="' + (done ? "got" : "") + '" style="--ic:' + MSC[m] + '" title="' + label + '"><svg viewBox="0 0 24 24" role="img" aria-label="' + label + '">' + MSI[m][1] + "</svg><small>" + (done ? dateText(h.reached[m]) : name) + "</small></li>";
+      var name = MSI[m][0], label = done ? name + ": " + m + "-day streak, achieved" : "Locked: " + m + "-day streak";
+      var art = done ? MSI[m][1] : '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>';
+      return '<li class="' + (done ? "got" : (!nxt++ ? "nx" : "")) + '" style="--ic:' + MSC[m] + '" title="' + label + '"><svg viewBox="0 0 24 24" role="img" aria-label="' + label + '">' + art + "</svg><small>" + (done ? dateText(h.reached[m]) : m + " days") + "</small></li>";
     }).join("");
     $("xmsn").textContent = got + " of " + MSJ.length + " done";
     learnInit(); renderDeck(); $("xcn").textContent = bn(doneDays()) + " / " + bn(T);
