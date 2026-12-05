@@ -1737,6 +1737,11 @@ CURATED.forEach(function(p){if(EX[p.id])p.ex=EX[p.id]});
 var TF=[{id:166,slug:"bn-tafsir-abu-bakr-zakaria",n:"তাফসীর আবু বকর জাকারিয়া · বাদশাহ ফাহাদ কুরআন প্রিন্টিং কমপ্লেক্স"},{id:165,slug:"bn-tafsir-ahsanul-bayaan",n:"তাফসীর আহসানুল বায়ান · বায়ান ফাউন্ডেশন"},{id:164,slug:"bn-tafseer-ibn-e-kaseer",n:"তাফসীর ইবনে কাসীর · তাওহীদ পাবলিকেশন্স"},{id:381,slug:"bn-tafisr-fathul-majid",n:"তাফসীর ফাতহুল মাজীদ"},{id:0,slug:"bengali-mokhtasar",n:"সংক্ষিপ্ত তাফসীর (বাংলা মুখতাসার)"}],LT={};
 function tfKeys(k){var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(k),out=[],i;if(!m)return out;for(i=+m[2];i<=+(m[3]||m[2])&&out.length<4;i++)out.push(m[1]+":"+i);return out}
 function tfClean(t){return String(t).replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|h\d|li)>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/[ \t]+/g," ").replace(/\s*\n\s*/g,"\n").trim()}
+/* only Bangla is shown: Arabic words are taken out, and a line that is mostly English is dropped; the Bangla words themselves are never changed */
+function tfBn(t){return String(t).split("\n").map(function(l){
+  l=l.replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\uFD3E\uFD3F]+/g," ").replace(/[\(\[\{﴿﴾][\s\u200c\u200d,;:।.\-–]*[\)\]\}]/g," ").replace(/[ \t]+/g," ").trim();
+  var bc=(l.match(/[\u0980-\u09FF]/g)||[]).length,lc=(l.match(/[A-Za-z]/g)||[]).length;
+  return(bc>=8&&lc<=bc*.2)?l:""}).filter(Boolean).join("\n")}
 function tfCut(t){if(t.length<=760)return t;var c=t.slice(0,760),k=Math.max(c.lastIndexOf("।"),c.lastIndexOf("\n"));return(k>380?c.slice(0,k+1):c)+" …"}
 function tfText(j){return j&&((j.tafsir&&j.tafsir.text)||(j.tafsirs&&j.tafsirs[0]&&j.tafsirs[0].text)||j.text||(j.ayahs&&j.ayahs[0]&&j.ayahs[0].text))||""}
 /* official Quran.com API and two copies of the open tafsir_api dataset are asked at the same time; the first good answer wins.
@@ -1749,7 +1754,7 @@ function lTafsir(key){if(LT[key])return LT[key];var a=key.split(":");
   var urls=["api/tafsir?ed="+ed.slug+"&key="+key];if(ed.id)urls.push("https://api.quran.com/api/v4/tafsirs/"+ed.id+"/by_ayah/"+key,"https://api.qurancdn.com/api/qdc/tafsirs/"+ed.id+"/by_ayah/"+key,"https://api.quran.com/api/qdc/tafsirs/"+ed.id+"/by_ayah/"+key,"https://api.quran.com/api/v4/quran/tafsirs/"+ed.id+"?verse_key="+key);
   urls.push("https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/"+path,"https://fastly.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/"+path,"https://gcore.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/"+path,"https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/"+path,"https://cdn.statically.io/gh/spa5k/tafsir_api/main/tafsir/"+path,"https://rawcdn.githack.com/spa5k/tafsir_api/main/tafsir/"+path,"https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/"+path.replace(/\.json$/,".min.json"));
   return firstOk(urls.map(function(u){
-   return lFetchT(u).then(function(j){var x=tfClean(tfText(j));var bc=(x.match(/[ঀ-৿]/g)||[]).length;if(x.length<20||bc<x.replace(/[\s\d\W]/g,"").length*.5)throw 0;return{t:x,n:ed.n,slug:ed.slug,id:ed.id}})})).catch(function(){return tryEd(i+1)})};
+   return lFetchT(u).then(function(j){var x=tfBn(tfClean(tfText(j)));var bc=(x.match(/[ঀ-৿]/g)||[]).length;if(x.length<20||bc<x.replace(/[\s\d\W]/g,"").length*.5)throw 0;return{t:x,n:ed.n,slug:ed.slug,id:ed.id}})})).catch(function(){return tryEd(i+1)})};
  var pr=tryEd(0).then(function(r){if(!r)delete LT[key];return r},function(){delete LT[key];return null});
  return LT[key]=pr}
 var LQ={};
