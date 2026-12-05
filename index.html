@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>111 Days</title>
+<title>100 Days</title>
 <link rel="icon" id="fav" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f131a'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#090b0f;--card:#0f131a;--tile:#151a23;--ink:#eef4f2;--mute:#8a9a96;--line:#15352d;--em:#10b981;--emr:16,185,129;--ok:#10b981;--or:#f59e0b;--orr:245,158,11;--red:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -372,12 +372,8 @@ details summary::-webkit-details-marker{display:none}details summary::after{cont
 /* same light as the mission path: a soft sweep over reached ones, a ring around the next one */
 .xms li{position:relative}
 .xms .got{overflow:hidden}
-.xms .got::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-120%) skewX(-18deg);animation:xsw 3.4s ease-in-out infinite}
-.xms .got:nth-child(2n)::after{animation-delay:.8s}.xms .got:nth-child(3n)::after{animation-delay:1.6s}
-@keyframes xsw{0%{transform:translateX(-120%) skewX(-18deg)}45%,100%{transform:translateX(330%) skewX(-18deg)}}
-.xms .nx::before{content:"";position:absolute;inset:-1px;border:2px solid var(--mM);border-radius:inherit;pointer-events:none;animation:xnx 2s ease-out infinite}
-@keyframes xnx{0%{opacity:.95;transform:scale(1)}75%,100%{opacity:0;transform:scale(1.14)}}
-@media (prefers-reduced-motion:reduce){.xms .got::after,.xms .nx::before{animation:none;display:none}}
+.xms .got::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.07) 40%,transparent 41%)}
+.xms .got{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.2)}
 .xms .got svg{opacity:1;stroke-width:2.2;fill:color-mix(in srgb,var(--ic) 10%,transparent);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ic) 55%,transparent))}
 
 /* popups */
@@ -855,23 +851,43 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 /* milestones: a soft light passes over reached ones now and then, the next one breathes quietly */
 .nd .gl{pointer-events:none;animation:glint 3.4s ease-in-out infinite}
 @keyframes glint{0%{transform:translateX(0)}45%,100%{transform:translateX(72px)}}
-.nd .nxr{fill:none;stroke:var(--mM);stroke-width:2.6;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:nxr 2s ease-out infinite}
-@keyframes nxr{0%{opacity:.95;transform:scale(.95)}75%,100%{opacity:0;transform:scale(1.4)}}
-@media (prefers-reduced-motion:reduce){.nd .gl{animation:none;display:none}.nd .nxr{animation:none;display:none}}
+@media (prefers-reduced-motion:reduce){.nd .gl{animation:none;display:none}}
+/* mission path: success / warning tiles use the theme blue (like today); only the icon is green / amber */
+.nd.ok:not(.ms) .dp,.nd.part:not(.ms) .dp{fill:#1d4ed8}
+.nd.ok:not(.ms) .lv,.nd.part:not(.ms) .lv{fill:url(#gCur)}
+.nd.ok:not(.ms) .ic{stroke:#4ade80;stroke-width:3.2;filter:drop-shadow(0 0 3px rgba(74,222,128,.6))}
+.nd.part:not(.ms) .ic{stroke:#fde047;stroke-width:3.2;filter:drop-shadow(0 0 3px rgba(253,224,71,.6))}
+/* mission path: stronger draw-in. The line draws day by day, the view travels with it, tiles bounce in as it reaches them */
+.anim .stem2,.anim .stem3{animation:grow 1.3s linear forwards}
+.anim .pop{opacity:0;animation:pop .6s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.15) translateY(8px)}55%{opacity:1}100%{opacity:1;transform:none}}
+/* milestones: dark cards, only a very light blend of the milestone colour and a faint reflection */
+.xms .got{--ic2:color-mix(in srgb,var(--ic) 55%,#a855f7);--ic2:oklch(from var(--ic) l c calc(h + 50));border-color:color-mix(in srgb,var(--ic) 32%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--ic) 11%,transparent) 0,color-mix(in srgb,var(--ic2) 7%,transparent) 60%,transparent 100%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.28)}
+.xms .got::after{border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.13) 0,rgba(255,255,255,.06) 35%,transparent 80%)}
+.xms .got small{color:var(--ink);font-weight:500}
+.xms .got svg{stroke:var(--ic);fill:color-mix(in srgb,var(--ic) 10%,transparent);filter:drop-shadow(0 0 2px color-mix(in srgb,var(--ic) 35%,transparent))}
+/* feeling an urge: the steps follow the timer, so it is a guided path (same design before it starts) */
+.urge .tl .st{transition:opacity .3s,color .3s}
+.urge .tl .st.up{opacity:.5}
+.urge .tl .st.cur{font-weight:700}
+.urge .tl .st.cur::after{box-shadow:0 0 0 3px rgba(var(--emr),.28),0 0 10px rgba(var(--emr),.55)}
+.urge .tl .st.dn{opacity:.62}
+.urge .tl .st.dn::after{content:"\2713";display:grid;place-items:center;color:var(--onem,#fff);font:800 9px/1 system-ui}
+@media (prefers-reduced-motion:reduce){.urge .tl .st{transition:none}}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gOk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient><linearGradient id="gPart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--mL)"/><stop offset=".5" style="stop-color:var(--mM)"/><stop offset="1" style="stop-color:var(--mD)"/></linearGradient><linearGradient id="gBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="gVine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="52"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gTh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gBonus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient><linearGradient id="gSm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p1)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient></defs></svg>
-<div class="tbar"><span><span id="dl">Day</span> <b id="hd">1</b> of 111</span><span class="tm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span style="font-weight:500">Next day in</span><code id="cd">--:--:--</code></span></div>
+<div class="tbar"><span><span id="dl">Day</span> <b id="hd">1</b> of 100</span><span class="tm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span style="font-weight:500">Next day in</span><code id="cd">--:--:--</code></span></div>
 <main>
-<header><div style="display:flex;align-items:center"><b>111 <em>Days</em></b></div><div style="display:flex;align-items:center;gap:8px"><button class="dm on" id="dmo" hidden aria-label="Exit demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="dml">Exit demo</span></button><button type="button" class="arr" id="xrb" aria-label="Reminders" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--em)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/></svg></button><button class="arr" id="sos" aria-label="Urge help" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--or)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></button></div></header>
+<header><div style="display:flex;align-items:center"><b>100 <em>Days</em></b></div><div style="display:flex;align-items:center;gap:8px"><button class="dm on" id="dmo" hidden aria-label="Exit demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.9l12-7.5a1 1 0 000-1.8l-12-7.5A1 1 0 007 4.5z"/></svg><span id="dml">Exit demo</span></button><button type="button" class="arr" id="xrb" aria-label="Reminders" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--em)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8M10 21h4"/></svg></button><button class="arr" id="sos" aria-label="Urge help" style="margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--or)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></button></div></header>
 
 
 
 <section data-p="today">
 
 
-<div class="card" id="stk"><h2 style="margin-bottom:4px">Your streak <span><span class="n" id="pc">0</span><small>/111 days</small></span></h2><div class="path" id="path"></div><div class="nxt" id="nxt"></div><div class="prow"><div class="tiny" id="ptip">Tap a step to see its day.</div><button type="button" class="xcb" id="xcb" aria-label="Comeback"><svg class="xring" viewBox="0 0 40 40" aria-hidden="true"><circle class="xtrack" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="92 208" stroke-dashoffset="-4"/><circle class="xtrack" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="92 208" stroke-dashoffset="-104"/><circle class="xtrack" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="92 208" stroke-dashoffset="-204"/><circle class="xfill" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="0 300" stroke-dashoffset="-4"/><circle class="xfill" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="0 300" stroke-dashoffset="-104"/><circle class="xfill" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="0 300" stroke-dashoffset="-204"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 002.5 2.5z"/></svg></button></div><div id="xny"><span class="xic" data-icon="heart" style="--c:#a855f7" aria-hidden="true"></span><div class="rmd"><b>A gentle reminder</b><p>&ldquo;Do not lose hope in the mercy of Allah.&rdquo; <span>(Quran 39:53)</span></p></div></div></div>
+<div class="card" id="stk"><h2 style="margin-bottom:4px">Your streak <span><span class="n" id="pc">0</span><small>/100 days</small></span></h2><div class="path" id="path"></div><div class="nxt" id="nxt"></div><div class="prow"><div class="tiny" id="ptip">Tap a step to see its day.</div><button type="button" class="xcb" id="xcb" aria-label="Comeback"><svg class="xring" viewBox="0 0 40 40" aria-hidden="true"><circle class="xtrack" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="92 208" stroke-dashoffset="-4"/><circle class="xtrack" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="92 208" stroke-dashoffset="-104"/><circle class="xtrack" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="92 208" stroke-dashoffset="-204"/><circle class="xfill" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="0 300" stroke-dashoffset="-4"/><circle class="xfill" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="0 300" stroke-dashoffset="-104"/><circle class="xfill" cx="20" cy="20" r="18" pathLength="300" stroke-dasharray="0 300" stroke-dashoffset="-204"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 002.5 2.5z"/></svg></button></div><div id="xny"><span class="xic" data-icon="heart" style="--c:#a855f7" aria-hidden="true"></span><div class="rmd"><b>A gentle reminder</b><p>&ldquo;Do not lose hope in the mercy of Allah.&rdquo; <span>(Quran 39:53)</span></p></div></div></div>
 
 
 
@@ -898,9 +914,9 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 
 </section>
 <section data-p="progress" hidden>
-<div class="card"><h2 style="justify-content:center">🏅 111 Days</h2>
+<div class="card"><h2 style="justify-content:center">🏅 100 Days</h2>
  <div class="rw"><svg class="pring" viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle id="rg" class="val" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/><circle id="rg2" class="shine" cx="60" cy="60" r="54" pathLength="326.7" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><b style="position:absolute;font-size:30px" id="rp">0%</b></div>
- <p class="tiny" style="font-size:14px"><span id="rt">0 / 111</span> Days Completed</p><p class="cs" style="text-align:center;margin:0">A day counts when all Mandatory tasks are done.</p></div>
+ <p class="tiny" style="font-size:14px"><span id="rt">0 / 100</span> Days Completed</p><p class="cs" style="text-align:center;margin:0">A day counts when all Mandatory tasks are done.</p></div>
 
 <div class="card">
  <div class="gh"><div class="daynav"><button type="button" class="step" id="pgp" aria-label="Earlier days"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="range"><span class="marks"><button type="button" data-pg="0" aria-label="Days 1 to 42"></button><button type="button" data-pg="1" aria-label="Days 43 to 84"></button><button type="button" data-pg="2" aria-label="Days 85 to 111"></button></span></div><button type="button" class="step" id="pgx" aria-label="Later days"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
@@ -953,7 +969,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 <div class="ov" id="ov"><div class="mb" id="mbx" role="dialog" aria-modal="true"></div></div>
 <div id="lg" hidden style="position:fixed;inset:0;z-index:100;background:rgba(5,8,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px">
  <div class="lgb">
-  <h3 style="margin:0 0 16px;font-size:20px">111-days challenge</h3>
+  <h3 style="margin:0 0 16px;font-size:20px">100-days challenge</h3>
   <div class="lgc"><input id="lem" type="email" autocomplete="email" inputmode="email" placeholder="Enter your email" aria-label="Email"><button id="lgo" aria-label="Continue" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   <div id="lsg"></div>
   <button id="dmv" class="dmv">View demo</button>
@@ -992,7 +1008,7 @@ var DEF7=[
 ["Speak well to myself","After each of the 5 prayers: 3 deep breaths and kind words. Say Alhamdulillah.","b"],
 ["Exercise","Push-ups and squats. Start small but do it daily.","b"],
 ["No uncontrolled phone use","No social media, no dramas, no movies.","r"]],OWN=["maha906im@gmail.com"];
-var T=111,D,KEY="m115b",ACC=null,sel,page=0,$=function(i){return document.getElementById(i)};
+var T=100,D,KEY="m115b",ACC=null,sel,page=0,$=function(i){return document.getElementById(i)};
 function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function toDate(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function add(k,n){var d=toDate(k);d.setDate(d.getDate()+n);return key(d)}
@@ -1180,9 +1196,9 @@ function drawGrid(){var P=42,a=page*P+1,b=Math.min(T,a+P-1),h="";[].forEach.call
  for(var j=a;j<=b;j++){if((j-1)%7===0)h+='<em class="wk">W'+(((j-1)/7|0)+1)+'</em>';var k=add(D.start,j-1),s=ds(k);h+='<span data-j="'+j+'" class="'+(s==="cur"?"":s)+(k===today&&s==="cur"?" tdy":"")+(k>today?" fut":"")+'" title="Day '+j+'">'+(k===today&&s==="cur"?"\u25b6":j)+'</span>'}
  $("grid").innerHTML=h;$("gtip").innerHTML=""}
 var LOCKED='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',UNLOCKED='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.5-1.5"/></svg>';
-var MSJ=[3,7,11,15,31,41,50,60,91,100,111];
+var MSJ=[3,7,11,15,31,41,50,60,91,100];
 /* each streak milestone has its own name and icon (drawn on a 24x24 grid) */
-var MSC={3:"#4ade80",7:"#fb923c",11:"#facc15",15:"#38bdf8",31:"#a78bfa",41:"#2dd4bf",50:"#f472b6",60:"#22d3ee",91:"#e879f9",100:"#fbbf24",111:"#fde047"};
+var MSC={3:"#4ade80",7:"#fb923c",11:"#facc15",15:"#38bdf8",31:"#a78bfa",41:"#2dd4bf",50:"#f472b6",60:"#22d3ee",91:"#e879f9",100:"#fbbf24"};
 var CARDS=[["h", "সব কাজের ফলাফল নিয়তের উপর নির্ভর করে।", "Bukhari & Muslim"],
  ["a", "নিশ্চয়ই কষ্টের সাথেই স্বস্তি আছে।", "Quran 94:6"],
  ["a", "আল্লাহ কাউকে তার সাধ্যের বাইরে দায়িত্ব দেন না।", "Quran 2:286"],
@@ -1230,7 +1246,7 @@ var CARDS=[["h", "সব কাজের ফলাফল নিয়তের �
  ["a", "ধৈর্য ধরো, অবিচল থাকো, প্রস্তুত থাকো এবং আল্লাহকে ভয় করো, যাতে তোমরা সফল হতে পারো।", "Quran 3:200"],
  ["h", "আল্লাহ কোমল এবং সব বিষয়ে কোমলতাকে ভালোবাসেন।", "Bukhari & Muslim"],
  ["a", "ধৈর্য ধরো। আল্লাহ সৎকর্মশীলদের প্রতিদান নষ্ট করেন না।", "Quran 11:115"],
- ["r", "আজকের অভ্যাসগুলোই ঠিক করছে, ১১১তম দিনে তুমি কেমন মানুষ হবে।", ""],
+ ["r", "আজকের অভ্যাসগুলোই ঠিক করছে, ১০০তম দিনে তুমি কেমন মানুষ হবে।", ""],
  ["a", "নিশ্চয়ই আল্লাহ তাদের সাথে আছেন, যারা তাঁকে ভয় করে এবং যারা সৎকর্ম করে।", "Quran 16:128"],
  ["h", "তোমাদের মধ্যে সেই উত্তম, যার চরিত্র সবচেয়ে সুন্দর।", "Bukhari & Muslim"],
  ["a", "হতে পারে তোমরা কোনো জিনিস অপছন্দ করছ, অথচ তা তোমাদের জন্য কল্যাণকর।", "Quran 2:216"],
@@ -1282,18 +1298,7 @@ var CARDS=[["h", "সব কাজের ফলাফল নিয়তের �
  ["a", "হে মুমিনগণ, তোমরা আল্লাহকে বেশি বেশি স্মরণ করো।", "Quran 33:41"],
  ["h", "পাঁচ ওয়াক্ত সালাত তোমাদের কারও দরজার সামনে বয়ে যাওয়া নদীর মতো, যাতে সে দিনে পাঁচবার গোসল করে। তার শরীরে কোনো ময়লা থাকতে পারে না।", "Bukhari & Muslim"],
  ["a", "আল্লাহকে বেশি বেশি স্মরণ করো, যাতে তোমরা সফল হতে পারো।", "Quran 62:10"],
- ["r", "আজ দিন যত ব্যস্তই হোক, সময়মতো সালাত আদায় করো।", ""],
- ["h", "যে দুই শীতল সালাত, ফজর ও আসর, আদায় করে সে জান্নাতে প্রবেশ করবে।", "Bukhari & Muslim"],
- ["h", "সদকা সম্পদ কমায় না।", "Muslim"],
- ["h", "প্রতিটি ভালো কাজই সদকা।", "Muslim"],
- ["r", "যা শুরু করেছ, তা শেষ করো। ১১১তম দিন তোমার অপেক্ষায় আছে।", ""],
- ["h", "ভালো কথা সদকা।", "Bukhari & Muslim"],
- ["h", "অপ্রয়োজনীয় বিষয় ছেড়ে দেওয়া একজন মানুষের ইসলামের সৌন্দর্যের অংশ।", "Tirmidhi"],
- ["h", "যে আমার উপর একবার দরূদ পাঠায়, আল্লাহ তার উপর দশবার রহমত পাঠান।", "Muslim"],
- ["h", "দুআই ইবাদত।", "Tirmidhi & Abu Dawud"],
- ["h", "মানুষ মারা গেলে তার আমল বন্ধ হয়ে যায়, তিনটি ছাড়া: সদকায়ে জারিয়া, উপকারী ইলম, এবং নেক সন্তান যে তার জন্য দুআ করে।", "Muslim"],
- ["h", "যে ভালো কাজের পথ দেখায়, সে ওই কাজ যে করে তার সমান সওয়াব পায়।", "Muslim"],
- ["r", "তুমি ১১১তম দিনে পৌঁছে গেছ। আলহামদুলিল্লাহ। চলতে থাকো, আর আল্লাহকে সবার আগে রাখো।", ""]];
+ ["r", "তুমি ১০০তম দিনে পৌঁছে গেছ। আলহামদুলিল্লাহ। চলতে থাকো, আর আল্লাহকে সবার আগে রাখো।", ""]];
 /* the n-th finished day unlocks card n */
 /* a day earns a card as soon as one Mandatory task is done */
 function cardDay(r){var y=false;if(r)miss().forEach(function(m){if(m.m==="r"&&r.c[m.id])y=true});return y}
@@ -1316,7 +1321,7 @@ function renderDeck(){var box=$("xdk");if(!box)return;var have=doneDays(),seen=s
  for(n=1;n<=have;n++)if(n>seen)fresh++;
  for(n=1;n<=have;n++)if(DECKF==="all"||CARDS[n-1][0]===DECKF)items.push(n);
  if(!have)msg="প্রতিদিন অন্তত একটি Mandatory কাজ করলে একটা করে নতুন কার্ড আনলক হবে।";
- else if(have>=T)msg="সবগুলো ১১১টি কার্ড সংগ্রহ হয়েছে। আলহামদুলিল্লাহ।";
+ else if(have>=T)msg="সবগুলো ১০০টি কার্ড সংগ্রহ হয়েছে। আলহামদুলিল্লাহ।";
  else msg="কার্ড "+bn(have+1)+(cardDay(D.days[today])?" আনলক হবে আগামীকাল একটি Mandatory কাজ করলে।":" আনলক করতে আজ অন্তত একটি Mandatory কাজ করো।")+(fresh?" নতুন "+bn(fresh)+"টি কার্ড দেখা বাকি।":"");
  var h='<div class="dkh bnf"><b>'+bn(have)+'</b><span>টি কার্ড সংগ্রহ হয়েছে</span><em>মোট '+bn(T)+'</em></div>'+
   '<p class="albm bnf">'+msg+'</p>'+
@@ -1385,7 +1390,7 @@ var LX=[
 ["r","প্রলোভন এলে জায়গা বদলাও, পানি খাও, ওযু করো। প্রথম দশ মিনিট পার করলেই সহজ হয়।",""],
 ["r","নিজের ভুল লিখে রাখো। যা লেখা থাকে, তা থেকে শেখা যায়।",""],
 ["r","আজ মা-বাবাকে একটা ফোন করো।",""],
-["r","ধীরে চললেও থেমো না। ১১১ দিন এক পা এক পা করেই পূর্ণ হয়।",""],
+["r","ধীরে চললেও থেমো না। ১০০ দিন এক পা এক পা করেই পূর্ণ হয়।",""],
 ["r","ভুল হলে তাওবা করো, শিখো, আবার শুরু করো।",""],
 ["r","যা তোমার হাতে নেই, আল্লাহর ওপর ছেড়ে দাও। যা হাতে আছে, সেটা করো।",""],
 ["r","আজ কারও উপকার করো, কেউ না জানলেও।",""]];
@@ -1402,13 +1407,13 @@ var SURA=["আল-ফাতিহা","আল-বাকারা","আলে ই
 /* fallback posts, used only when the live sources can not be reached */
 var LEARN=[
 {id:"a1",t:"ayah",src:"কুরআন",ref:"সূরা ইনশিরাহ ৯৪:৫-৬",url:"https://quran.com/94/5-6",ar:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",text:"নিশ্চয়ই কষ্টের সাথেই স্বস্তি আছে। নিশ্চয়ই কষ্টের সাথেই স্বস্তি আছে।"},
-{id:"r1",t:"article",src:"সহিহ বুখারি",ref:"হাদিস ১",url:"https://sunnah.com/bukhari:1",title:"নিয়ত: কাজের আগে মনকে ঠিক করা",body:["সহিহ বুখারির প্রথম হাদিসটিই নিয়ত নিয়ে: কাজের ফলাফল নিয়তের ওপর নির্ভর করে, আর প্রত্যেকে তা-ই পায় যা সে নিয়ত করে।","একই কাজ, যেমন সকালে উঠে পড়াশোনা, নিয়ত বদলালে অর্থ বদলে যায়। শুধু নম্বরের জন্য করলে এক রকম, আল্লাহর সন্তুষ্টি আর নিজের উন্নতির জন্য করলে আরেক রকম।","প্রতিদিন কাজ শুরুর আগে এক লাইনে নিজেকে বলো: আজ আমি কেন এটা করছি? এই ছোট অভ্যাসটাই ১১১ দিনের পথে সবচেয়ে বড় জ্বালানি হয়ে ওঠে।"]},
+{id:"r1",t:"article",src:"সহিহ বুখারি",ref:"হাদিস ১",url:"https://sunnah.com/bukhari:1",title:"নিয়ত: কাজের আগে মনকে ঠিক করা",body:["সহিহ বুখারির প্রথম হাদিসটিই নিয়ত নিয়ে: কাজের ফলাফল নিয়তের ওপর নির্ভর করে, আর প্রত্যেকে তা-ই পায় যা সে নিয়ত করে।","একই কাজ, যেমন সকালে উঠে পড়াশোনা, নিয়ত বদলালে অর্থ বদলে যায়। শুধু নম্বরের জন্য করলে এক রকম, আল্লাহর সন্তুষ্টি আর নিজের উন্নতির জন্য করলে আরেক রকম।","প্রতিদিন কাজ শুরুর আগে এক লাইনে নিজেকে বলো: আজ আমি কেন এটা করছি? এই ছোট অভ্যাসটাই ১০০ দিনের পথে সবচেয়ে বড় জ্বালানি হয়ে ওঠে।"]},
 {id:"h1",t:"hadith",src:"সহিহ বুখারি",ref:"হাদিস ৬১১৪",url:"https://sunnah.com/bukhari:6114",text:"প্রকৃত বীর সে নয়, যে কুস্তিতে অন্যকে হারায়। প্রকৃত বীর সে, যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।"},
 {id:"w1",t:"word",src:"কুরআন",ref:"সূরা বাকারা ২:৪৫",url:"https://quran.com/2/45",ar:"صَبْر",tr:"sabr · সবর",title:"ধৈর্য, নিজেকে ধরে রাখা",body:["আরবি সবর শব্দের মূল অর্থ আটকে রাখা। রাগ, অলসতা বা প্রলোভনের সামনে নিজেকে ধরে রাখাই সবর।","কুরআনে বলা হয়েছে: তোমরা ধৈর্য ও সালাতের মাধ্যমে সাহায্য চাও।"]},
 {id:"r2",t:"article",src:"সহিহ বুখারি",ref:"হাদিস ৬৪৬৪",url:"https://sunnah.com/bukhari:6464",title:"ছোট কিন্তু নিয়মিত",body:["রাসুলুল্লাহ (সা.) বলেছেন, আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, তা কম হলেও।","এর মানে বড় একদিনের চেয়ে ছোট প্রতিদিন বেশি মূল্যবান। দশ মিনিট পড়া, একটু জিকির, একটু ব্যায়াম। যা নিয়মিত হয়, সেটাই শিকড় গড়ে।","যেদিন মন চায় না, কাজটা ছোট করে ফেলো, কিন্তু বাদ দিও না। শুরু করাই অর্ধেক জয়।","এক দিন ছুটে গেলে আবার ফিরে এসো। হাল ছাড়ার চেয়ে ফিরে আসা অনেক বড় শক্তি।"]},
 {id:"a2",t:"ayah",src:"কুরআন",ref:"সূরা রা'দ ১৩:২৮",url:"https://quran.com/13/28",ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",text:"জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্তি লাভ করে।"},
 {id:"h2",t:"hadith",src:"সহিহ বুখারি",ref:"হাদিস ৬০১৮",url:"https://sunnah.com/bukhari:6018",text:"যে আল্লাহ ও আখিরাতে বিশ্বাস রাখে, সে যেন ভালো কথা বলে, অথবা চুপ থাকে।"},
-{id:"r3",t:"article",src:"কুরআন ও সহিহ বুখারি",ref:"সূরা আলাক ৯৬:১-৫, হাদিস ৫০২৭",url:"https://quran.com/96/1-5",title:"পড়ো: কুরআনের প্রথম নির্দেশ",body:["ওহির প্রথম শব্দ ছিল 'ইকরা', মানে 'পড়ো'। ইসলামে শেখা কোনো বাড়তি কাজ নয়, শুরুর নির্দেশ।","সূরা আলাকের প্রথম পাঁচ আয়াতে পড়া, কলম আর শেখানোর কথা এসেছে। আল্লাহ মানুষকে শিখিয়েছেন যা সে জানত না।","রাসুলুল্লাহ (সা.) বলেছেন, তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে ও শেখায়।","প্রতিদিন নতুন একটা কিছু শিখলে ১১১ দিনে অন্তত ১১১টা নতুন জিনিস জানা হয়।"]},
+{id:"r3",t:"article",src:"কুরআন ও সহিহ বুখারি",ref:"সূরা আলাক ৯৬:১-৫, হাদিস ৫০২৭",url:"https://quran.com/96/1-5",title:"পড়ো: কুরআনের প্রথম নির্দেশ",body:["ওহির প্রথম শব্দ ছিল 'ইকরা', মানে 'পড়ো'। ইসলামে শেখা কোনো বাড়তি কাজ নয়, শুরুর নির্দেশ।","সূরা আলাকের প্রথম পাঁচ আয়াতে পড়া, কলম আর শেখানোর কথা এসেছে। আল্লাহ মানুষকে শিখিয়েছেন যা সে জানত না।","রাসুলুল্লাহ (সা.) বলেছেন, তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে ও শেখায়।","প্রতিদিন নতুন একটা কিছু শিখলে ১০০ দিনে অন্তত ১০০টা নতুন জিনিস জানা হয়।"]},
 {id:"w2",t:"word",src:"কুরআন",ref:"সূরা তাহরিম ৬৬:৮",url:"https://quran.com/66/8",ar:"تَوْبَة",tr:"tawbah · তাওবা",title:"ফিরে আসা",body:["তাওবা শব্দের অর্থ ফিরে আসা। ভুল করে বসে থাকা নয়, ফিরে এসে আবার শুরু করাই তাওবা।","কুরআনে আল্লাহ বলেছেন: হে মুমিনগণ, তোমরা আল্লাহর কাছে খাঁটি তাওবা করো।"]},
 {id:"a3",t:"ayah",src:"কুরআন",ref:"সূরা বাকারা ২:২৮৬",url:"https://quran.com/2/286",ar:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",text:"আল্লাহ কারো ওপর তার সাধ্যের বাইরে দায়িত্ব চাপান না।"},
 {id:"r4",t:"article",src:"সহিহ বুখারি",ref:"হাদিস ৬৪১২",url:"https://sunnah.com/bukhari:6412",title:"ফোন আর অবসর সময়",body:["রাসুলুল্লাহ (সা.) বলেছেন, দুটি নিয়ামত নিয়ে অনেক মানুষ ক্ষতিগ্রস্ত হয়: সুস্থতা ও অবসর সময়।","ফোনে ঢুকে এক ঘণ্টা কোথায় যায় টেরও পাওয়া যায় না। অবসর এমন নিয়ামত, যা চলে গেলে আর ফেরে না।","ছোট একটা নিয়ম: ঘুমের আগের আধা ঘণ্টা ফোন দূরে রাখো, আর সেই সময়টা কয়েক পাতা পড়া বা জিকিরে দাও।"]},
@@ -1505,7 +1510,7 @@ var CURATED=[
  hd:[["সহিহ মুসলিম ২৬৬৪",MS+"2664","মর্ম: যা তোমার জন্য উপকারী তার জন্য আগ্রহী হও, আল্লাহর সাহায্য চাও, নিরাশ হয়ো না।"]],
  note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
 {id:"c-e21",cat:"book",src:"বই থেকে",ref:"অ্যাটমিক হ্যাবিটস · জেমস ক্লিয়ার",url:BQ+encodeURIComponent("অ্যাটমিক হ্যাবিটস জেমস ক্লিয়ার"),title:"ছোট অভ্যাস, বড় পরিবর্তন",
- body:["অ্যাটমিক হ্যাবিটসের মূল কথা হলো, প্রতিদিন সামান্য এগোলে সময়ের সাথে বড় পরিবর্তন আসে। অভ্যাস গড়তে বইটি চারটি ধাপের কথা বলে: কাজটি স্পষ্ট করো, আকর্ষণীয় করো, সহজ করো ও তৃপ্তিদায়ক করো।","রাসুলুল্লাহ (সা.) বলেছেন, আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প।","১১১ ডেইজ অ্যাপের মূল ভাবনাও একই: প্রতিদিন ছোট ছোট কাজের ধারাবাহিকতা।"],
+ body:["অ্যাটমিক হ্যাবিটসের মূল কথা হলো, প্রতিদিন সামান্য এগোলে সময়ের সাথে বড় পরিবর্তন আসে। অভ্যাস গড়তে বইটি চারটি ধাপের কথা বলে: কাজটি স্পষ্ট করো, আকর্ষণীয় করো, সহজ করো ও তৃপ্তিদায়ক করো।","রাসুলুল্লাহ (সা.) বলেছেন, আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প।","১০০ ডেইজ অ্যাপের মূল ভাবনাও একই: প্রতিদিন ছোট ছোট কাজের ধারাবাহিকতা।"],
  hd:[["সহিহ বুখারি ৬৪৬৪",BK+"6464","মর্ম: আল্লাহর কাছে প্রিয় আমল তা-ই, যা নিয়মিত করা হয়, যদিও অল্প।"],["সহিহ মুসলিম ৭৮৩",MS+"783","মুসলিমেও এই হাদিস আছে।"]],
  note:"বইয়ের বিষয়ভিত্তিক শিক্ষা নিজের ভাষায় সাজানো, হুবহু উদ্ধৃতি নয়। পুরো আলোচনার জন্য বইটি পড়ো।"},
 {id:"c-e22",cat:"book",src:"বই থেকে",ref:"ডিপ ওয়ার্ক · ক্যাল নিউপোর্ট",url:BQ+encodeURIComponent("ডিপ ওয়ার্ক ক্যাল নিউপোর্ট"),title:"মনোযোগ ভাঙলে গভীর কাজ হয় না",
@@ -1883,8 +1888,7 @@ var MSI={
  50:["On track",'<path d="M5.500 21.500V3.500M5.500 5c4.500-3 8 2.500 13 0v9c-5 2.500-8.500-3-13 0"/>'],
  60:["Steady",'<path d="M2.500 19.500 9 7.500l4.200 7 2.600-3.800 5.700 8.800ZM6.800 11.600 9 13.200l2.100-2.100"/>'],
  91:["Rare",'<path d="M7 4h10l4.500 5.500L12 20.500 2.500 9.500ZM2.500 9.500h19M9.500 4 8 9.500l4 11 4-11L14.500 4"/>'],
- 100:["Champion",'<path d="M8.500 10.200 5.500 3h4.200L12 8M15.500 10.200 18.500 3h-4.200L12 8"/><circle cx="12" cy="15" r="6"/><circle cx="12" cy="15" r="1.800"/>'],
- 111:["Victory",'<path d="M7 3.500h10V9a5 5 0 0 1-10 0ZM7 5.500H3.800V7A3.800 3.800 0 0 0 7.600 10.800M17 5.500h3.200V7a3.800 3.800 0 0 1-3.800 3.800M12 14v3.500M8 20.500h8M9.500 20.500l.5-3h4l.5 3"/>']};
+ 100:["Champion",'<path d="M8.500 10.200 5.500 3h4.200L12 8M15.500 10.200 18.500 3h-4.200L12 8"/><circle cx="12" cy="15" r="6"/><circle cx="12" cy="15" r="1.800"/>']};
 var ALERT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 var LOCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
 function tileD(w){var h=w/2,a=(w*.42).toFixed(1),b=(w*.12).toFixed(1),n=function(v){return+v.toFixed(1)};
@@ -1905,17 +1909,16 @@ function drawPath(){$("ptip").textContent=PTIP;var tn=dayNo(today),last=0,k,STEP
  for(j=2;j<=T;j++)all+=seg(j-1,j);
  if(S>=1){prog="M"+xs(1)+" "+ys(1);for(j=2;j<=S+1;j++)prog+=seg(j-1,j)}
  var h='<svg width="'+W+'" height="76" viewBox="0 0 '+W+' 76" class="'+(an?"anim":"")+'" role="img" aria-label="Streak path"><path class="stem" d="'+all+'"/>'+(prog?'<path class="stem2" pathLength="1" d="'+prog+'"/><path class="stem3" pathLength="1" d="'+prog+'"/>':'');
- var n0=S+(tdone?1:0),nxm=0;for(j=0;j<MSJ.length;j++)if(MSJ[j]>n0){nxm=MSJ[j];break}
  for(j=1;j<=T;j++){var s,txt=String(j),dk="";
   if(j<=S){dk=add(D.start,startNo+j-2);s=ds(dk)}
   else if(j===S+1){s=(!reset&&tdone)?"ok":"cur";dk=reset?add(today,1):today}
   else s="lock";
   if(s==="lock")txt="";var ico=s==="ok"?"M6 12.5l4 4L18 8":s==="part"?"M12 5.5v8M12 18.5h.01":"";
   var ms=MSJ.indexOf(j)>-1,w=ms?(s==="cur"?36:38):(s==="cur"?34:30),cap=s==="cur"?"TODAY":"",msx=ms&&s!=="lock"?msTone(MSC[j]):null;
-  h+='<g class="nd '+s+(ms?" ms":"")+'" data-j="'+j+'" data-s="'+s+'" data-k="'+dk+'"'+(msx?' style="--g:url(#gm'+j+');--gd:'+msx.d+';--ico:'+msx.ico+'"':'')+' transform="translate('+xs(j)+' '+ys(j)+')">'+(msx?'<defs><linearGradient id="gm'+j+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+msx.t+'"/><stop offset="1" stop-color="'+msx.b+'"/></linearGradient><clipPath id="cg'+j+'"><path d="'+tileD(w)+'"/></clipPath><linearGradient id="gg'+j+'"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>':'')+'<g class="pop" style="animation-delay:'+(an?Math.min(j,45)*14:0)+'ms"><g class="zm"><circle r="24" fill="transparent"/>'+(ms?'<path class="mr1" d="'+tileD(w+9)+'" transform="translate(0 1.5)"/>':'')+(s==="cur"?'<path class="halo" d="'+tileD(w+8)+'"/>':'')+(ms&&s==="lock"&&j===nxm?'<path class="nxr" d="'+tileD(w+8)+'"/>':'')+nodeArt(w)+(msx?'<g clip-path="url(#cg'+j+')"><g transform="rotate(18)"><rect class="gl" x="'+(-w*.9).toFixed(1)+'" y="'+(-w).toFixed(1)+'" width="'+(w*.5).toFixed(1)+'" height="'+(w*2).toFixed(1)+'" fill="url(#gg'+j+')" style="animation-delay:'+((j*37)%45/10).toFixed(1)+'s"/></g></g>':'')+(ms&&s!=="lock"?'<g class="mi" style="--ic:'+MSC[j]+'" transform="scale('+(w*.62/24).toFixed(3)+') translate(-12 -12)">'+MSI[j][1]+'</g>':s==="lock"?'<g class="lk"'+(ms?' transform="scale('+(w/30).toFixed(2)+')"':'')+'><path class="ar" d="M-3.6-1V-2.6a3.6 3.6 0 017.2 0V-1"/><path class="bd" d="M-3-1.5H5.4Q7-1.5 7 .1V3Q7 7 3 7H-5.4Q-7 7-7 5.4V2.5Q-7-1.5-3-1.5Z"/><circle cx="0" cy="2.7" r="1.5"/></g>':(ico?'<g class="ic" transform="scale('+(s==="part"?.85:.62)+') translate(-12 -12)"><path d="'+ico+'"/></g>':'<text y="0">'+txt+'</text>'))+''+(ms&&j<=S+(tdone?1:0)?'<path class="spk" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform="translate('+(w/2+1)+' '+(-w/2-1)+')"/>':'')+'</g>'+(cap?'<text class="cap" y="'+(w/2+15)+'">'+cap+'</text>':'')+'</g></g>'}
+  h+='<g class="nd '+s+(ms?" ms":"")+'" data-j="'+j+'" data-s="'+s+'" data-k="'+dk+'"'+(msx?' style="--g:url(#gm'+j+');--gd:'+msx.d+';--ico:'+msx.ico+'"':'')+' transform="translate('+xs(j)+' '+ys(j)+')">'+(msx?'<defs><linearGradient id="gm'+j+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+msx.t+'"/><stop offset="1" stop-color="'+msx.b+'"/></linearGradient><clipPath id="cg'+j+'"><path d="'+tileD(w)+'"/></clipPath><linearGradient id="gg'+j+'"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>':'')+'<g class="pop" style="animation-delay:'+(an?(j<=S+1?Math.round(j/(S+1)*1300):1300+Math.min(j-S-1,10)*70):0)+'ms"><g class="zm"><circle r="24" fill="transparent"/>'+(ms?'<path class="mr1" d="'+tileD(w+9)+'" transform="translate(0 1.5)"/>':'')+(s==="cur"?'<path class="halo" d="'+tileD(w+8)+'"/>':'')+nodeArt(w)+(msx?'<g clip-path="url(#cg'+j+')"><g transform="rotate(18)"><rect class="gl" x="'+(-w*.9).toFixed(1)+'" y="'+(-w).toFixed(1)+'" width="'+(w*.5).toFixed(1)+'" height="'+(w*2).toFixed(1)+'" fill="url(#gg'+j+')" style="animation-delay:'+((j*37)%45/10).toFixed(1)+'s"/></g></g>':'')+(ms&&s!=="lock"?'<g class="mi" style="--ic:'+MSC[j]+'" transform="scale('+(w*.62/24).toFixed(3)+') translate(-12 -12)">'+MSI[j][1]+'</g>':s==="lock"?'<g class="lk"'+(ms?' transform="scale('+(w/30).toFixed(2)+')"':'')+'><path class="ar" d="M-3.6-1V-2.6a3.6 3.6 0 017.2 0V-1"/><path class="bd" d="M-3-1.5H5.4Q7-1.5 7 .1V3Q7 7 3 7H-5.4Q-7 7-7 5.4V2.5Q-7-1.5-3-1.5Z"/><circle cx="0" cy="2.7" r="1.5"/></g>':(ico?'<g class="ic" transform="scale('+(s==="part"?.85:.72)+') translate(-12 -12)"><path d="'+ico+'"/></g>':'<text y="0">'+txt+'</text>'))+''+(ms&&j<=S+(tdone?1:0)?'<path class="spk" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform="translate('+(w/2+1)+' '+(-w/2-1)+')"/>':'')+'</g>'+(cap?'<text class="cap" y="'+(w/2+15)+'">'+cap+'</text>':'')+'</g></g>'}
  h+='</svg>';
  var p=$("path"),sl=p.scrollLeft;p.innerHTML=h;
- if(an){drawPath.d=1;p.scrollLeft=Math.max(0,xs(S+1)-p.clientWidth/2)}else p.scrollLeft=sl}
+ if(an){drawPath.d=1;var tg=Math.max(0,xs(S+1)-p.clientWidth/2);if(tg>60&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){p.scrollLeft=0;var t0=performance.now(),st=function(t){var k=Math.min(1,(t-t0)/1300);p.scrollLeft=tg*k;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}else p.scrollLeft=tg}else p.scrollLeft=sl}
 var PH={good:"How was your day? What went well? (optional)",small:"What went wrong, and what will I do tomorrow? (optional)",slip:"What triggered it? What will I do next time? No details. (optional)"};
 function render(fromTick){var r=rec(),N=miss().length,n=cnt(r),tn=Math.min(Math.max(dayNo(today),1),T),done=0,k;
  document.querySelectorAll(".m").forEach(function(b){b.classList.toggle("on",!!r.c[b.dataset.id]);b.classList.toggle("wr",r.mood==="small"&&(r.wrong||[]).indexOf(b.dataset.id)>-1)});
@@ -1974,7 +1977,7 @@ function tIc(p){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="non
 function tBody(text,items){return'<p class="tp">'+text+'</p><div class="t3">'+items.map(function(x){return'<div style="--c:'+x[0]+'"><i>'+x[1]+'</i><b>'+x[2]+'</b><small>'+x[3]+'</small></div>'}).join("")+'</div>'}
 var CHK='<path d="M5 12l4 4L19 7"/>',SML='<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',WRN='<path d="M12 6v7M12 17.5h.01"/>',XX='<path d="M7 7l10 10M17 7L7 17"/>';
 var TOUR=[
-{t:"Welcome to 111 days",b:tBody("Build good habits, one day at a time. It takes about a minute a day.",[["#10b981",tIc(CHK),"Tick","your tasks"],["#3b82f6",tIc(SML),"Reflect","on your day"],["#a855f7",tIc('<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l8-8"/>'),"Grow","day by day"]]),i:'<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>'},
+{t:"Welcome to 100 days",b:tBody("Build good habits, one day at a time. It takes about a minute a day.",[["#10b981",tIc(CHK),"Tick","your tasks"],["#3b82f6",tIc(SML),"Reflect","on your day"],["#a855f7",tIc('<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l8-8"/>'),"Grow","day by day"]]),i:'<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>'},
 {t:"Your daily tasks",b:tBody("On the Today tab, tap a task when you finish it.",[["#ef4444",tIc(WRN),"Mandatory","must be done"],["#10b981",tIc('<path d="M12 5v14M5 12h14"/>'),"Bonus","extra good"],["#3b82f6",tIc(CHK),"Full day","all Mandatory"]]),i:CHK},
 {t:"How was this day?",b:tBody("Choose one and be honest. You can add a short note.",[["#10b981",tIc(SML),"Good day","it went well"],["#f59e0b",tIc(WRN),"Small","mistakes"],["#ef4444",tIc(XX),"Slip","tawbah, go on"]]),i:SML},
 {t:"Colors and streak",b:tBody("Your streak counts the days in a row without a slip.",[["#10b981",tIc(CHK),"Done","all finished"],["#f59e0b",tIc(WRN),"Incomplete","task missed"],["#ef4444",tIc(XX),"Slip","back to 1"]]),i:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>'},
@@ -1987,7 +1990,7 @@ function tab(t){if(t==="learn")try{learnInit()}catch(e){}document.querySelectorA
 var URGE_DEFAULT=15,URGE_MAX=180;
 function urgeMinutes(v){v=Math.round(+v);return v>=1?Math.min(URGE_MAX,v):URGE_DEFAULT}
 function mmss(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
-function openUrge(){var st=["Leave the place. Go near people.","Make wudu with cold water.","Pray 2 rakat.","Walk, or do push-ups.","Say Astaghfirullah and La hawla wala quwwata illa billah."];
+function openUrge(){var st=["Relax and stay calm. Then talk to yourself with kind, good words.","Leave the place. Go near people.","Make wudu with cold water. Pray 2 rakat.","Walk, or do push-ups.","Say Astaghfirullah and La hawla wala quwwata illa billah."],WT=[2,3,3,4,3],WS=12;
  modal('<h3><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/></svg>Feeling an urge?</h3><p class="up">It is a wave. It rises, then it passes. Allah is with you.</p><div class="tl">'+st.map(function(t){return'<div class="st">'+t+'</div>'}).join("")+'</div>'
   +'<div class="ubx"><div class="uwv" id="uwv"><div class="uwt" id="uwt"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q25 0 50 8T100 8T150 8T200 8V100H0Z"/></svg></div><b id="ut" role="timer"></b></div>'
   +'<div class="ucr"><p id="um"></p><div class="ust"><button type="button" id="udn" aria-label="One minute less">−</button><label><input id="uin" type="number" inputmode="numeric" min="1" max="'+URGE_MAX+'" aria-label="Minutes"><span>min</span></label><button type="button" id="uup" aria-label="One minute more">+</button></div><button type="button" class="go" id="us"></button></div></div><button class="cb" id="cl">Close</button>');
@@ -1995,14 +1998,16 @@ function openUrge(){var st=["Leave the place. Go near people.","Make wudu with c
  var mins=urgeMinutes(D&&D.urgeMin),running=false;
  /* level = share of time left: 1 = full, 0.5 = half time, 0 = empty */
  var show=function(sec,level){$("ut").textContent=mmss(sec);$("uwt").style.height=level*100+"%"};
- var idle=function(msg){running=false;clearInterval(urgeT);$("uwv").classList.remove("run");$("uin").value=mins;$("uin").disabled=$("udn").disabled=$("uup").disabled=false;$("us").textContent="Start";$("um").textContent=msg||"Set your time";show(mins*60,1)};
+ var steps=[].slice.call(document.querySelectorAll(".urge .tl .st")),mark=function(i){steps.forEach(function(e,k){e.classList.toggle("dn",k<i);e.classList.toggle("cur",k===i);e.classList.toggle("up",k>i)})};
+ var idle=function(msg){running=false;clearInterval(urgeT);$("uwv").classList.remove("run");$("uin").value=mins;$("uin").disabled=$("udn").disabled=$("uup").disabled=false;$("us").textContent="Start";$("um").textContent=msg||"Set your time";steps.forEach(function(e){e.classList.remove("dn","cur","up")});show(mins*60,1)};
  var setMinutes=function(v){mins=urgeMinutes(v);if(D){D.urgeMin=mins;save()}idle()};
  $("udn").onclick=function(){setMinutes(Math.max(1,mins-1))};$("uup").onclick=function(){setMinutes(mins+1)};
  $("uin").onchange=function(){setMinutes(this.value)};
  $("uin").oninput=function(){if(+this.value>=1){mins=urgeMinutes(this.value);show(mins*60,1)}};
  $("us").onclick=function(){if(running){idle();return}setMinutes($("uin").value);
   var total=mins*60,end=Date.now()+total*1000;running=true;wake();$("uwv").classList.add("run");$("uin").disabled=$("udn").disabled=$("uup").disabled=true;this.textContent="Stop";$("um").textContent="Ride the wave.";
-  var tick=function(){var left=Math.max(0,end-Date.now()),t=Math.ceil(left/1000);show(t,left/(total*1000));if(!t){idle("Alhamdulillah. You won.");$("ut").textContent="Done";$("uwt").style.height="0%";mood("urge")}};
+  var tick=function(){var left=Math.max(0,end-Date.now()),t=Math.ceil(left/1000),f=1-left/(total*1000),c=0,ix=0,k;for(k=0;k<WT.length;k++){c+=WT[k]/WS;if(f<c){ix=k;break}ix=k}
+   show(t,left/(total*1000));if(t){mark(ix);$("um").textContent="Step "+(ix+1)+" of "+WT.length}else{idle("Alhamdulillah. You won.");$("ut").textContent="Done";$("uwt").style.height="0%";mark(WT.length);mood("urge")}};
   tick();urgeT=setInterval(tick,250)};
  idle()}
 function openDr(){$("dr").classList.add("open");$("dov").classList.add("show");drawList()}
@@ -2250,7 +2255,7 @@ clock();setInterval(clock,1000);
       }
       g.fillStyle = mono ? "#fff" : accent; g.textAlign = "center"; g.textBaseline = "middle";
       g.font = "800 " + Math.round(size * (mono ? 0.52 : 0.3)) + "px system-ui,sans-serif";
-      g.fillText("111", size / 2, size / 2 + size * 0.02);
+      g.fillText("100", size / 2, size / 2 + size * 0.02);
       return (iconCache[key] = c.toDataURL("image/png"));
     } catch (e) { return undefined; }
   }
@@ -2442,7 +2447,7 @@ clock();setInterval(clock,1000);
     var stat = function (value, label) { return "<div><b>" + value + "</b><small>" + label + "</small></div>"; };
     var map = "";
     for (n = 1; n <= T; n++) map += '<i class="' + (n <= tn ? ds(keys[n - 1]) : "") + '">' + n + "</i>";
-    return "<h1>My 111 days journey</h1><p class=\"xsub\">" + esc((ACC && (ACC.name || ACC.email)) || "Demo") + "<br>Day " + tn + " of " + T + ", " +
+    return "<h1>My 100 days journey</h1><p class=\"xsub\">" + esc((ACC && (ACC.name || ACC.email)) || "Demo") + "<br>Day " + tn + " of " + T + ", " +
       dateText(D.start, true) + " to " + dateText(keys[tn - 1], true) + "</p>" +
       '<div class="xstats">' + stat(completed, "days completed") + stat((list.length ? Math.round(ticks / (list.length * tn) * 100) : 0) + "%", "tasks done") +
       stat(best, "best streak") + "</div>" +
@@ -2468,7 +2473,7 @@ clock();setInterval(clock,1000);
   $("xrpc").onclick = closeReport;
   $("xrps").onclick = function () {
     document.documentElement.classList.add("xprint");
-    document.title = "111-days-journey-" + today;   /* becomes the PDF file name */
+    document.title = "100-days-journey-" + today;   /* becomes the PDF file name */
     window.print();
   };
   window.addEventListener("afterprint", endPrint);
