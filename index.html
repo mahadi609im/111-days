@@ -876,7 +876,10 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 /* one timer per step: a time tag on each step, and two round controls (Start/Next and Close/Stop) */
 .urge .tl .st{position:relative;padding-right:46px}.urge .tl .st .stt{position:absolute;right:0;top:1px;font:700 11.5px/1.4 system-ui;font-variant-numeric:tabular-nums;color:var(--mute)}
 .urge .tl .st.cur .stt{color:var(--em)}
-.mb.urge .ubx .uct{display:flex;gap:8px;margin-top:6px}
+/* the step message sits under the timer and buttons, full width and centred, so it never crowds the buttons */
+.mb.urge .ubx{flex-wrap:wrap;row-gap:10px}
+.mb.urge .ubx #um{flex:0 0 100%;margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.mb.urge .ubx .uct{display:flex;gap:8px;margin:0}
 .mb.urge .ubx .uct .go{flex:1;width:auto;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px}
 .ub2{flex:none;display:grid;place-items:center;width:46px;min-height:44px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:13px 4px 13px 4px;cursor:pointer}
 .ub2.stop{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
@@ -1770,7 +1773,7 @@ function hadithPost(b,h,n){var t=String(h&&h.text||"").replace(/\s+/g," ").trim(
    url:has?"https://sunnah.com/"+b[0]+"/"+rf.book+"/"+rf.hadith:"https://sunnah.com/"+b[0],note:"বাংলা অনুবাদ: open hadith dataset। নিশ্চিত হতে উৎস লিংক দেখো।"};
  if(t.length<=260)p.text=t;else p.body=[t];return p}
 function hadithTake(){while(HBUF.length){var p=HBUF.pop();if(!LSEEN[p.id]){LSEEN[p.id]=1;return p}}return null}
-function lHadith(){var got=hadithTake();if(got)return Promise.resolve(got);var tries=0;
+function lHadith0(){var got=hadithTake();if(got)return Promise.resolve(got);var tries=0;
  var root="editions/",tails=["https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/","https://fastly.jsdelivr.net/gh/fawazahmed0/hadith-api@1/","https://gcore.jsdelivr.net/gh/fawazahmed0/hadith-api@1/"];
  var go=function(){var b=HB[Math.random()<.6?0:1],sec=1+Math.floor(Math.random()*b[3]);
   return firstOk(tails.map(function(h){return lFetchT(h+root+b[1]+"/sections/"+sec+".json").then(function(j){if(!j||!j.hadiths||!j.hadiths.length)throw 0;return j})})).then(function(j){
@@ -1781,6 +1784,28 @@ function lHadith(){var got=hadithTake();if(got)return Promise.resolve(got);var t
     var n=1+Math.floor(Math.random()*7000),base=tails[0]+root+b[1]+"/"+n;
     return lFetchT(base+".min.json").then(function(j){var h=j&&j.hadiths?j.hadiths[0]:j,p=hadithPost(b,h||{},n);if(!p||LSEEN[p.id])throw 0;LSEEN[p.id]=1;return p})})};
  return go()}
+/* HadeethEnc.com (Encyclopedia of Translated Prophetic Hadiths): Bengali hadith text, grade, explanation and lessons.
+   Their text is shown as it is and credited. Only hadith graded sahih or hasan are used. If it cannot be reached, the plain dataset above is used. */
+var HEQ=[],HEC=null,HEM={};
+function heGet(path){return lFetchT("https://hadeethenc.com/api/v1/"+path)}
+function heLines(v){var a=Array.isArray(v)?v:String(v||"").split(/\n+/);return a.map(function(s){return String(s).replace(/\s+/g," ").trim()}).filter(function(s){return s.length>3})}
+function hePost(j,id){if(!j)return null;var g=String(j.grade||"").trim(),txt=String(j.hadeeth||"").replace(/\s+/g," ").trim(),ex=heLines(j.explanation).filter(function(s){return s.length>20}),ls=heLines(j.hints);
+ if(/যঈফ|যয়ীফ|দুর্বল|মাওযূ|মাউযূ|জাল|মিথ্যা|ضعيف|موضوع/.test(g))return null;
+ if(g&&!/সহীহ|সহিহ|হাসান|صحيح|حسن/.test(g))return null;
+ if(txt.length<30||!ex.length||(txt.match(/[ঀ-৿]/g)||[]).length<txt.length*.4)return null;
+ var u="https://hadeethenc.com/bn/browse/hadith/"+id,p={live:1,id:"he:"+id,t:"hadith",src:"HadeethEnc",ref:(String(j.attribution||"").trim()||"HadeethEnc").slice(0,70),url:u,title:String(j.title||"").trim(),
+  ex:ex.slice(0,8),exn:"ব্যাখ্যা ও শিক্ষা: HadeethEnc.com (বাংলা)। সম্পূর্ণ লেখা মূল পাতায় দেখো।",ls:ls.slice(0,8),refs:[["HadeethEnc.com",u]],note:g?"মান: "+g:""};
+ if(txt.length<=260)p.text=txt;else p.body=[txt];return p}
+function heFill(){var pick=function(){var c=HEC[Math.floor(Math.random()*HEC.length)],last=HEM[c.id],page=last?1+Math.floor(Math.random()*last):1;
+  return heGet("hadeeths/list/?language=bn&category_id="+c.id+"&page="+page+"&per_page=20").then(function(j){if(j&&j.meta&&j.meta.last_page)HEM[c.id]=j.meta.last_page;
+   var ids=((j&&j.data)||[]).map(function(x){return x.id}).filter(function(x){return!LSEEN["he:"+x]});if(!ids.length)throw 0;
+   for(var i=ids.length-1;i>0;i--){var q=Math.floor(Math.random()*(i+1)),x=ids[i];ids[i]=ids[q];ids[q]=x}HEQ=HEQ.concat(ids)})};
+ if(HEC)return pick();
+ return heGet("categories/roots/?language=bn").then(function(c){HEC=(c||[]).filter(function(x){return x&&x.id&&x.hadeeths_count>0});if(!HEC.length)throw 0;return pick()})}
+function heNext(tries){if(!HEQ.length)return tries>3?Promise.reject(0):heFill().then(function(){return heNext(tries+1)});
+ var id=HEQ.pop();if(LSEEN["he:"+id])return heNext(tries);
+ return heGet("hadeeths/one/?language=bn&id="+id).then(function(j){var p=hePost(j,id);if(!p||LSEEN[p.id])return heNext(tries);LSEEN[p.id]=1;return p},function(){return heNext(tries)})}
+function lHadith(){return heNext(0).catch(function(){return lHadith0()})}
 /* learnFetch: resolves with the next batch of posts (an array; .fb is true when it had to use the fallback posts) */
 var LD={};
 var LSEEN={};
@@ -1865,7 +1890,8 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
    h+='</div></div>'}
   var tfk=(p.tf||[]).slice();if(!tfk.length)(p.q||[]).forEach(function(q){tfk=tfk.concat(tfKeys(q))});tfk=tfk.slice(0,4);
   if(tfk.length)h+=xbox("তাফসীর দেখুন",tfk.length>1?bn(tfk.length):"",'<div class="lpts" data-tfk="'+tfk.join(",")+'"></div>');
-  if(p.ex&&p.ex.length)h+=xbox("হাদিসের ব্যাখ্যা দেখুন","",'<div class="lpts">'+p.ex.map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'<small class="lpsm">আলেমগণের সাধারণ ব্যাখ্যার সারসংক্ষেপ। বিস্তারিত জানতে হাদিসের শরাহ বা কোনো আলেমের কাছ থেকে জেনে নাও।</small></div>');
+  if(p.ex&&p.ex.length)h+=xbox("হাদিসের ব্যাখ্যা দেখুন","",'<div class="lpts">'+p.ex.map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'<small class="lpsm">'+esc(p.exn||"আলেমগণের সাধারণ ব্যাখ্যার সারসংক্ষেপ। বিস্তারিত জানতে হাদিসের শরাহ বা কোনো আলেমের কাছ থেকে জেনে নাও।")+'</small></div>');
+  if(p.ls&&p.ls.length)h+=xbox("হাদিসের শিক্ষা দেখুন",bn(p.ls.length),'<div class="lpts">'+p.ls.map(function(x,i){return'<p>'+bn(i+1)+". "+esc(x.replace(/^\s*[\d\u09E6-\u09EF]+[.)\-–]\s*/,""))+'</p>'}).join("")+'</div>');
   if(p.refs&&p.refs.length)h+='<p class="lpr">উৎস: '+p.refs.map(function(x){return'<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>'}).join(" · ")+'</p>';
   if(p.note)h+='<p class="lpn">'+esc(p.note)+'</p>';
   h+='</div><div class="lpf"><button type="button" class="lpb lpk'+(on?" on":"")+'" data-lk aria-pressed="'+on+'" aria-label="লাইক">'+IC.heart+'<span>'+count(p)+'</span></button><button type="button" class="lpb lpv'+(sv?" on":"")+'" data-sv aria-pressed="'+sv+'" aria-label="সেভ করো">'+IC.mark+'</button><button type="button" class="lpb" data-sh aria-label="শেয়ার">'+IC.share+'</button><a class="lpb src" href="'+esc(p.url||"#")+'" target="_blank" rel="noopener noreferrer">'+(kk==="book"?"বই খুঁজুন":"উৎস")+IC.link+'</a></div></article>';
@@ -2063,7 +2089,7 @@ function openUrge(){var st=["Relax and stay calm. Then talk to yourself with kin
  var IC={start:sv('<path d="M8 5v14l11-7z" fill="currentColor"/>'),next:sv('<path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/>'),close:sv('<path d="M6 6l12 12M18 6L6 18"/>'),stop:sv('<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>')};
  modal('<h3><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/></svg>Feeling an urge?</h3><p class="up">It is a wave. It rises, then it passes. Allah is with you.</p><div class="tl">'+st.map(function(t,i){return'<div class="st"><span class="stt">'+tm(WT[i])+'</span>'+t+'</div>'}).join("")+'</div>'
   +'<div class="ubx"><div class="uwv" id="uwv"><div class="uwt" id="uwt"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q25 0 50 8T100 8T150 8T200 8V100H0Z"/></svg></div><b id="ut" role="timer"></b></div>'
-  +'<div class="ucr"><p id="um" aria-live="polite"></p><div class="uct"><button type="button" class="go" id="us"></button><button type="button" class="ub2" id="ux"></button></div></div></div>');
+  +'<div class="ucr"><div class="uct"><button type="button" class="go" id="us"></button><button type="button" class="ub2" id="ux"></button></div></div><p id="um" aria-live="polite"></p></div>');
  $("mbx").classList.add("leafy","urge");
  var idx=0,phase="idle",end=0,steps=[].slice.call(document.querySelectorAll(".urge .tl .st"));
  var show=function(sec,level){$("ut").textContent=mmss(sec);$("uwt").style.height=level*100+"%"};
