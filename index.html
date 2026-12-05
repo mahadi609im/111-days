@@ -873,6 +873,19 @@ button:focus,button:focus-visible,[role="button"]:focus,[role="button"]:focus-vi
 .urge .tl .st.cur::after{box-shadow:0 0 0 3px rgba(var(--emr),.28),0 0 10px rgba(var(--emr),.55)}
 .urge .tl .st.dn{opacity:.62}
 .urge .tl .st.dn::after{content:"\2713";display:grid;place-items:center;color:var(--onem,#fff);font:800 9px/1 system-ui}
+/* one timer per step: a time tag on each step, and two round controls (Start/Next and Close/Stop) */
+.urge .tl .st{position:relative;padding-right:46px}.urge .tl .st .stt{position:absolute;right:0;top:1px;font:700 11.5px/1.4 system-ui;font-variant-numeric:tabular-nums;color:var(--mute)}
+.urge .tl .st.cur .stt{color:var(--em)}
+.mb.urge .ubx .uct{display:flex;gap:8px;margin-top:6px}
+.mb.urge .ubx .uct .go{flex:1;width:auto;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px}
+.ub2{flex:none;display:grid;place-items:center;width:46px;min-height:44px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:13px 4px 13px 4px;cursor:pointer}
+.ub2.stop{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+.uct button.pop svg{animation:upop .28s ease-out}
+@keyframes upop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.mb.urge .ubx .go.hot{animation:uhot 1.4s ease-in-out infinite}
+@keyframes uhot{50%{box-shadow:0 0 0 4px rgba(var(--emr),.3),0 0 16px rgba(var(--emr),.55)}}
+@media (prefers-reduced-motion:reduce){.uct button.pop svg,.mb.urge .ubx .go.hot{animation:none}}
+.lpre{margin-left:6px;padding:4px 10px;font:700 12px system-ui;color:var(--em);background:none;border:1px solid var(--line);border-radius:9px 3px 9px 3px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.urge .tl .st{transition:none}}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
@@ -1048,14 +1061,20 @@ function chime(){var Audio=window.AudioContext||window.webkitAudioContext;if(!Au
 var MOOD={good:{v:[40,40,90],n:[[659.25,0],[880,.11],[1174.7,.22]],t:"sine"},
  small:{v:[60],n:[[523.25,0],[493.88,.16]],t:"triangle"},
  slip:{v:[110],n:[[392,0],[329.63,.18],[261.63,.36]],t:"sine"},
- urge:{v:[200,100,200,100,300],n:[[523.25,0],[659.25,.22],[783.99,.44],[1046.5,.66]],t:"sine"}};
+ step:{v:[250,120,250,120,250],n:[[1046.5,0],[1046.5,.3],[1046.5,.6]],t:"triangle",g:.8,bell:1},
+ urge:{v:[300,150,300,150,300,150,500],n:[[784,0],[987.8,.22],[1174.7,.44],[1568,.66],[1568,1.05],[1568,1.4]],t:"triangle",g:.8,bell:1}};
 /* the browser only allows sound after a tap, so the urge timer wakes the sound system when it starts */
 function wake(){var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;try{if(!AC||AC.state==="closed")AC=new Audio();if(AC.state!=="running")AC.resume().catch(function(){})}catch(e){}}
 function mood(v){var m=MOOD[v];if(!m)return;buzz(m.v);var Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
  try{if(!AC||AC.state==="closed")AC=new Audio();if(AC.state!=="running")AC.resume().catch(function(){});
+  /* bell sounds (urge timer): a bright ding with an overtone, through a limiter so it is loud but not harsh */
+  var out=AC.destination;if(m.bell){out=AC.createDynamicsCompressor();out.threshold.value=-8;out.ratio.value=10;out.connect(AC.destination)}
+  if(m.bell){m.n.forEach(function(x){var at=AC.currentTime+.03+x[1];[[1,m.g,1.2],[2.76,m.g*.45,.5]].forEach(function(h){var o=AC.createOscillator(),g=AC.createGain();
+    o.type=h[0]===1?m.t:"sine";o.frequency.value=x[0]*h[0];g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(h[1],at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+h[2]);
+    o.connect(g);g.connect(out);o.start(at);o.stop(at+h[2]+.05)})});return}
   m.n.forEach(function(x){var at=AC.currentTime+.03+x[1],tone=AC.createOscillator(),vol=AC.createGain();
-   tone.type=m.t;tone.frequency.value=x[0];vol.gain.setValueAtTime(0,at);vol.gain.linearRampToValueAtTime(.1,at+.02);vol.gain.exponentialRampToValueAtTime(.0001,at+.7);
-   tone.connect(vol);vol.connect(AC.destination);tone.start(at);tone.stop(at+.75)})}catch(e){}}
+   tone.type=m.t;tone.frequency.value=x[0];vol.gain.setValueAtTime(0,at);vol.gain.linearRampToValueAtTime(m.g||.1,at+.02);vol.gain.exponentialRampToValueAtTime(.0001,at+(m.g?1.1:.7));
+   tone.connect(vol);vol.connect(AC.destination);tone.start(at);tone.stop(at+(m.g?1.15:.75))})}catch(e){}}
 function build(){var h="";miss().forEach(function(m){h+='<button class="m" data-id="'+m.id+'"><span class="dot">✓</span><span><b>'+esc(m.t)+'</b><span class="h">'+esc(m.d)+'</span></span><span class="al" title="Small mistake">'+ALERT+'</span><span class="tg '+m.m+'">'+(m.m==="r"?"Mandatory":"+Bonus")+'</span></button>'});$("list").innerHTML=h;
  document.querySelectorAll(".m").forEach(function(b){b.onclick=function(){if(!canEdit(sel))return;var r=rec(),id=b.dataset.id;r.c[id]=!r.c[id];if(r.c[id])buzz(60);commit(r)}})}
 function modal(h){$("mbx").className="mb";$("mbx").innerHTML=h;$("ov").classList.add("show")}
@@ -1712,18 +1731,24 @@ CURATED.forEach(function(p){if(EX[p.id])p.ex=EX[p.id]});
 
 /* Tafsir (explanation of Quran verses), loaded when the box is opened. Source: Bengali tafsir editions in the open tafsir_api dataset (jsDelivr),
    first Tafsir Abu Bakr Zakaria (King Fahd Quran Printing Complex), then Tafsir Ahsanul Bayaan (Bayaan Foundation). */
-var TF=[{id:166,slug:"bn-tafsir-abu-bakr-zakaria",n:"তাফসীর আবু বকর জাকারিয়া · বাদশাহ ফাহাদ কুরআন প্রিন্টিং কমপ্লেক্স"},{id:165,slug:"bn-tafsir-ahsanul-bayaan",n:"তাফসীর আহসানুল বায়ান · বায়ান ফাউন্ডেশন"},{id:164,slug:"bn-tafseer-ibn-e-kaseer",n:"তাফসীর ইবনে কাসীর · তাওহীদ পাবলিকেশন্স"}],LT={};
+var TF=[{id:166,slug:"bn-tafsir-abu-bakr-zakaria",n:"তাফসীর আবু বকর জাকারিয়া · বাদশাহ ফাহাদ কুরআন প্রিন্টিং কমপ্লেক্স"},{id:165,slug:"bn-tafsir-ahsanul-bayaan",n:"তাফসীর আহসানুল বায়ান · বায়ান ফাউন্ডেশন"},{id:164,slug:"bn-tafseer-ibn-e-kaseer",n:"তাফসীর ইবনে কাসীর · তাওহীদ পাবলিকেশন্স"},{id:381,slug:"bn-tafisr-fathul-majid",n:"তাফসীর ফাতহুল মাজীদ"},{id:0,slug:"bengali-mokhtasar",n:"সংক্ষিপ্ত তাফসীর (বাংলা মুখতাসার)"}],LT={};
 function tfKeys(k){var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(k),out=[],i;if(!m)return out;for(i=+m[2];i<=+(m[3]||m[2])&&out.length<4;i++)out.push(m[1]+":"+i);return out}
 function tfClean(t){return String(t).replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|h\d|li)>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/[ \t]+/g," ").replace(/\s*\n\s*/g,"\n").trim()}
 function tfCut(t){if(t.length<=760)return t;var c=t.slice(0,760),k=Math.max(c.lastIndexOf("।"),c.lastIndexOf("\n"));return(k>380?c.slice(0,k+1):c)+" …"}
 function tfText(j){return j&&((j.tafsir&&j.tafsir.text)||(j.tafsirs&&j.tafsirs[0]&&j.tafsirs[0].text)||j.text||(j.ayahs&&j.ayahs[0]&&j.ayahs[0].text))||""}
-/* official Quran.com API first, then the open tafsir_api copy on GitHub */
+/* official Quran.com API and two copies of the open tafsir_api dataset are asked at the same time; the first good answer wins.
+   Every request has a time limit, and a failed answer is never kept, so a bad moment does not break the verse for good. */
+function lFetchT(url){var c=window.AbortController?new AbortController():null,timer=c?setTimeout(function(){c.abort()},7000):0;
+ return fetch(url,c?{signal:c.signal}:undefined).then(function(r){clearTimeout(timer);if(!r.ok)throw 0;return r.json()},function(e){clearTimeout(timer);throw e})}
+function firstOk(list){return new Promise(function(ok,no){var n=list.length,bad=0;list.forEach(function(p){p.then(ok,function(){if(++bad===n)no(0)})})})}
 function lTafsir(key){if(LT[key])return LT[key];var a=key.split(":");
- var tryUrl=function(ed,urls,u){u=u||0;if(u>=urls.length)return Promise.reject(0);
-  return lGet(urls[u]).then(function(j){var t=tfClean(tfText(j));if(t.length<20)throw 0;return{t:t,n:ed.n,slug:ed.slug}}).catch(function(){return tryUrl(ed,urls,u+1)})};
- var tryEd=function(i){if(i>=TF.length)return Promise.resolve(null);var ed=TF[i];
-  return tryUrl(ed,["https://api.quran.com/api/v4/tafsirs/"+ed.id+"/by_ayah/"+key,"https://api.quran.com/api/v4/quran/tafsirs/"+ed.id+"?verse_key="+key,"https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/"+ed.slug+"/"+a[0]+"/"+a[1]+".json"]).catch(function(){return tryEd(i+1)})};
- return LT[key]=tryEd(0)}
+ var tryEd=function(i){if(i>=TF.length)return Promise.resolve(null);var ed=TF[i],path=ed.slug+"/"+a[0]+"/"+a[1]+".json";
+  var urls=[];if(ed.id)urls.push("https://api.quran.com/api/v4/tafsirs/"+ed.id+"/by_ayah/"+key,"https://api.quran.com/api/v4/quran/tafsirs/"+ed.id+"?verse_key="+key);
+  urls.push("https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/"+path,"https://fastly.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/"+path,"https://gcore.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/"+path,"https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/"+path);
+  return firstOk(urls.map(function(u){
+   return lFetchT(u).then(function(j){var x=tfClean(tfText(j));if(x.length<20)throw 0;return{t:x,n:ed.n,slug:ed.slug,id:ed.id}})})).catch(function(){return tryEd(i+1)})};
+ var pr=tryEd(0).then(function(r){if(!r)delete LT[key];return r},function(){delete LT[key];return null});
+ return LT[key]=pr}
 var LQ={};
 function lGet(url,alt){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){if(alt)return lGet(alt);throw 0})}
 function lChapter(n){return LQ[n]||(LQ[n]=lGet("https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/bn/"+n+".json").catch(function(e){delete LQ[n];throw e}))}
@@ -1734,29 +1759,69 @@ function lAyah(){var ch=1+Math.floor(Math.random()*114);
    note:"অনুবাদ: মুহিউদ্দীন খান"};
   if(part.length===1)p.text=part[0].translation;else p.body=part.map(function(v){return bn(v.id)+"। "+v.translation});
   return p})}
-var HB=[["bukhari","ben-bukhari","সহিহ বুখারি"],["muslim","ben-muslim","সহিহ মুসলিম"]];
-function lHadith(){var b=HB[Math.random()<.6?0:1],tries=0;
- var go=function(){var n=1+Math.floor(Math.random()*7000),base="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/"+b[1]+"/"+n;
-  return lGet(base+".min.json",base+".json").then(function(j){var h=j&&j.hadiths?j.hadiths[0]:j,t=String(h&&h.text||"").replace(/\s+/g," ").trim();var bc=(t.match(/[\u0980-\u09FF]/g)||[]).length,lc=(t.match(/[A-Za-z\u0980-\u09FF]/g)||[]).length;if(t.length<40||t.length>900||bc<lc*.75||/https?:/.test(t))throw 0;
-   var num=h.hadithnumber||n,rf=h.reference||{},has=rf.book&&rf.hadith,
-    p={live:1,id:b[0]+":"+(has?rf.book+"/"+rf.hadith:num),t:"hadith",src:b[2],ref:has?"বই "+bn(rf.book)+", হাদিস "+bn(rf.hadith):"হাদিস নং "+bn(num)+" (বাংলা সংস্করণ)",
-     url:has?"https://sunnah.com/"+b[0]+"/"+rf.book+"/"+rf.hadith:"https://sunnah.com/"+b[0],note:"বাংলা অনুবাদ: open hadith dataset। নিশ্চিত হতে উৎস লিংক দেখো।"};
-   if(t.length<=260)p.text=t;else p.body=[t];return p}).catch(function(){if(++tries<5)return go();throw 0})};
+var HB=[["bukhari","ben-bukhari","সহিহ বুখারি",97],["muslim","ben-muslim","সহিহ মুসলিম",56]];
+/* hadith: one request brings a whole chapter (section) of the open dataset, so many posts come from it and few requests are needed.
+   Only the text of the dataset is used, nothing is rewritten. If a chapter cannot be loaded, single hadith numbers are tried. */
+var HBUF=[],HSEC={};
+function hadithPost(b,h,n){var t=String(h&&h.text||"").replace(/\s+/g," ").trim();var bc=(t.match(/[ঀ-৿]/g)||[]).length,lc=(t.match(/[A-Za-zঀ-৿]/g)||[]).length;
+ if(t.length<40||t.length>900||bc<lc*.75||/https?:/.test(t))return null;
+ var num=h.hadithnumber||n,rf=h.reference||{},has=rf.book&&rf.hadith,
+  p={live:1,id:b[0]+":"+(has?rf.book+"/"+rf.hadith:num),t:"hadith",src:b[2],ref:has?"বই "+bn(rf.book)+", হাদিস "+bn(rf.hadith):"হাদিস নং "+bn(num)+" (বাংলা সংস্করণ)",
+   url:has?"https://sunnah.com/"+b[0]+"/"+rf.book+"/"+rf.hadith:"https://sunnah.com/"+b[0],note:"বাংলা অনুবাদ: open hadith dataset। নিশ্চিত হতে উৎস লিংক দেখো।"};
+ if(t.length<=260)p.text=t;else p.body=[t];return p}
+function hadithTake(){while(HBUF.length){var p=HBUF.pop();if(!LSEEN[p.id]){LSEEN[p.id]=1;return p}}return null}
+function lHadith(){var got=hadithTake();if(got)return Promise.resolve(got);var tries=0;
+ var root="editions/",tails=["https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/","https://fastly.jsdelivr.net/gh/fawazahmed0/hadith-api@1/","https://gcore.jsdelivr.net/gh/fawazahmed0/hadith-api@1/"];
+ var go=function(){var b=HB[Math.random()<.6?0:1],sec=1+Math.floor(Math.random()*b[3]);
+  return firstOk(tails.map(function(h){return lFetchT(h+root+b[1]+"/sections/"+sec+".json").then(function(j){if(!j||!j.hadiths||!j.hadiths.length)throw 0;return j})})).then(function(j){
+   var list=[];j.hadiths.forEach(function(h){var p=hadithPost(b,h,h.hadithnumber);if(p&&!LSEEN[p.id])list.push(p)});
+   for(var i=list.length-1;i>0;i--){var q=Math.floor(Math.random()*(i+1)),x=list[i];list[i]=list[q];list[q]=x}
+   HBUF=HBUF.concat(list.slice(0,40));var r=hadithTake();if(r)return r;throw 0}).catch(function(){if(++tries<4)return go();
+    /* last try: one single hadith number */
+    var n=1+Math.floor(Math.random()*7000),base=tails[0]+root+b[1]+"/"+n;
+    return lFetchT(base+".min.json").then(function(j){var h=j&&j.hadiths?j.hadiths[0]:j,p=hadithPost(b,h||{},n);if(!p||LSEEN[p.id])throw 0;LSEEN[p.id]=1;return p})})};
  return go()}
 /* learnFetch: resolves with the next batch of posts (an array; .fb is true when it had to use the fallback posts) */
 var LD={};
 var LSEEN={};
-function lReset(){LSEEN={};LD={}}
-function lCur(cat){var k=cat||"*";if(!LD[k]){LD[k]=CURATED.filter(function(p){return(!cat||p.cat===cat)&&!LSEEN[p.id]});for(var i=LD[k].length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=LD[k][i];LD[k][i]=LD[k][j];LD[k][j]=t}}
+function lReset(){LSEEN={};LD={};HBUF=[]}
+function lCur(cat){if(!AIPOSTS)return null;var k=cat||"*";if(!LD[k]){LD[k]=CURATED.filter(function(p){return(!cat||p.cat===cat)&&!LSEEN[p.id]});for(var i=LD[k].length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=LD[k][i];LD[k][i]=LD[k][j];LD[k][j]=t}}
  while(LD[k].length){var pick=LD[k].pop();if(LSEEN[pick.id])continue;LSEEN[pick.id]=1;return pick}return null}
+/* Endless sources, used together with the posts written into this file (AIPOSTS).
+   Endless sources: Quran verses, Bukhari and Muslim hadith (open datasets) and real books from Google Books
+   (title, author and the publisher's own description, with a link). Nothing is written by the app. */
+var AIPOSTS=true; /* the posts written into this file (CURATED) are on again, together with the endless live sources */
+/* Google Books works without a key, but a key from your Google account gives a much higher daily limit. Paste it between the quotes. */
+var GBKEY="";
+var GBW={islam:["ইসলাম","সীরাত","নবীদের কাহিনী","ইসলামি জীবনব্যবস্থা","আত্মশুদ্ধি","হাদিস","তাফসির","দোয়া ও যিকির"],
+ career:["ক্যারিয়ার","সময় ব্যবস্থাপনা","নেতৃত্ব","উৎপাদনশীলতা","ব্যবসা","দক্ষতা উন্নয়ন","যোগাযোগ দক্ষতা"],
+ health:["স্বাস্থ্য","পুষ্টি","ব্যায়াম","মানসিক স্বাস্থ্য","ঘুম","খাদ্যাভ্যাস","সুস্থ জীবন"],
+ life:["আত্মউন্নয়ন","অনুপ্রেরণা","জীবন বদলে দেওয়া","সুখ","অভ্যাস","সফলতা","ধৈর্য"]};
+GBW.book=GBW.islam.concat(GBW.career,GBW.health,GBW.life);
+var LB={},GSEEN={};
+function lBook(cat){cat=GBW[cat]?cat:"life";var buf=LB[cat]||(LB[cat]=[]);
+ var take=function(){while(buf.length){var p=buf.pop();if(!GSEEN[p.id]&&!LSEEN[p.id]){GSEEN[p.id]=1;LSEEN[p.id]=1;return p}}return null};
+ var got=take();if(got)return Promise.resolve(got);
+ var go=function(tries){var w=GBW[cat][Math.floor(Math.random()*GBW[cat].length)],off=tries?0:Math.floor(Math.random()*160);
+  var u="https://www.googleapis.com/books/v1/volumes?q="+encodeURIComponent(w)+"&langRestrict=bn&printType=books&maxResults=40&startIndex="+off+(GBKEY?"&key="+encodeURIComponent(GBKEY):"");
+  return lFetchT(u).then(function(j){var seenT={};
+   (j.items||[]).forEach(function(x){var v=x.volumeInfo||{},d=String(v.description||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim(),ti=String(v.title||"").trim();
+    var bc=(d.match(/[ঀ-৿]/g)||[]).length,lc=(d.match(/[A-Za-zঀ-৿]/g)||[]).length;
+    if(!ti||d.length<90||bc<lc*.6||seenT[ti])return;seenT[ti]=1;
+    var cut=d.length>1600?d.slice(0,1600).replace(/[^।.?!]*$/,"").trim()||d.slice(0,1600)+"…":d,au=(v.authors||[]).join(", ");
+    buf.push({live:1,id:"gb:"+x.id,cat:cat,src:"Google Books",ref:au||"Google Books",url:v.infoLink||("https://books.google.com/books?id="+x.id),title:ti,body:[cut],
+     note:"বইয়ের বিবরণ প্রকাশকের দেওয়া (Google Books)। এটি বইয়ের মূল পাঠ নয়। বই পড়ে নিশ্চিত হয়ে নাও।"})});
+   for(var i=buf.length-1;i>0;i--){var q=Math.floor(Math.random()*(i+1)),tmp=buf[i];buf[i]=buf[q];buf[q]=tmp}
+   var r=take();if(r)return r;if(tries<2)return go(tries+1);throw 0})};
+ return go(0)}
 function learnFetch(offset,kind,count){var jobs=[],kinds=[],i,r;
- for(i=0;i<count;i++){var k=kind;if(kind==="all"){r=Math.random();k=r<.3?"ayah":r<.55?"hadith":"cur"}
-  kinds.push(k);jobs.push(k==="ayah"?lAyah().catch(function(){return null}):k==="hadith"?lHadith().catch(function(){return null}):Promise.resolve(lCur(k==="cur"?null:k)).then(function(c){if(c)return c;return(Math.random()<.5?lAyah():lHadith()).catch(function(){return null})}))}
+ for(i=0;i<count;i++){var k=kind;if(kind==="all"){r=Math.random();k=r<.3?"ayah":r<.6?"hadith":"cur"}
+  kinds.push(k);jobs.push(k==="ayah"?lAyah().catch(function(){return null}):k==="hadith"?lHadith().catch(function(){return null}):Promise.resolve(lCur(k==="cur"?null:k)).then(function(c){if(c)return c;var cats=["islam","career","health","life","book"],cc=k==="cur"?cats[Math.floor(Math.random()*cats.length)]:k,rel=(cc==="islam"||cc==="book")&&Math.random()<.4;return(rel?(Math.random()<.5?lAyah():lHadith()):lBook(cc)).catch(function(){return lHadith().catch(function(){return lAyah().catch(function(){return null})})})}))}
  return Promise.all(jobs).then(function(res){var out=[];out.fb=false;
   out.none=0;
   res.forEach(function(p,j){if(p){out.push(p);return}var kk=kinds[j],pool=[];
-   if(kk==="ayah"||kk==="hadith")pool=LEARN.filter(function(x){return x.t===kk&&!LSEEN[x.id]});
-   else if(kind==="all")pool=LEARN.filter(function(x){return!LSEEN[x.id]});
+   if(AIPOSTS){if(kk==="ayah"||kk==="hadith")pool=LEARN.filter(function(x){return x.t===kk&&!LSEEN[x.id]});
+   else if(kind==="all")pool=LEARN.filter(function(x){return!LSEEN[x.id]})}
    if(pool.length){var f=pool[Math.floor(Math.random()*pool.length)];LSEEN[f.id]=1;out.fb=true;out.push(f)}else out.none++});
   return out})}
 
@@ -1809,9 +1874,10 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
   el.innerHTML='<p class="lpld">তাফসীর লোড হচ্ছে…</p>';var keys=el.dataset.tfk.split(",");
   Promise.all(keys.map(lTafsir)).then(function(res){var h="";
    var prev="";res.forEach(function(r,i){if(!r||r.t===prev)return;prev=r.t;var a=keys[i].split(":");
-    h+='<div class="lptf"><small>সূরা '+esc(SURA[+a[0]-1])+' '+bn(a[0])+':'+bn(a[1])+'</small>'+tfCut(r.t).split("\n").map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'<a href="https://quran.com/'+a[0]+':'+a[1]+'/tafsirs/'+r.slug+'" target="_blank" rel="noopener noreferrer">পুরো তাফসীর ↗</a><em>'+esc(r.n)+'</em></div>'});
+    h+='<div class="lptf"><small>সূরা '+esc(SURA[+a[0]-1])+' '+bn(a[0])+':'+bn(a[1])+'</small>'+tfCut(r.t).split("\n").map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'<a href="https://quran.com/'+a[0]+':'+a[1]+(r.id?'/tafsirs/'+r.slug:'')+'" target="_blank" rel="noopener noreferrer">পুরো তাফসীর ↗</a><em>'+esc(r.n)+'</em></div>'});
    var k0=keys[0].split(":");
-   el.innerHTML=h||'<p class="lpld">এই আয়াতের তাফসীর এখন পাওয়া যায়নি। <a href="https://quran.com/'+k0[0]+':'+k0[1]+'/tafsirs/'+TF[0]+'" target="_blank" rel="noopener noreferrer">Quran.com এ দেখো ↗</a></p>'})})};
+   if(!h&&!el.dataset.rt1){el.dataset.rt1="1";keys.forEach(function(k){delete LT[k]});el.dataset.done="";setTimeout(tfFill,1200);return}
+   el.innerHTML=h||'<p class="lpld">এই আয়াতের তাফসীর এখন পাওয়া যায়নি। <a href="https://quran.com/'+k0[0]+':'+k0[1]+'/tafsirs/'+TF[0].slug+'" target="_blank" rel="noopener noreferrer">Quran.com এ দেখো ↗</a> <button type="button" class="lpre" data-rt>আবার চেষ্টা করো</button></p>';var rt=el.querySelector("[data-rt]");if(rt)rt.onclick=function(){keys.forEach(function(k){delete LT[k]});el.dataset.rt1="";el.dataset.done="";tfFill()}})})};
  var hydrate=function(){tfFill();[].forEach.call(fd.querySelectorAll("[data-q]"),function(el){if(el.dataset.done)return;var bx=el.closest(".lpx");if(bx&&bx.hidden)return;el.dataset.done="1";
   var m=/^(\d+):(\d+)(?:-(\d+))?$/.exec(el.dataset.q);if(!m){el.remove();return}var ch=+m[1],a=+m[2],b=+(m[3]||m[2]);
   lChapter(ch).then(function(c){var vs=(c.verses||[]).filter(function(v){return v.id>=a&&v.id<=b});if(!vs.length)throw 0;
@@ -1830,7 +1896,7 @@ function learnInit(){var root=$("lrn");if(!root||learnInit.done)return;learnInit
   learnFetch(offset,F,4).then(function(list){[].forEach.call(fd.querySelectorAll(".lpsk"),function(x){x.remove()});if(ft!==F||view!=="feed"){loading=false;return}
    offset+=list.length;var fresh=list.filter(function(p){if(seen[p.id])return false;seen[p.id]=1;return true}),note="";
    if(list.fb&&!warned){warned=true;note='<p class="lend bnf">ইন্টারনেট পাওয়া যায়নি, সংরক্ষিত পোস্ট দেখানো হচ্ছে।</p>'}
-   miss=fresh.length?0:miss+1;if(fresh.length)cyc=false;if(!fresh.length&&(!list.length||miss>=3)&&!cyc&&!ended){cyc=true;lReset();seen={};miss=0}else if(!fresh.length&&(!list.length||miss>=3)&&!ended){ended=true;note+='<p class="lend bnf">'+(list.fb?"ইন্টারনেট ছাড়া আর নতুন পোস্ট নেই। নেট চালু করে রিফ্রেশ করো।":"এই বিভাগের সব পোস্ট দেখা হয়েছে। রিফ্রেশ করলে নতুন করে সাজানো হবে।")+'</p>'}
+   miss=fresh.length?0:miss+1;if(fresh.length)cyc=false;if(!fresh.length&&(!list.length||miss>=3)&&!cyc&&!ended){cyc=true;lReset();seen={};miss=0}else if(!fresh.length&&(!list.length||miss>=3)&&!ended){ended=true;note+='<p class="lend bnf">'+"নতুন পোস্ট আনা যাচ্ছে না। ইন্টারনেট ঠিক আছে কি না দেখে রিফ্রেশ করো।"+'</p>'}
    fd.insertAdjacentHTML("beforeend",fresh.map(card).join("")+note);hydrate();loading=false;
    if(!fresh.length&&miss<4)setTimeout(check,200);else check()})};
  var check=function(){if(view!=="feed"||loading)return;var r=sn.getBoundingClientRect();if(r.top>0&&r.top<innerHeight+600&&sn.offsetParent!==null)more()};
@@ -1990,26 +2056,32 @@ function tab(t){if(t==="learn")try{learnInit()}catch(e){}document.querySelectorA
 var URGE_DEFAULT=15,URGE_MAX=180;
 function urgeMinutes(v){v=Math.round(+v);return v>=1?Math.min(URGE_MAX,v):URGE_DEFAULT}
 function mmss(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
-function openUrge(){var st=["Relax and stay calm. Then talk to yourself with kind, good words.","Leave the place. Go near people.","Make wudu with cold water. Pray 2 rakat.","Walk, or do push-ups.","Say Astaghfirullah and La hawla wala quwwata illa billah."],WT=[2,3,3,4,3],WS=12;
- modal('<h3><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/></svg>Feeling an urge?</h3><p class="up">It is a wave. It rises, then it passes. Allah is with you.</p><div class="tl">'+st.map(function(t){return'<div class="st">'+t+'</div>'}).join("")+'</div>'
+function openUrge(){var st=["Relax and stay calm. Then talk to yourself with kind, good words.","Leave the place. Go near people.","Make wudu with cold water. Pray 2 rakat.","Walk, or do push-ups.","Say Astaghfirullah and La hawla wala quwwata illa billah."],WT=[90,30,420,60,300],last=WT.length-1,SN=["Stay calm","Leave the place","Wudu and 2 rakat","Walk or push-ups","Astaghfirullah"];
+ /* every step has its own timer. Start runs step 1. Next moves to the following step. Stop goes back to the start. */
+ var tm=function(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+ var sv=function(d){return'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+ var IC={start:sv('<path d="M8 5v14l11-7z" fill="currentColor"/>'),next:sv('<path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/>'),close:sv('<path d="M6 6l12 12M18 6L6 18"/>'),stop:sv('<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>')};
+ modal('<h3><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/></svg>Feeling an urge?</h3><p class="up">It is a wave. It rises, then it passes. Allah is with you.</p><div class="tl">'+st.map(function(t,i){return'<div class="st"><span class="stt">'+tm(WT[i])+'</span>'+t+'</div>'}).join("")+'</div>'
   +'<div class="ubx"><div class="uwv" id="uwv"><div class="uwt" id="uwt"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q25 0 50 8T100 8T150 8T200 8V100H0Z"/></svg></div><b id="ut" role="timer"></b></div>'
-  +'<div class="ucr"><p id="um"></p><div class="ust"><button type="button" id="udn" aria-label="One minute less">−</button><label><input id="uin" type="number" inputmode="numeric" min="1" max="'+URGE_MAX+'" aria-label="Minutes"><span>min</span></label><button type="button" id="uup" aria-label="One minute more">+</button></div><button type="button" class="go" id="us"></button></div></div><button class="cb" id="cl">Close</button>');
- $("mbx").classList.add("leafy","urge");$("cl").onclick=close;
- var mins=urgeMinutes(D&&D.urgeMin),running=false;
- /* level = share of time left: 1 = full, 0.5 = half time, 0 = empty */
+  +'<div class="ucr"><p id="um" aria-live="polite"></p><div class="uct"><button type="button" class="go" id="us"></button><button type="button" class="ub2" id="ux"></button></div></div></div>');
+ $("mbx").classList.add("leafy","urge");
+ var idx=0,phase="idle",end=0,steps=[].slice.call(document.querySelectorAll(".urge .tl .st"));
  var show=function(sec,level){$("ut").textContent=mmss(sec);$("uwt").style.height=level*100+"%"};
- var steps=[].slice.call(document.querySelectorAll(".urge .tl .st")),mark=function(i){steps.forEach(function(e,k){e.classList.toggle("dn",k<i);e.classList.toggle("cur",k===i);e.classList.toggle("up",k>i)})};
- var idle=function(msg){running=false;clearInterval(urgeT);$("uwv").classList.remove("run");$("uin").value=mins;$("uin").disabled=$("udn").disabled=$("uup").disabled=false;$("us").textContent="Start";$("um").textContent=msg||"Set your time";steps.forEach(function(e){e.classList.remove("dn","cur","up")});show(mins*60,1)};
- var setMinutes=function(v){mins=urgeMinutes(v);if(D){D.urgeMin=mins;save()}idle()};
- $("udn").onclick=function(){setMinutes(Math.max(1,mins-1))};$("uup").onclick=function(){setMinutes(mins+1)};
- $("uin").onchange=function(){setMinutes(this.value)};
- $("uin").oninput=function(){if(+this.value>=1){mins=urgeMinutes(this.value);show(mins*60,1)}};
- $("us").onclick=function(){if(running){idle();return}setMinutes($("uin").value);
-  var total=mins*60,end=Date.now()+total*1000;running=true;wake();$("uwv").classList.add("run");$("uin").disabled=$("udn").disabled=$("uup").disabled=true;this.textContent="Stop";$("um").textContent="Ride the wave.";
-  var tick=function(){var left=Math.max(0,end-Date.now()),t=Math.ceil(left/1000),f=1-left/(total*1000),c=0,ix=0,k;for(k=0;k<WT.length;k++){c+=WT[k]/WS;if(f<c){ix=k;break}ix=k}
-   show(t,left/(total*1000));if(t){mark(ix);$("um").textContent="Step "+(ix+1)+" of "+WT.length}else{idle("Alhamdulillah. You won.");$("ut").textContent="Done";$("uwt").style.height="0%";mark(WT.length);mood("urge")}};
-  tick();urgeT=setInterval(tick,250)};
- idle()}
+ var btn=function(el,key,label){el.innerHTML=IC[key]+(el===$("us")?"<span>"+label+"</span>":"");el.setAttribute("aria-label",label);el.title=label;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")};
+ var mark=function(){steps.forEach(function(e,k){var dn=phase==="fin"||(phase==="done"?k<=idx:k<idx),cur=phase==="run"&&k===idx;e.classList.toggle("dn",dn);e.classList.toggle("cur",cur);e.classList.toggle("up",!dn&&!cur&&phase!=="idle")})};
+ var ctl=function(){var on=phase==="run"||phase==="done";btn($("us"),on?"next":"start",on?"Next":phase==="fin"?"Again":"Start");btn($("ux"),on?"stop":"close",on?"Stop":"Close");$("ux").classList.toggle("stop",on);$("us").classList.toggle("hot",phase==="done")};
+ var reset=function(){clearInterval(urgeT);phase="idle";idx=0;$("uwv").classList.remove("run");show(WT[0],1);$("um").textContent="Step 1 of "+WT.length+". Tap start when you are ready.";mark();ctl()};
+ var win=function(){clearInterval(urgeT);phase="fin";idx=0;$("uwv").classList.remove("run");$("ut").textContent="Done";$("uwt").style.height="0%";$("um").textContent="Alhamdulillah. You won.";mark();ctl();mood("urge");tell("\ud83c\udf19 Alhamdulillah. You won.","All "+WT.length+" steps are done. The wave has passed.","urge")};
+ var tell=function(h,b,tag){if(document.hidden&&window.urgeNotify)window.urgeNotify(h,b,tag,[300,150,300,150,300])};
+ var tick=function(){var left=Math.max(0,end-Date.now()),t=Math.ceil(left/1000);show(t,left/(WT[idx]*1000));
+  if(t>0)return;clearInterval(urgeT);$("uwv").classList.remove("run");
+  if(idx===last){win();return}
+  phase="done";$("um").textContent="Step "+(idx+1)+" done. Tap next.";mark();ctl();mood("step");tell("\ud83c\udf3f Step "+(idx+1)+" of "+WT.length+" done","Well done. Next: "+SN[idx+1]+". Tap to open.","urge")};
+ var begin=function(i){clearInterval(urgeT);idx=i;phase="run";end=Date.now()+WT[i]*1000;wake();if(window.urgeAsk)window.urgeAsk();$("uwv").classList.add("run");$("um").textContent="Step "+(i+1)+" of "+WT.length+". Ride the wave.";mark();ctl();show(WT[i],1);urgeT=setInterval(tick,250)};
+ document.addEventListener("visibilitychange",function(){if(!document.hidden&&phase==="run"&&$("us"))tick()});
+ $("us").onclick=function(){if(phase==="run"||phase==="done"){if(idx>=last)win();else begin(idx+1)}else begin(0)};
+ $("ux").onclick=function(){if(phase==="run"||phase==="done")reset();else close()};
+ reset()}
 function openDr(){$("dr").classList.add("open");$("dov").classList.add("show");drawList()}
 function closeDr(){$("dr").classList.remove("open");$("dov").classList.remove("show")}
 $("tasksb").onclick=openDr;
@@ -2260,11 +2332,11 @@ clock();setInterval(clock,1000);
     } catch (e) { return undefined; }
   }
   /* resolves to true when the phone or computer showed the notification */
-  function systemNotify(heading, body, tag) {
+  function systemNotify(heading, body, tag, vib) {
     if (permission() !== "granted") return Promise.resolve(false);
     var options = {
       body: body, tag: "111days-" + tag, renotify: true, timestamp: Date.now(), lang: "en",
-      icon: drawIcon(192, false), badge: drawIcon(96, true), vibrate: [200, 100, 200],
+      icon: drawIcon(192, false), badge: drawIcon(96, true), vibrate: vib || [200, 100, 200],
       data: { url: location.href.split("#")[0] }
     };
     return serviceWorker().then(function (reg) {
@@ -2274,6 +2346,9 @@ clock();setInterval(clock,1000);
       return true;
     }).catch(function () { return false; });
   }
+  /* the Feeling urge timer uses these: ask once when it starts, tell the phone when a step ends */
+  window.urgeNotify = function (heading, body, tag, vib) { return systemNotify(heading, body, tag, vib); };
+  window.urgeAsk = function () { askPermission(function () {}); };
   /* a box inside the page, used only when a notification cannot be shown */
   function showInPage(tag, heading, body, info) {
     info = info || {};
