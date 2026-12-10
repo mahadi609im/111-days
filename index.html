@@ -933,10 +933,10 @@ main:has(section[data-p="urge"]:not([hidden])) > p.tiny{display:none}
 .calg button:disabled{opacity:.3;cursor:default}
 .calg button.off{color:var(--mute);opacity:.5}.calg button.fu{color:var(--mute)}
 .calg button.rg{background:rgba(var(--emr),.16)}
-.calg button.rg:nth-child(7n+1){border-radius:99px 0 0 99px}.calg button.rg:nth-child(7n){border-radius:0 99px 99px 0}
+.calg button.bl{border-top-left-radius:20px;border-bottom-left-radius:20px}.calg button.br{border-top-right-radius:20px;border-bottom-right-radius:20px}
 .calg button.rs,.calg button.re{color:var(--onem,#06150f);font-weight:800}
-.calg button.rs{background:radial-gradient(circle 19px at 50% 50%,var(--em) 96%,transparent 100%),linear-gradient(90deg,transparent 50%,rgba(var(--emr),.16) 50%);border-radius:0}
-.calg button.re{background:radial-gradient(circle 19px at 50% 50%,var(--em) 96%,transparent 100%),linear-gradient(90deg,rgba(var(--emr),.16) 50%,transparent 50%);border-radius:0}
+.calg button.rs{background:radial-gradient(circle 19px at 50% 50%,var(--em) 96%,transparent 100%),linear-gradient(90deg,transparent 50%,rgba(var(--emr),.16) 50%)}
+.calg button.re{background:radial-gradient(circle 19px at 50% 50%,var(--em) 96%,transparent 100%),linear-gradient(90deg,rgba(var(--emr),.16) 50%,transparent 50%)}
 .calg button.rs.re{background:radial-gradient(circle 19px at 50% 50%,var(--em) 96%,transparent 100%)}
 .calg button.sp{background:radial-gradient(circle 19px at 50% 50%,var(--red) 96%,transparent 100%),rgba(var(--emr),.16);color:#fff;font-weight:800}
 .calg button.tdy{font-weight:800}
@@ -1099,6 +1099,45 @@ main:has(section[data-p="urge"]:not([hidden])) > p.tiny{display:none}
 .hqn b{font:800 34px/1 system-ui;letter-spacing:-1px;color:var(--em)}.hqn span{font-size:11px;color:var(--mute);margin-top:2px}
 .hqt{min-width:0;align-self:center}.hqt small{display:block;font:700 11px system-ui;letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}.hqt p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.hq{animation:none}}
+.hq{margin-top:0;gap:10px;align-items:center}
+.hqn{display:flex;align-items:baseline;gap:4px;min-width:0;padding-right:10px}
+.hqn::after{width:2px;top:1px;bottom:1px}
+.hqn b{font-size:18px;letter-spacing:0}.hqn span{margin:0;font-size:11px}
+.hqt small{font-size:11px;letter-spacing:.5px}
+.mds{padding-bottom:6px}
+.hq{display:block;margin:14px 0 0;padding:0;text-align:center;font-size:12.5px;color:var(--mute);animation:hqin .3s ease-out}
+.hq b{display:inline-block;margin-right:8px;padding:3px 10px;border-radius:99px 99px 99px 99px;background:rgba(var(--emr),.16);color:var(--em);font-size:12.5px}
+.hq span{display:inline}
+.mds{padding-bottom:2px}
+.chh{padding:22px 16px 18px;background:radial-gradient(90% 70% at 50% 0,rgba(var(--emr),.22),transparent 70%),color-mix(in srgb,var(--em) 6%,var(--card))}
+.gg{position:relative;width:100%;max-width:300px;margin:0 auto}
+.gg svg{display:block;width:100%;overflow:visible}
+.gg .gt,.gg .gf{fill:none;stroke-width:14;stroke-linecap:round}
+.gg .gt{stroke:rgba(var(--emr),.16)}
+.gg .gf{stroke:var(--em);transition:stroke-dasharray .9s cubic-bezier(.3,1.1,.5,1)}
+.gg .gk{fill:var(--em);filter:drop-shadow(0 0 7px rgba(var(--emr),.8))}
+.ggn{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+.ggn b{display:block;font:800 60px/1 system-ui;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.ggn span{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
+.chh .cht{margin-top:12px}
+.chh .chd{margin-top:14px;padding:0 4px}
+.chh .chs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.chh .chs span{padding:11px 4px 9px;border-radius:16px 5px 16px 5px;background:rgba(var(--emr),.1)}
+.chh .chd span:first-child,.chh .chd span:last-child{flex:none;white-space:nowrap}.chh .chd span:nth-child(2){flex:1;min-width:0;font-size:11.5px}
+.chh{padding:20px 16px 18px;background:color-mix(in srgb,var(--em) 6%,var(--card))}
+.chh .hh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;text-align:left}
+.chh .chnum b{font-size:64px}.chh .chnum span{margin-top:4px}
+.chh .cht{margin:0 0 4px;font-size:15px}
+.dw{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cs),1fr));gap:4px;margin-top:18px}
+.dc{display:block;aspect-ratio:1;border-radius:35% 12% 35% 12%;background:rgba(var(--emr),.12);animation:dcin .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*9ms)}
+.dc.k{background:var(--em)}
+.dc.x{background:var(--red)}
+.dc.o{background:rgba(var(--emr),.12)}
+.dc.t{background:var(--em);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--em);animation:dcin .35s both,dct 1.8s ease-in-out .5s infinite}
+@keyframes dcin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes dct{50%{box-shadow:0 0 0 2px var(--card),0 0 0 7px rgba(var(--emr),.35)}}
+@media (prefers-reduced-motion:reduce){.dc,.dc.t{animation:none}}
+.chh .chd{margin-top:14px}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -1169,7 +1208,7 @@ try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc"
 </section>
 <p class="tiny">Saved automatically. Your data stays only in this browser on this device.</p>
 <section data-p="urge" hidden>
-<div class="uhd"><button type="button" id="ubk" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b>Clean challenge</b></div>
+<div class="uhd"><b>Clean challenge</b></div>
 <div id="ujn"></div>
 </section>
 
@@ -2334,7 +2373,7 @@ function openUrge(){var st=["Relax and stay calm. Then talk to yourself with kin
 function openDr(){$("dr").classList.add("open");$("dov").classList.add("show");drawList()}
 function closeDr(){$("dr").classList.remove("open");$("dov").classList.remove("show")}
 $("tasksb").onclick=openDr;
-document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});$("ubk").onclick=function(){tab("today")};
+document.querySelectorAll(".bn button[data-t]").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 $("path").onclick=function(e){var n=e.target.closest(".nd");if(!n)return;var j=+n.getAttribute("data-j"),st=n.getAttribute("data-s"),k=n.getAttribute("data-k"),t;
  var was=n.classList.contains("sel");[].forEach.call($("path").querySelectorAll(".nd.sel"),function(x){x.classList.remove("sel")});if(was){$("ptip").textContent=PTIP;return}n.classList.add("sel");
  if(st==="lock")t="Step "+j+" \u00b7 locked until you get there";
@@ -2421,7 +2460,8 @@ $("dmv").onclick=function(){$("lg").hidden=true;enterDemo()};
   function paint(){var y=o.y,m=o.m,first=new Date(y,m,1),lead=first.getDay(),n=new Date(y,m+1,0).getDate(),h,i,v=ym(y,m);
    h='<div class="calh"><button type="button" data-n="-1" aria-label="Previous month"'+(v<=o.minYM?" disabled":"")+'>'+CH+'<path d="M15 6l-6 6 6 6"/></svg></button><b>'+first.toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</b><button type="button" data-n="1" aria-label="Next month"'+(v>=o.maxYM?" disabled":"")+'>'+CH+'<path d="M9 6l6 6-6 6"/></svg></button></div><div class="calw">'+["S","M","T","W","T","F","S"].map(function(x){return"<span>"+x+"</span>"}).join("")+'</div><div class="calg">';
    for(i=0;i<lead;i++)h+="<i></i>";
-   for(i=1;i<=n;i++){var k=y+"-"+pad(m+1)+"-"+pad(i),t0=new Date(y,m,i).getTime();h+='<button type="button" data-k="'+k+'" class="'+o.cls(k,t0)+'"'+(o.dis&&o.dis(k,t0)?" disabled":"")+' aria-label="'+new Date(t0).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+'">'+i+'</button>'}
+   var cs=[],bd=[];for(i=1;i<=n;i++){cs[i]=o.cls(y+"-"+pad(m+1)+"-"+pad(i),new Date(y,m,i).getTime());bd[i]=/(^| )(rg|rs|re|sp)( |$)/.test(cs[i])&&!/(^| )rs re( |$)|(^| )re rs( |$)/.test(cs[i])}
+    for(i=1;i<=n;i++){var k=y+"-"+pad(m+1)+"-"+pad(i),t0=new Date(y,m,i).getTime(),wd=new Date(y,m,i).getDay(),cap=bd[i]?(!bd[i-1]||wd===0?" bl":"")+(!bd[i+1]||wd===6?" br":""):"";h+='<button type="button" data-k="'+k+'" class="'+cs[i]+cap+'"'+(o.dis&&o.dis(k,t0)?" disabled":"")+' aria-label="'+new Date(t0).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+'">'+i+'</button>'}
    host.innerHTML=h+"</div>";
    [].forEach.call(host.querySelectorAll("[data-n]"),function(b){b.onclick=function(){o.m+=+b.dataset.n;if(o.m<0){o.m=11;o.y--}if(o.m>11){o.m=0;o.y++}if(o.nav)o.nav();paint();buzz(8)}});
    [].forEach.call(host.querySelectorAll("[data-k]"),function(b){b.onclick=function(){o.on(b.dataset.k);paint()}})}
@@ -2436,7 +2476,7 @@ $("dmv").onclick=function(){$("lg").hidden=true;enterDemo()};
   el("clgc").onclick=close;el("clgo").onclick=function(){if(!(a&&b))return;close();fn(a,b);buzz(30)}}
  function startNew(){rangePick("Your challenge","Tap the first day, then the last day. It can start today, earlier, or later.","Start challenge",null,null,function(a,b){var o=D.cl&&D.cl.u;D.cl=mk(a,b);vw=null;selK=null;save();tab("urge")})}
  window.chHome=function(){if(!D)return;if(cl()){tab("urge");return}
-  md('<h3>Clean challenge</h3><p class="cs" style="margin:6px 0 0">No challenge is running. Pick the first and last day on a calendar. It keeps counting after that, so it can reach 100, 200, 300 days and more.</p><button class="go" id="chs">Start a challenge</button><button class="sec" style="width:100%;margin-top:8px" id="chu">Feeling an urge now</button><button class="cb" id="chc">Close</button>');
+  md('<h3>Clean challenge</h3><p class="cs" style="margin:6px 0 0">No challenge is running. Pick the first and last day on a calendar. It keeps counting after that, so it can reach 100, 200, 300 days and more.</p><button class="go" id="chs">Start a challenge</button><button class="sec" style="width:100%;margin-top:8px;background:var(--or);color:#1a1000;font-weight:700" id="chu">Feeling an urge now</button><button class="cb" id="chc">Close</button>');
   el("chc").onclick=close;el("chu").onclick=function(){close();openUrge()};el("chs").onclick=startNew}
  function runsAll(c){return(c.runs||[]).concat([{s:c.s,e:Infinity,cur:1}])}
  function dayInfo(c,t0){var t1=t0+DAY,f={clean:0,slip:null,ms:0,run:null},now=Date.now();
@@ -2447,29 +2487,31 @@ $("dmv").onclick=function(){$("lg").hidden=true;enterDemo()};
   if(t0>now)return"<b>"+dt+"</b>"+tag+(f.ms?" \u00b7 Day "+f.ms+" if you keep going":tag?"":" \u00b7 Ahead of you");
   if(f.clean){x=Math.round((t0-kt(dk(f.run.s)))/DAY)+1;return"<b>"+dt+"</b> \u00b7 Run day "+x+tag+(f.ms?" \u00b7 "+f.ms+" "+s(f.ms)+" milestone reached":"")}
   return"<b>"+dt+"</b>"+(tag||" \u00b7 Outside your challenge")}
- function reachT(c,m){var t=0;(c.runs||[]).forEach(function(r){if(!t&&runDays(r)>=m)t=r.s+m*DAY});if(!t&&days(c)>=m)t=c.s+m*DAY;return t}
+ function reachT(c,m){return days(c)>=m?c.s+m*DAY:0}
  /* milestones: leaf tiles on a stem, like the mission path. Only the day counts are shown */
  var MCO={1:"#4ade80",3:"#fb7185",7:"#fb923c",14:"#facc15",21:"#34d399",30:"#a78bfa",45:"#38bdf8",60:"#f472b6",90:"#60a5fa",100:"#f59e0b",150:"#2dd4bf",200:"#c084fc",250:"#fde047",300:"#818cf8",365:"#fbbf24",500:"#22d3ee",730:"#e879f9",1000:"#fb923c"},msSel=0;
  function msPanel(c,bs,d,m){var rc=bs>=m,rt=rc?reachT(c,m):0,left=Math.max(0,m-d);
   return'<div class="vsd" style="--ic:'+MCO[m]+'"><b>'+m+' '+s(m)+'</b><small>'+(rc?"Reached"+(rt?" on "+dtxt(rt):""):left+" "+s(left)+" to go · around "+dshort(c.s+m*DAY))+'</small><p>'+MSG[m]+'</p></div>'}
- function msTxt(c,bs,d,m){var rc=bs>=m,rt=rc?reachT(c,m):0,left=Math.max(0,m-d);return'<div class="hqn"><b>'+m+'</b><span>'+s(m)+'</span></div><div class="hqt"><small>'+(rc?"Reached"+(rt?" · "+dtxt(rt):""):left+" "+s(left)+" to go · around "+dshort(c.s+m*DAY))+'</small><p>'+MSG[m]+'</p></div>'}
+ function msTxt(c,bs,d,m){var rc=bs>=m,rt=rc?reachT(c,m):0,left=Math.max(0,m-d);return'<b>'+m+' '+s(m)+'</b><span>'+(rc?"Reached"+(rt?" · "+dtxt(rt):""):left+" "+s(left)+" to go · around "+dshort(c.s+m*DAY))+'</span>'}
  function msPath(c,bs,d){var nI=MSC.findIndex(function(m){return bs<m});if(nI<0)nI=MSC.length;if(!msSel||MSC.indexOf(msSel)<0)msSel=MSC[Math.min(nI,MSC.length-1)];var h='';
   MSC.forEach(function(m,k){var rc=bs>=m,nx=k===nI,left=Math.max(0,m-d),pv=k?MSC[k-1]:0,pr=Math.max(0,Math.min(100,(d-pv)/(m-pv)*100));
    h+='<button type="button" class="mdl'+(rc?" rch":nx?" nx":"")+(m===msSel?" on":"")+'" data-m="'+m+'"><span class="mdc">'+(nx?'<svg class="mdr" viewBox="0 0 80 80" aria-hidden="true"><circle class="mr0" cx="40" cy="40" r="37"/><circle class="mr1" cx="40" cy="40" r="37" pathLength="100" stroke-dasharray="'+pr.toFixed(0)+' 100" transform="rotate(-90 40 40)"/></svg>':'')+'<b>'+m+'</b></span><small>'+(nx?left+" to go":s(m))+'</small></button>'});
   return'<div class="mds" id="clm">'+h+'</div><div class="hq" id="hmsg">'+msTxt(c,bs,d,msSel)+'</div>'}
  function msFocus(sm){var z=el("clm"),q=z&&z.querySelector(".mdl.on");if(z&&q)z.scrollTo({left:q.offsetLeft-(z.clientWidth-q.offsetWidth)/2,behavior:sm?"smooth":"auto"})}
  window.drawClean=function(){var box=el("ujn"),sec=document.querySelector('section[data-p="urge"]');if(!box||!D||!sec||sec.hidden)return;var c=cl();if(!c){tab("today");return}
-  var now=new Date(),tk=dk(now),tY=now.getFullYear(),tM=now.getMonth(),d=days(c),n=nextMs(d),p=topMs(d),runs=c.runs||[],bs=best(c),got=MSC.filter(function(m){return bs>=m}).length,
+  var now=new Date(),tk=dk(now),tY=now.getFullYear(),tM=now.getMonth(),d=days(c),n=nextMs(d),p=topMs(d),runs=c.runs||[],bs=best(c),got=MSC.filter(function(m){return d>=m}).length,
    oK=dk(c.o),hasT=!!c.t,future=c.s>Date.now(),total=0,idx=0,left=0,f;
   if(hasT){total=Math.round((kt(c.t)-kt(oK))/DAY)+1;idx=Math.min(total,Math.max(0,Math.round((kt(tk)-kt(oK))/DAY)+1));left=Math.max(0,total-idx);f=idx/total}else f=(d-p)/(n-p);
   if(!vw)vw={y:tY,m:tM};
   var mid=hasT?(future?"Starts in "+Math.ceil((c.s-Date.now())/DAY)+" "+s(Math.ceil((c.s-Date.now())/DAY)):idx>=total&&Date.now()>=kt(c.t)+DAY?"<b>Challenge complete</b>":"<b>Day "+idx+" of "+total+"</b> \u00b7 "+left+" "+s(left)+" left"):"<b>Next: "+n+" "+s(n)+"</b>";
-  var h='<div class="chh"><div class="chnum"><b>'+d+'</b><span>'+s(d)+' clean</span></div><div class="cht" id="clt">'+live(c)+'</div>'
-   +'<div class="chb"><i style="width:'+Math.max(0,Math.min(100,f*100)).toFixed(1)+'%"></i></div><div class="chd"><span>'+(hasT?dshort(kt(oK)):'')+'</span><span>'+mid+'</span><span>'+(hasT?dshort(kt(c.t)):'')+'</span></div>'
+  var wTot=hasT?total:Math.round((c.s+n*DAY-kt(oK))/DAY)+1,wN=Math.max(1,Math.min(400,wTot)),wCs=wN<=100?15:wN<=160?12:wN<=260?9:7,wall='',wi,wt,wf,wcl,nowT=Date.now();
+  for(wi=0;wi<wN;wi++){wt=kt(oK)+wi*DAY;wt=new Date(new Date(kt(oK)).getFullYear(),new Date(kt(oK)).getMonth(),new Date(kt(oK)).getDate()+wi).getTime();wf=dayInfo(c,wt);wcl=wf.slip?"x":dk(wt)===tk?"t":wt>nowT?"f":wf.clean?"k":"o";wall+='<i class="dc '+wcl+'" style="--i:'+Math.min(wi,80)+'"></i>'}
+  var h='<div class="chh"><div class="hh"><div class="chnum"><b>'+d+'</b><span>'+s(d)+' clean</span></div><div class="cht" id="clt">'+live(c)+'</div></div><div class="dw" style="--cs:'+wCs+'px">'+wall+'</div>'
+   +'<div class="chd"><span>'+(hasT?dshort(kt(oK)):'')+'</span><span>'+mid+'</span><span>'+(hasT?dshort(kt(c.t)):'')+'</span></div>'
    +'<div class="chs"><span><b>'+runs.length+'</b>Slips</span><span><b>'+bs+'</b>Best run</span><span><b>'+(D.urges||0)+'</b>Urges won</span></div></div>'
    +'<button type="button" class="go chu" id="clus">Feeling an urge now</button>'
    +'<div class="chsec"><h4>Calendar</h4><div class="cal" id="calt"></div><p class="cdt" id="cdt"></p></div>'
-   +'<div class="chsec"><h4>Milestones <em>'+got+' of '+MSC.length+'</em></h4>'+msPath(c,bs,d)+'</div>'
+   +'<div class="chsec"><h4>Milestones <em>'+got+' of '+MSC.length+'</em></h4>'+msPath(c,d,d)+'</div>'
    +'<div class="chsec"><h4>Slips <em>'+runs.length+'</em></h4><div class="chl"><div class="chi now"><div class="chx"><b>Now \u00b7 '+d+' '+s(d)+'</b><small>'+(future?"Starts ":"Running since ")+dtxt(c.s)+'</small></div>'+(future?"":'<button type="button" class="chq red" id="clsp">I slipped today</button>')+'</div>'
    +runs.map(function(r,i){return{k:i+1,r:r,x:runDays(r)}}).reverse().map(function(o,j){return'<div class="chi"><div class="chx"><b>Run '+o.k+' \u00b7 '+o.x+' '+s(o.x)+'</b><small>'+dtxt(o.r.s)+' to '+dtxt(o.r.e)+(o.r.w?" \u00b7 "+esc(o.r.w):"")+'</small>'+(o.r.n?'<p>\u201c'+esc(o.r.n)+'\u201d</p>':"")+'</div>'+(j===0?'<button type="button" class="chq" id="clun">Undo slip</button>':"")+'</div>'}).join("")+'</div></div>'
    +'<div class="cha"><button type="button" class="chb2" id="cled">Change dates</button></div><button type="button" class="chlink end" id="clend">End challenge</button>';
@@ -2483,7 +2525,7 @@ $("dmv").onclick=function(){$("lg").hidden=true;enterDemo()};
   el("cled").onclick=function(){rangePick("Change dates","Tap the first day, then the last day.","Save dates",oK,c.t||null,function(a,b){var c=cl();c.o=keyToTime(a);c.t=b;c.g=0;c.gd=Date.now()>=kt(b)+DAY?1:0;if(!(c.runs&&c.runs.length)){c.s=c.o;c.ach=topMs(days(c))}vw=null;save();drawClean()})};
   el("clend").onclick=function(){confirmBox("End the challenge? Your count, slips and notes will be cleared.","End challenge",function(){D.cl=null;vw=null;selK=null;save();tab("today")});el("mbx").classList.add("nb")};
   msFocus(false);
-  el("clm").onclick=function(e){var q=e.target.closest("[data-m]");if(!q)return;msSel=+q.dataset.m;buzz(8);[].forEach.call(this.children,function(x){x.classList.toggle("on",x===q)});el("hmsg").innerHTML=msTxt(cl(),best(cl()),days(cl()),msSel);if(best(cl())>=msSel)try{sparkFx(q)}catch(e){}};
+  el("clm").onclick=function(e){var q=e.target.closest("[data-m]");if(!q)return;msSel=+q.dataset.m;buzz(8);[].forEach.call(this.children,function(x){x.classList.toggle("on",x===q)});el("hmsg").innerHTML=msTxt(cl(),days(cl()),days(cl()),msSel);if(days(cl())>=msSel)try{sparkFx(q)}catch(e){}};
   if(el("clun"))el("clun").onclick=function(){confirmBox("Undo the last slip? The counter goes back to the run before it.","Undo",function(){var c=cl(),r=c.runs.pop();if(r){c.s=r.s;c.ach=topMs(days(c))}save();drawClean()});el("mbx").classList.add("nb")}}
  function slip(){var c=cl();if(!c)return;var pick="";
   md('<h3>Be honest. It is okay.</h3><p class="cs" style="margin:6px 0 0">A slip does not erase your effort. What matters is that you get up now. What was the situation? (optional)</p><div class="clcp" id="clcp">'+WHY.map(function(w){return'<button type="button" class="chip" data-w="'+w+'">'+w+'</button>'}).join("")+'</div><p class="lb" style="margin-top:4px">Note (optional)</p><textarea id="clnt" maxlength="160" placeholder="What happened? What will you do next time?"></textarea><button class="go clrd" id="clrs">Reset to day 0</button><button class="sec" style="width:100%;margin-top:8px" id="clcn">Cancel</button>');
