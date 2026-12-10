@@ -1306,7 +1306,7 @@ function dayNo(k){return Math.round((toDate(k)-toDate(D.start))/864e5)+1}
 var today=key(new Date());
 function miss(){return D.missions}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function save(){if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}if(window.wPush)window.wPush()}
 function load(){try{D=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){D=null}
  if(!D||!D.start)D={start:today,days:{}};
  if(!D.missions){var oldFmt=Object.keys(D.days).some(function(k){return Array.isArray(D.days[k].c)});D.missions=(oldFmt?DEFOLD:(OWN.indexOf(ACC?ACC.email:"")>-1?DEF:[])).map(function(m,i){return{id:"m"+i,t:m[0],d:m[1],m:m[2]}});
@@ -2337,7 +2337,7 @@ function login(em,nm){em=em.trim().toLowerCase();var l=accList(),first=!l.length
  try{localStorage.setItem("m115_accts",JSON.stringify(l));localStorage.setItem("m115_last",em);
   if(first){var leg=localStorage.getItem("m115b");if(leg&&!localStorage.getItem(keyFor(em)))localStorage.setItem(keyFor(em),leg)}}catch(e){}
  ACC=a;KEY=keyFor(em);startApp()}
-function startApp(){load();drawPath.d=0;open2=null;treeAll=false;$("aem").textContent=ACC.email;$("lg").hidden=true;build();render();tab("today");dailyTour()}
+function startApp(){load();drawPath.d=0;open2=null;treeAll=false;$("aem").textContent=ACC.email;$("lg").hidden=true;build();render();tab("today");dailyTour();setTimeout(function(){if(window.wPush)window.wPush()},2500)}
 function dailyTour(){if(D&&!demo&&D.tour!==today){D.tour=today;save();showTour(0)}}
 function renderSug(){var q=$("lem").value.trim().toLowerCase(),l=accList().filter(function(a){return!q||a.email.indexOf(q)>-1});
  $("lsg").innerHTML=l.length?'<div class="sgl">Used on this device</div>'+l.map(function(a){return'<div class="sgr"><button class="sg" data-em="'+esc(a.email)+'"><i>'+esc(a.email.charAt(0).toUpperCase())+'</i><span>'+esc(a.email)+'</span></button><button class="sx" data-x="'+esc(a.email)+'" aria-label="Remove '+esc(a.email)+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'}).join(""):""}
@@ -2547,6 +2547,16 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
   window.ntTm=setInterval(function(){if(!document.body.contains(c)){clearInterval(window.ntTm);return}
    if(document.hidden||!c.offsetParent||c.querySelector(".ntd.open")||document.querySelector(".nte3")||Date.now()-touched<8000)return;
    var k=(cur()+1)%cs.length;c.scrollTo({left:k*(cs[0].offsetWidth+12),behavior:"smooth"})},5000)}
+
+ /* ===== Home screen widget sync: sends only numbers and dates (never notes) to your own widget API ===== */
+ var WAPI="https://widget-api.maha609im.workers.dev",wTm=null,wLast="";
+ function wTok(){try{var k="wt_"+KEY,t=localStorage.getItem(k);if(!t||t.length<24){var a=new Uint8Array(28),al="abcdefghijkmnpqrstuvwxyz23456789";crypto.getRandomValues(a);t=[].map.call(a,function(x){return al[x%32]}).join("");localStorage.setItem(k,t)}return t}catch(e){return""}}
+ function wBody(){var c=cl();if(!c)return{on:0};var pb=0;(c.runs||[]).forEach(function(r){pb=Math.max(pb,runDays(r))});return{on:1,s:c.s,o:c.o,t:c.t||"",n:(c.runs||[]).length,pb:pb,u:D.urges||0,z:new Date().getTimezoneOffset()}}
+ window.wPush=function(force){clearTimeout(wTm);wTm=setTimeout(function(){try{if(demo||!D)return;var k=wTok();if(!k)return;var b=JSON.stringify(wBody());if(!force&&b===wLast)return;fetch(WAPI+"/push?t="+k,{method:"POST",headers:{"Content-Type":"text/plain"},body:b}).then(function(r){if(r.ok)wLast=b}).catch(function(){})}catch(e){}},force?100:1500)};
+ function wSetup(){var k=wTok(),u='$wg("'+WAPI+'/t?t='+k+'", txt)$';wLast="";window.wPush(true);
+  md('<h3>Home screen widget</h3><p class="cs" style="margin:6px 0 10px">Copy this, then paste it into a KWGT text element. It shows only your counter numbers and dates, never your notes. Keep it to yourself.</p><input id="wlk" readonly style="width:100%;box-sizing:border-box" value="'+esc(u)+'"><button class="go" id="wcp" style="margin-top:10px">Copy widget formula</button><p class="cs" id="wms" style="min-height:18px;margin:8px 0 0"></p><button class="sec" style="width:100%;margin-top:8px" id="wcx">Close</button>');
+  el("wcx").onclick=close;
+  el("wcp").onclick=function(){var i=el("wlk");i.select();i.setSelectionRange(0,999);var ok=function(){el("wms").textContent="Copied."};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){try{document.execCommand("copy");ok()}catch(e){}});else{try{document.execCommand("copy");ok()}catch(e){}}}}
  function ntFind(id){return ntList().filter(function(n){return n.id===id})[0]}
  function ntRead(id){var n=ntFind(id);if(!n)return;md('<div class="ntr">'+n.h+'</div><button class="go" id="ntx">Close</button><button class="sec" style="width:100%;margin-top:8px" id="nte2">Edit</button>');el("ntx").onclick=close;el("nte2").onclick=function(){ntEdit(id)}}
  function ntEdit(id){var n=id?ntFind(id):null;
@@ -2580,7 +2590,7 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
    +'<div class="chsec"><h4>Milestones <em>'+got+' of '+MSC.length+'</em></h4>'+msPath(c,d,d)+'</div>'
    +'<div class="chsec"><h4>Slips <em>'+runs.length+'</em></h4><div class="chl"><div class="chi now"><div class="chx"><b>Now \u00b7 '+d+' '+s(d)+'</b><small>'+(future?"Starts ":"Running since ")+dtxt(c.s)+'</small></div>'+(future?"":'<button type="button" class="chq red" id="clsp">I slipped today</button>')+'</div>'
    +runs.map(function(r,i){return{k:i+1,r:r,x:runDays(r)}}).reverse().map(function(o,j){return'<div class="chi"><div class="chx"><div class="chrow"><div class="chx"><b>Run '+o.k+' \u00b7 '+o.x+' '+s(o.x)+'</b><small>'+dtxt(o.r.s)+' to '+dtxt(o.r.e)+(o.r.w?" \u00b7 "+esc(o.r.w):"")+'</small></div>'+(j===0?'<button type="button" class="chq" id="clun">Undo slip</button>':"")+'</div>'+(o.r.n?'<p>\u201c'+esc(o.r.n)+'\u201d</p>':"")+'</div></div>'}).join("")+'</div></div>'
-   +'<div class="cha"><button type="button" class="chb2" id="cled">Change dates</button></div><button type="button" class="chlink end" id="clend">End challenge</button>';
+   +'<div class="cha"><button type="button" class="chb2" id="cled">Change dates</button></div><button type="button" class="chlink" id="clwg">Home screen widget</button><button type="button" class="chlink end" id="clend">End challenge</button>';
   box.innerHTML=h;notesBind();
   var last=hasT?Math.max(kt(c.t),c.s+n*DAY):c.s+n*DAY,ld=new Date(last);
   calMk(el("calt"),{y:vw.y,m:vw.m,minYM:ym(new Date(c.o).getFullYear(),new Date(c.o).getMonth()),maxYM:Math.max(ym(ld.getFullYear(),ld.getMonth()),ym(tY,tM)),nav:function(){vw.y=this.y;vw.m=this.m},
@@ -2588,7 +2598,7 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
    on:function(k){selK=k;buzz(8);el("cdt").innerHTML=dayTxt(c,k)}});
   el("cdt").innerHTML=selK?dayTxt(c,selK):"Tap a day to see it.";
   el("clus").onclick=openUrge;if(el("clsp"))el("clsp").onclick=slip;
-  el("cled").onclick=function(){rangePick("Change dates","Tap the first day, then the last day.","Save dates",oK,c.t||null,function(a,b){var c=cl();c.o=keyToTime(a);c.t=b;c.g=0;c.gd=Date.now()>=kt(b)+DAY?1:0;if(!(c.runs&&c.runs.length)){c.s=c.o;c.ach=topMs(days(c))}vw=null;save();drawClean()})};
+  el("clwg").onclick=wSetup;el("cled").onclick=function(){rangePick("Change dates","Tap the first day, then the last day.","Save dates",oK,c.t||null,function(a,b){var c=cl();c.o=keyToTime(a);c.t=b;c.g=0;c.gd=Date.now()>=kt(b)+DAY?1:0;if(!(c.runs&&c.runs.length)){c.s=c.o;c.ach=topMs(days(c))}vw=null;save();drawClean()})};
   el("clend").onclick=function(){confirmBox("End the challenge? Your count, slips and notes will be cleared.","End challenge",function(){D.cl=null;vw=null;selK=null;save();tab("today")});el("mbx").classList.add("nb")};
   msFocus(false);
   el("clm").onclick=function(e){var q=e.target.closest("[data-m]");if(!q)return;msSel=+q.dataset.m;msUser=true;buzz(8);[].forEach.call(this.children,function(x){x.classList.toggle("on",x===q)});el("hmsg").innerHTML=msTxt(cl(),days(cl()),days(cl()),msSel);if(days(cl())>=msSel)try{sparkFx(q)}catch(e){}};
