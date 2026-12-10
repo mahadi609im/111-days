@@ -1155,6 +1155,8 @@ main:has(section[data-p="urge"]:not([hidden])) > p.tiny{display:none}
 @keyframes dct{50%{box-shadow:0 0 0 2px var(--card),0 0 0 7px rgba(var(--emr),.35)}}
 @media (prefers-reduced-motion:reduce){.dc,.dc.t{animation:none}}
 .chh .chd{margin-top:14px}
+.chl .chrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mds:not(#clm){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;overflow:visible;touch-action:auto}
 </style>
 <script>window.setFav=function(){try{var c=(getComputedStyle(document.documentElement).getPropertyValue("--em")||"#fb923c").trim()||"#fb923c";var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='#0f131a'/><path d='M12 52C12 27 27 12 52 12 52 37 37 52 12 52Z' fill='#10b981'/><path d='M17 47 35 29' fill='none' stroke='#0f131a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>";document.getElementById("fav").href="data:image/svg+xml,"+encodeURIComponent(svg)}catch(e){}};
 try{document.documentElement.setAttribute("data-tc",localStorage.getItem("111tc")||"blue")}catch(e){document.documentElement.setAttribute("data-tc","blue")}window.setFav()</script></head><body>
@@ -2577,7 +2579,7 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
    +'<div class="chsec"><h4>Calendar</h4><div class="cal" id="calt"></div><p class="cdt" id="cdt"></p></div>'
    +'<div class="chsec"><h4>Milestones <em>'+got+' of '+MSC.length+'</em></h4>'+msPath(c,d,d)+'</div>'
    +'<div class="chsec"><h4>Slips <em>'+runs.length+'</em></h4><div class="chl"><div class="chi now"><div class="chx"><b>Now \u00b7 '+d+' '+s(d)+'</b><small>'+(future?"Starts ":"Running since ")+dtxt(c.s)+'</small></div>'+(future?"":'<button type="button" class="chq red" id="clsp">I slipped today</button>')+'</div>'
-   +runs.map(function(r,i){return{k:i+1,r:r,x:runDays(r)}}).reverse().map(function(o,j){return'<div class="chi"><div class="chx"><b>Run '+o.k+' \u00b7 '+o.x+' '+s(o.x)+'</b><small>'+dtxt(o.r.s)+' to '+dtxt(o.r.e)+(o.r.w?" \u00b7 "+esc(o.r.w):"")+'</small>'+(o.r.n?'<p>\u201c'+esc(o.r.n)+'\u201d</p>':"")+'</div>'+(j===0?'<button type="button" class="chq" id="clun">Undo slip</button>':"")+'</div>'}).join("")+'</div></div>'
+   +runs.map(function(r,i){return{k:i+1,r:r,x:runDays(r)}}).reverse().map(function(o,j){return'<div class="chi"><div class="chx"><div class="chrow"><div class="chx"><b>Run '+o.k+' \u00b7 '+o.x+' '+s(o.x)+'</b><small>'+dtxt(o.r.s)+' to '+dtxt(o.r.e)+(o.r.w?" \u00b7 "+esc(o.r.w):"")+'</small></div>'+(j===0?'<button type="button" class="chq" id="clun">Undo slip</button>':"")+'</div>'+(o.r.n?'<p>\u201c'+esc(o.r.n)+'\u201d</p>':"")+'</div></div>'}).join("")+'</div></div>'
    +'<div class="cha"><button type="button" class="chb2" id="cled">Change dates</button></div><button type="button" class="chlink end" id="clend">End challenge</button>';
   box.innerHTML=h;notesBind();
   var last=hasT?Math.max(kt(c.t),c.s+n*DAY):c.s+n*DAY,ld=new Date(last);
