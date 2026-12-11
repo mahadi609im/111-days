@@ -1150,7 +1150,7 @@ main:has(section[data-p="urge"]:not([hidden])) > p.tiny{display:none}
 .dc.k{background:var(--em)}
 .dc.x{background:var(--red)}
 .dc.o{background:rgba(var(--emr),.12)}
-.dc.t{background:var(--em);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--em);animation:dcin .35s both,dct 1.8s ease-in-out .5s infinite}
+.dc.t{background:var(--em)}
 @keyframes dcin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes dct{50%{box-shadow:0 0 0 2px var(--card),0 0 0 7px rgba(var(--emr),.35)}}
 @media (prefers-reduced-motion:reduce){.dc,.dc.t{animation:none}}
@@ -2443,7 +2443,7 @@ function cleanData(o){var dk=/^\d{4}-\d{2}-\d{2}$/,idr=/^[\w-]{1,40}$/,str=funct
  if(Array.isArray(o.notes)&&window.sanNote)out.notes=o.notes.slice(0,20).map(function(n){return n&&{id:"n"+String(n.id).replace(/[^a-z0-9]/gi,"").slice(0,14),h:window.sanNote(n.h),c:(n.c>=0&&n.c<=5?Math.floor(n.c):undefined),t:+n.t||0}}).filter(function(n){return n&&n.h});
  if(oc&&typeof oc.s==="number"&&isFinite(oc.s)){out.cl={s:oc.s,ach:+oc.ach||0,g:Math.min(5000,Math.max(0,Math.floor(+oc.g)||0)),gd:!!oc.gd,o:(isFinite(+oc.o)&&+oc.o>0)?+oc.o:0,t:/^\d{4}-\d{2}-\d{2}$/.test(oc.t)?oc.t:"",runs:(Array.isArray(oc.runs)?oc.runs:[]).slice(0,500).filter(function(r){return r&&isFinite(r.s)&&isFinite(r.e)&&r.e>=r.s}).map(function(r){return{s:+r.s,e:+r.e,w:["Late night","Alone","Phone","Stress","Boredom","Other"].indexOf(r.w)>-1?r.w:"",n:typeof r.n==="string"?r.n.slice(0,160):""}})};out.urges=Math.max(0,Math.floor(+o.urges)||0)}
  return out}
-(function(){var cur=document.documentElement.getAttribute("data-tc")||"blue",bs=document.querySelectorAll(".thr button");function mark(){bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tc===cur?"true":"false")})}mark();bs.forEach(function(b){b.onclick=function(){cur=b.dataset.tc;document.documentElement.setAttribute("data-tc",cur);try{localStorage.setItem("111tc",cur)}catch(e){}mark();closeDr()}})})();
+(function(){var cur=document.documentElement.getAttribute("data-tc")||"blue",bs=document.querySelectorAll(".thr button");function mark(){bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tc===cur?"true":"false")})}mark();bs.forEach(function(b){b.onclick=function(){cur=b.dataset.tc;document.documentElement.setAttribute("data-tc",cur);try{localStorage.setItem("111tc",cur)}catch(e){}if(window.wPush)window.wPush();mark();closeDr()}})})();
 $("rsm").onclick=function(){confirmBox("Restart the mission from Day 1 today? All your days, streak and progress will be deleted. Your task list stays. This cannot be undone.","Restart mission",function(){D.start=today;D.days={};save();sel=today;page=0;drawPath.d=0;render();tab("today")})};
 $("lem").addEventListener("input",function(){var ok=EMRE.test(this.value.trim());$("lgo").classList.toggle("on",ok);$("lgo").disabled=!ok;renderSug()});
 $("lem").addEventListener("keydown",function(e){if(e.key==="Enter")$("lgo").click()});
@@ -2547,16 +2547,6 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
   window.ntTm=setInterval(function(){if(!document.body.contains(c)){clearInterval(window.ntTm);return}
    if(document.hidden||!c.offsetParent||c.querySelector(".ntd.open")||document.querySelector(".nte3")||Date.now()-touched<8000)return;
    var k=(cur()+1)%cs.length;c.scrollTo({left:k*(cs[0].offsetWidth+12),behavior:"smooth"})},5000)}
-
- /* ===== Home screen widget sync: sends only numbers and dates (never notes) to your own widget API ===== */
- var WAPI="https://widget-api.maha609im.workers.dev",wTm=null,wLast="";
- function wTok(){try{var k="wt_"+KEY,t=localStorage.getItem(k);if(!t||t.length<24){var a=new Uint8Array(28),al="abcdefghijkmnpqrstuvwxyz23456789";crypto.getRandomValues(a);t=[].map.call(a,function(x){return al[x%32]}).join("");localStorage.setItem(k,t)}return t}catch(e){return""}}
- function wBody(){var c=cl();if(!c)return{on:0};var pb=0;(c.runs||[]).forEach(function(r){pb=Math.max(pb,runDays(r))});return{on:1,s:c.s,o:c.o,t:c.t||"",n:(c.runs||[]).length,pb:pb,u:D.urges||0,z:new Date().getTimezoneOffset()}}
- window.wPush=function(force){clearTimeout(wTm);wTm=setTimeout(function(){try{if(demo||!D)return;var k=wTok();if(!k)return;var b=JSON.stringify(wBody());if(!force&&b===wLast)return;fetch(WAPI+"/push?t="+k,{method:"POST",headers:{"Content-Type":"text/plain"},body:b}).then(function(r){if(r.ok)wLast=b}).catch(function(){})}catch(e){}},force?100:1500)};
- function wSetup(){var k=wTok(),u='$wg("'+WAPI+'/t?t='+k+'", txt)$';wLast="";window.wPush(true);
-  md('<h3>Home screen widget</h3><p class="cs" style="margin:6px 0 10px">Copy this, then paste it into a KWGT text element. It shows only your counter numbers and dates, never your notes. Keep it to yourself.</p><input id="wlk" readonly style="width:100%;box-sizing:border-box" value="'+esc(u)+'"><button class="go" id="wcp" style="margin-top:10px">Copy widget formula</button><p class="cs" id="wms" style="min-height:18px;margin:8px 0 0"></p><button class="sec" style="width:100%;margin-top:8px" id="wcx">Close</button>');
-  el("wcx").onclick=close;
-  el("wcp").onclick=function(){var i=el("wlk");i.select();i.setSelectionRange(0,999);var ok=function(){el("wms").textContent="Copied."};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){try{document.execCommand("copy");ok()}catch(e){}});else{try{document.execCommand("copy");ok()}catch(e){}}}}
  function ntFind(id){return ntList().filter(function(n){return n.id===id})[0]}
  function ntRead(id){var n=ntFind(id);if(!n)return;md('<div class="ntr">'+n.h+'</div><button class="go" id="ntx">Close</button><button class="sec" style="width:100%;margin-top:8px" id="nte2">Edit</button>');el("ntx").onclick=close;el("nte2").onclick=function(){ntEdit(id)}}
  function ntEdit(id){var n=id?ntFind(id):null;
@@ -2574,6 +2564,15 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
    if(!Array.isArray(D.notes))D.notes=[];if(n){n.h=h;n.c=pc;n.t=Date.now()}else{if(D.notes.length>=20){el("ntw").textContent="You can keep 20 notes. Delete one first.";return}D.notes.push({id:"n"+Date.now().toString(36),c:pc,h:h,t:Date.now()})}
    save();close();buzz([20,30,20]);drawClean()};
   if(el("ntdl"))el("ntdl").onclick=function(){confirmBox("Delete this note?","Delete",function(){D.notes=D.notes.filter(function(x){return x!==n});save();drawClean()});el("mbx").classList.add("nb")}}
+
+ /* Android app only: sends the counter to the home screen widget. Does nothing in a normal browser. */
+ var wT=null,wLastJ="";
+ function wSnap(){var c=cl();if(!c)return{on:0};var now=Date.now(),d=days(c),n=nextMs(d),runs=c.runs||[],oK=dk(c.o),hasT=!!c.t,total=hasT?Math.round((kt(c.t)-kt(oK))/DAY)+1:Math.round((c.s+n*DAY-kt(oK))/DAY)+1,wN=Math.max(1,Math.min(400,total)),cs=wN<=100?15:wN<=160?12:wN<=260?9:7,k0=new Date(kt(oK)),cells="",pb=0,i,wt,f,st=getComputedStyle(document.documentElement);
+  function g(v){return st.getPropertyValue(v).trim()}
+  runs.forEach(function(r){pb=Math.max(pb,runDays(r))});
+  for(i=0;i<wN;i++){wt=new Date(k0.getFullYear(),k0.getMonth(),k0.getDate()+i).getTime();f=dayInfo(c,wt);cells+=f.slip?"x":f.clean?"k":"o"}
+  return{on:1,s:c.s,o:kt(oK),t:hasT?kt(c.t):0,n:runs.length,pb:pb,u:D.urges||0,cs:cs,cells:cells,ms:MSC.slice(),th:{em:g("--em"),card:g("--card"),ink:g("--ink"),mute:g("--mute"),red:g("--red")}}}
+ window.wPush=function(){if(!window.V111||!window.V111.sync)return;clearTimeout(wT);wT=setTimeout(function(){try{if(demo||!D)return;var o=wSnap(),j=JSON.stringify(o);if(j===wLastJ)return;wLastJ=j;o.ts=Date.now();window.V111.sync(JSON.stringify(o))}catch(e){}},400)};
  window.drawClean=function(){var box=el("ujn"),sec=document.querySelector('section[data-p="urge"]');if(!box||!D||!sec||sec.hidden)return;var c=cl();if(!c){tab("today");return}
   var now=new Date(),tk=dk(now),tY=now.getFullYear(),tM=now.getMonth(),d=days(c),n=nextMs(d),p=topMs(d),runs=c.runs||[],bs=best(c),got=MSC.filter(function(m){return d>=m}).length,
    oK=dk(c.o),hasT=!!c.t,future=c.s>Date.now(),total=0,idx=0,left=0,f;
@@ -2590,7 +2589,7 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
    +'<div class="chsec"><h4>Milestones <em>'+got+' of '+MSC.length+'</em></h4>'+msPath(c,d,d)+'</div>'
    +'<div class="chsec"><h4>Slips <em>'+runs.length+'</em></h4><div class="chl"><div class="chi now"><div class="chx"><b>Now \u00b7 '+d+' '+s(d)+'</b><small>'+(future?"Starts ":"Running since ")+dtxt(c.s)+'</small></div>'+(future?"":'<button type="button" class="chq red" id="clsp">I slipped today</button>')+'</div>'
    +runs.map(function(r,i){return{k:i+1,r:r,x:runDays(r)}}).reverse().map(function(o,j){return'<div class="chi"><div class="chx"><div class="chrow"><div class="chx"><b>Run '+o.k+' \u00b7 '+o.x+' '+s(o.x)+'</b><small>'+dtxt(o.r.s)+' to '+dtxt(o.r.e)+(o.r.w?" \u00b7 "+esc(o.r.w):"")+'</small></div>'+(j===0?'<button type="button" class="chq" id="clun">Undo slip</button>':"")+'</div>'+(o.r.n?'<p>\u201c'+esc(o.r.n)+'\u201d</p>':"")+'</div></div>'}).join("")+'</div></div>'
-   +'<div class="cha"><button type="button" class="chb2" id="cled">Change dates</button></div><button type="button" class="chlink" id="clwg">Home screen widget</button><button type="button" class="chlink end" id="clend">End challenge</button>';
+   +'<div class="cha"><button type="button" class="chb2" id="cled">Change dates</button></div><button type="button" class="chlink end" id="clend">End challenge</button>';
   box.innerHTML=h;notesBind();
   var last=hasT?Math.max(kt(c.t),c.s+n*DAY):c.s+n*DAY,ld=new Date(last);
   calMk(el("calt"),{y:vw.y,m:vw.m,minYM:ym(new Date(c.o).getFullYear(),new Date(c.o).getMonth()),maxYM:Math.max(ym(ld.getFullYear(),ld.getMonth()),ym(tY,tM)),nav:function(){vw.y=this.y;vw.m=this.m},
@@ -2598,7 +2597,7 @@ var SEED3='<h4>আমি কার জন্য লড়ছি</h4><ul><li>আ�
    on:function(k){selK=k;buzz(8);el("cdt").innerHTML=dayTxt(c,k)}});
   el("cdt").innerHTML=selK?dayTxt(c,selK):"Tap a day to see it.";
   el("clus").onclick=openUrge;if(el("clsp"))el("clsp").onclick=slip;
-  el("clwg").onclick=wSetup;el("cled").onclick=function(){rangePick("Change dates","Tap the first day, then the last day.","Save dates",oK,c.t||null,function(a,b){var c=cl();c.o=keyToTime(a);c.t=b;c.g=0;c.gd=Date.now()>=kt(b)+DAY?1:0;if(!(c.runs&&c.runs.length)){c.s=c.o;c.ach=topMs(days(c))}vw=null;save();drawClean()})};
+  el("cled").onclick=function(){rangePick("Change dates","Tap the first day, then the last day.","Save dates",oK,c.t||null,function(a,b){var c=cl();c.o=keyToTime(a);c.t=b;c.g=0;c.gd=Date.now()>=kt(b)+DAY?1:0;if(!(c.runs&&c.runs.length)){c.s=c.o;c.ach=topMs(days(c))}vw=null;save();drawClean()})};
   el("clend").onclick=function(){confirmBox("End the challenge? Your count, slips and notes will be cleared.","End challenge",function(){D.cl=null;vw=null;selK=null;save();tab("today")});el("mbx").classList.add("nb")};
   msFocus(false);
   el("clm").onclick=function(e){var q=e.target.closest("[data-m]");if(!q)return;msSel=+q.dataset.m;msUser=true;buzz(8);[].forEach.call(this.children,function(x){x.classList.toggle("on",x===q)});el("hmsg").innerHTML=msTxt(cl(),days(cl()),days(cl()),msSel);if(days(cl())>=msSel)try{sparkFx(q)}catch(e){}};
